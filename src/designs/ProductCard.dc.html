@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="stoa-tokens.css" rel="stylesheet">
+</helmet>
+<sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}">
+  <article onMouseEnter="{{ onEnter }}" onMouseLeave="{{ onLeave }}" style="position:relative;display:flex;flex-direction:column;gap:var(--space-1-5);height:100%;padding:var(--space-1);border-radius:var(--radius-lg);background:var(--surface);transition:box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)" style-hover="box-shadow:var(--shadow-md);transform:translateY(-3px)">
+    <div style="position:relative;aspect-ratio:{{ ratio }};border-radius:var(--radius-md);overflow:hidden;background:repeating-linear-gradient(135deg,var(--ph-a) 0 10px,var(--ph-b) 10px 20px)">
+      <span style="position:absolute;left:10px;bottom:10px;right:10px;font-family:var(--font-mono);font-size:10.5px;color:var(--text-subtle);text-transform:lowercase">{{ imgLabel }}</span>
+      <sc-if value="{{ hasDiscount }}" hint-placeholder-val="{{ false }}">
+        <span style="position:absolute;top:10px;left:10px;height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--accent-200);color:var(--accent-900);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums">{{ discount }}</span>
+      </sc-if>
+      <button onClick="{{ onWishClick }}" aria-label="Add to wishlist" style="position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:var(--radius-full);background:var(--surface-glass);backdrop-filter:blur(8px);box-shadow:var(--shadow-xs);display:flex;align-items:center;justify-content:center;cursor:pointer;color:{{ heartColor }};transition:transform var(--dur-fast) var(--ease)" style-hover="transform:scale(1.08)" style-active="transform:scale(0.92)">
+        <span style="width:17px;height:17px;background:currentColor;mask:{{ heartMask }}"></span>
+      </button>
+      <sc-if value="{{ hasQuick }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;background:var(--brand-200);mix-blend-mode:multiply;opacity:{{ tintOpacity }};transition:opacity var(--dur) var(--ease);pointer-events:none"></div>
+        <button onClick="{{ onQuickClick }}" aria-label="Quick view" title="Quick view" style="position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border:0;border-radius:var(--radius-full);background:var(--surface-glass);backdrop-filter:blur(8px);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text);opacity:{{ eyeOpacity }};transform:scale({{ eyeScale }});transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),color var(--dur-fast) var(--ease)" style-hover="color:var(--primary)" style-focus="opacity:1">
+          <span style="width:22px;height:22px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/eye.svg) center/contain no-repeat"></span>
+        </button>
+      </sc-if>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;padding:0 var(--space-half) var(--space-half);flex:1">
+      <span style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted);min-width:0">
+        <span style="width:13px;height:13px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/store.svg) center/contain no-repeat"></span>
+        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ seller }}</span>
+      </span>
+      <h3 style="margin:0;font-size:14.5px;font-weight:500;line-height:1.35;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px">{{ name }}</h3>
+      <span style="display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--text-muted)">
+        <span style="width:13px;height:13px;background:var(--accent-500);mask:{{ starMask }}"></span>
+        <span style="color:var(--text);font-weight:500">{{ rating }}</span><span>({{ reviewsStr }})</span>
+      </span>
+      <sc-if value="{{ showStock }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:4px;margin-top:2px">
+          <div style="height:4px;border-radius:var(--radius-full);background:var(--surface-sunken);overflow:hidden"><div style="height:100%;width:{{ stockPct }};background:var(--accent-500);border-radius:inherit"></div></div>
+          <span style="font-size:11.5px;color:var(--text-muted)">{{ stockPct }} claimed</span>
+        </div>
+      </sc-if>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px">
+        <div style="display:flex;flex-direction:column;gap:1px;min-width:0">
+          <sc-if value="{{ hasCompare }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--text-subtle);text-decoration:line-through;font-variant-numeric:tabular-nums">{{ compareStr }}</span></sc-if>
+          <span style="font-family:var(--font-display);font-size:var(--fs-price);font-weight:600;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;color:{{ priceColor }}">{{ priceStr }}</span>
+        </div>
+        <button onClick="{{ onAddClick }}" aria-label="Add to cart" style="flex:none;height:36px;padding:0 12px 0 10px;border:0;border-radius:var(--radius-full);background:{{ addBg }};color:var(--primary-fg);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;transition:background var(--dur) var(--ease),transform var(--dur-fast) var(--ease)" style-hover="background:var(--primary-hover)" style-active="transform:scale(0.95)">
+          <span style="width:15px;height:15px;background:currentColor;mask:{{ addMask }}"></span>{{ addLabel }}
+        </button>
+      </div>
+    </div>
+  </article>
+</sc-if>
+
+<sc-if value="{{ isRow }}" hint-placeholder-val="{{ false }}">
+  <article style="display:flex;gap:var(--space-2);align-items:center;padding:var(--space-1-5);border-radius:var(--radius-lg);background:var(--surface);transition:box-shadow var(--dur) var(--ease)" style-hover="box-shadow:var(--shadow-md)">
+    <div style="position:relative;flex:none;width:92px;height:92px;border-radius:var(--radius-md);overflow:hidden;background:repeating-linear-gradient(135deg,var(--ph-a) 0 8px,var(--ph-b) 8px 16px)">
+      <span style="position:absolute;left:6px;bottom:6px;right:6px;font-family:var(--font-mono);font-size:9.5px;color:var(--text-subtle)">{{ imgLabel }}</span>
+      <sc-if value="{{ hasDiscount }}" hint-placeholder-val="{{ false }}">
+        <span style="position:absolute;top:6px;left:6px;height:20px;padding:0 7px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--accent-200);color:var(--accent-900);font-size:11px;font-weight:600">{{ discount }}</span>
+      </sc-if>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1">
+      <span style="font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ seller }}</span>
+      <h3 style="margin:0;font-size:14.5px;font-weight:500;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ name }}</h3>
+      <span style="display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--text-muted)">
+        <span style="width:12px;height:12px;background:var(--accent-500);mask:{{ starMask }}"></span><span style="color:var(--text);font-weight:500">{{ rating }}</span><span>({{ reviewsStr }})</span>
+      </span>
+      <div style="display:flex;align-items:baseline;gap:8px">
+        <span style="font-family:var(--font-display);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;color:{{ priceColor }}">{{ priceStr }}</span>
+        <sc-if value="{{ hasCompare }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--text-subtle);text-decoration:line-through">{{ compareStr }}</span></sc-if>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;flex:none">
+      <button onClick="{{ onWishClick }}" aria-label="Add to wishlist" style="width:36px;height:36px;border:0;border-radius:var(--radius-full);background:var(--surface-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;color:{{ heartColor }}" style-hover="background:var(--surface-sunken)"><span style="width:16px;height:16px;background:currentColor;mask:{{ heartMask }}"></span></button>
+      <button onClick="{{ onAddClick }}" aria-label="Add to cart" style="width:36px;height:36px;border:0;border-radius:var(--radius-full);background:{{ addBg }};color:var(--primary-fg);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur) var(--ease)" style-hover="background:var(--primary-hover)"><span style="width:16px;height:16px;background:currentColor;mask:{{ addMask }}"></span></button>
+    </div>
+  </article>
+</sc-if>
+
+<sc-if value="{{ skelGrid }}" hint-placeholder-val="{{ false }}">
+  <div aria-busy="true" style="display:flex;flex-direction:column;gap:var(--space-1-5);padding:var(--space-1);border-radius:var(--radius-lg);background:var(--surface);animation:stoa-pulse 1.4s ease-in-out infinite">
+    <div style="aspect-ratio:{{ ratio }};border-radius:var(--radius-md);background:var(--surface-sunken)"></div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:0 var(--space-half) var(--space-half)">
+      <div style="height:10px;width:45%;border-radius:var(--radius-full);background:var(--surface-sunken)"></div>
+      <div style="height:12px;width:90%;border-radius:var(--radius-full);background:var(--surface-sunken)"></div>
+      <div style="height:12px;width:65%;border-radius:var(--radius-full);background:var(--surface-sunken)"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><div style="height:18px;width:38%;border-radius:var(--radius-full);background:var(--surface-sunken)"></div><div style="height:36px;width:64px;border-radius:var(--radius-full);background:var(--surface-sunken)"></div></div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ skelRow }}" hint-placeholder-val="{{ false }}">
+  <div aria-busy="true" style="display:flex;gap:var(--space-2);align-items:center;padding:var(--space-1-5);border-radius:var(--radius-lg);background:var(--surface);animation:stoa-pulse 1.4s ease-in-out infinite">
+    <div style="flex:none;width:92px;height:92px;border-radius:var(--radius-md);background:var(--surface-sunken)"></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px"><div style="height:10px;width:40%;border-radius:var(--radius-full);background:var(--surface-sunken)"></div><div style="height:12px;width:85%;border-radius:var(--radius-full);background:var(--surface-sunken)"></div><div style="height:16px;width:30%;border-radius:var(--radius-full);background:var(--surface-sunken)"></div></div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:260,&quot;height&quot;:440},&quot;product&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;Product&quot;},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;grid&quot;,&quot;row&quot;],&quot;default&quot;:&quot;grid&quot;,&quot;tsType&quot;:&quot;'grid'|'row'&quot;},&quot;loading&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const LU = n => `url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/${n}.svg) center/contain no-repeat`;
+const svgMask = d => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='${d}'/></svg>`)}") center/contain no-repeat`;
+const HEART_FILL = svgMask('M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z');
+const STAR_FILL = svgMask('M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z');
+const SAMPLE = { name: 'Sony WH-1000XM5 Wireless Headphones', seller: 'Northwind Audio', priceStr: '$348', compareStr: '$399', discount: '−13%', rating: '4.8', reviewsStr: '4.3k', imgLabel: 'product shot · headphones' };
+
+class Component extends DCLogic {
+  state = { added: false, wishedLocal: null, hover: false };
+  touch = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: none)').matches;
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const p = this.props.product || SAMPLE;
+    const variant = this.props.variant || p.variant || 'grid';
+    const loading = !!(this.props.loading ?? p.loading);
+    const wished = this.state.wishedLocal ?? !!p.wished;
+    const { added } = this.state;
+    return {
+      ...p,
+      isGrid: !loading && variant === 'grid', isRow: !loading && variant === 'row',
+      skelGrid: loading && variant === 'grid', skelRow: loading && variant === 'row',
+      ratio: p.ratio || '4 / 5',
+      hasDiscount: !!p.discount, hasCompare: !!p.compareStr, showStock: !!p.stockPct,
+      priceColor: p.compareStr ? 'var(--primary)' : 'var(--text)',
+      heartMask: wished ? HEART_FILL : LU('heart'), heartColor: wished ? 'var(--error-500)' : 'var(--text)',
+      starMask: STAR_FILL,
+      hasQuick: !!p.onQuick,
+      eyeOpacity: this.state.hover || this.touch ? 1 : 0, tintOpacity: this.state.hover && !this.touch ? 0.55 : 0, eyeScale: this.state.hover || this.touch ? 1 : 0.85,
+      onEnter: () => this.setState({ hover: true }), onLeave: () => this.setState({ hover: false }),
+      onQuickClick: e => { e.stopPropagation(); p.onQuick && p.onQuick(); },
+      addBg: added ? 'var(--success-700)' : 'var(--primary)', addMask: added ? LU('check') : LU('plus'), addLabel: added ? 'Added' : 'Add',
+      onWishClick: e => { e.stopPropagation(); if (p.onWish) p.onWish(); else this.setState({ wishedLocal: !wished }); },
+      onAddClick: e => { e.stopPropagation(); p.onAdd && p.onAdd(); this.setState({ added: true }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ added: false }), 1400); },
+    };
+  }
+}
+</script>
+</body>
+</html>

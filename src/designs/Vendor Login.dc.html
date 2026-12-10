@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="stoa-tokens.css" rel="stylesheet">
+<style>@keyframes stoa-spin{to{transform:rotate(360deg)}} body{margin:0} a{color:var(--primary);text-decoration:none} a:hover{color:var(--primary-hover)}</style>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100vh;display:grid;grid-template-columns:{{ cols }};background:var(--surface);font-family:var(--font-body);font-size:var(--fs-body);color:var(--text);line-height:1.5">
+  <sc-if value="{{ showAside }}" hint-placeholder-val="{{ true }}">
+    <aside style="position:relative;display:flex;flex-direction:column;justify-content:center;gap:var(--space-4);padding:var(--space-6) clamp(32px,6vw,96px);background:var(--surface-sunken);overflow:hidden">
+      <a href="Home.dc.html" aria-label="Stoa home" style="display:flex;align-items:center;gap:12px;color:var(--text)">
+        <span style="width:48px;height:48px;border-radius:var(--radius-sm);background:var(--brand-700);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:24px;font-weight:700;letter-spacing:-0.05em;color:var(--neutral-0);line-height:1">s<span style="color:var(--accent-500)">.</span></span>
+        <span style="display:flex;flex-direction:column;line-height:1.1"><span style="font-family:var(--font-display);font-size:26px;font-weight:700;letter-spacing:-0.03em">stoa</span><span style="font-size:13px;font-weight:600;color:var(--brand-700)">Seller Hub</span></span>
+      </a>
+      <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);font-weight:600;text-wrap:balance;max-width:620px">Make your business <span style="color:var(--brand-700)">profitable.</span></h2>
+      <span style="max-width:460px;font-size:var(--fs-body-lg);color:var(--text-muted);text-wrap:pretty">Manage orders, products, coupons and Stripe payouts for your store — all in one place.</span>
+      <div title="product hero shot" style="position:relative;width:100%;max-width:560px;aspect-ratio:16 / 10;border-radius:var(--radius-xl);background:repeating-linear-gradient(135deg,var(--ph-a) 0 12px,var(--ph-b) 12px 24px);box-shadow:var(--shadow-md)"><span style="position:absolute;left:16px;bottom:14px;font-family:var(--font-mono);font-size:11px;color:var(--text-subtle)">hero shot — cart &amp; tablet</span></div>
+      <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;font-size:14px;color:var(--text-muted)">
+        <span style="display:flex;align-items:center;gap:8px"><span style="width:16px;height:16px;background:var(--brand-700);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/store.svg) center/contain no-repeat"></span>1,200+ independent sellers</span>
+        <span style="display:flex;align-items:center;gap:8px"><span style="width:16px;height:16px;background:var(--brand-700);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield-check.svg) center/contain no-repeat"></span>Payouts by Stripe</span>
+      </div>
+    </aside>
+  </sc-if>
+  <main style="display:flex;align-items:center;justify-content:center;padding:{{ mainPad }}">
+    <section aria-labelledby="vl-title" data-ui="Card" style="width:100%;max-width:480px;display:flex;flex-direction:column;gap:var(--space-3)">
+      <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
+        <a href="Home.dc.html" aria-label="Stoa home" style="display:flex;align-items:center;gap:10px;color:var(--text)"><span style="width:40px;height:40px;border-radius:var(--radius-sm);background:var(--brand-700);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--neutral-0);line-height:1">s<span style="color:var(--accent-500)">.</span></span><span style="font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-0.03em">stoa <span style="font-size:13px;font-weight:600;color:var(--brand-700);letter-spacing:0">Seller Hub</span></span></a>
+      </sc-if>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h1 id="vl-title" style="margin:0;font-family:var(--font-display);font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--tr-h1);font-weight:600">{{ title }}</h1>
+        <span style="font-size:15px;color:var(--text-muted);text-wrap:pretty">{{ subtitle }}</span>
+      </div>
+      <sc-if value="{{ showErr }}" hint-placeholder-val="{{ false }}">
+        <div role="alert" data-ui="Alert variant=destructive" style="display:flex;align-items:flex-start;gap:12px;padding:14px var(--space-2);border-radius:var(--radius-md);background:var(--error-50);color:var(--error-700);font-size:14px;line-height:1.5"><span style="width:18px;height:18px;flex:none;margin-top:1px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/circle-alert.svg) center/contain no-repeat"></span><span>{{ errText }}</span></div>
+      </sc-if>
+      <sc-if value="{{ showOk }}" hint-placeholder-val="{{ false }}">
+        <div role="status" data-ui="Alert" style="display:flex;align-items:flex-start;gap:12px;padding:14px var(--space-2);border-radius:var(--radius-md);background:var(--success-50);color:var(--success-700);font-size:14px;line-height:1.5"><span style="width:18px;height:18px;flex:none;margin-top:1px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/circle-check.svg) center/contain no-repeat"></span><span>{{ okText }}</span></div>
+      </sc-if>
+      <form onSubmit="{{ submit }}" novalidate="true" style="display:flex;flex-direction:column;gap:20px">
+        <label style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:14px;font-weight:600">Your email</span>
+          <span style="position:relative;display:flex"><span style="position:absolute;left:16px;top:16px;width:18px;height:18px;pointer-events:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/mail.svg) center/contain no-repeat"></span><input data-ui="Input" type="email" value="{{ email }}" onChange="{{ onEmail }}" placeholder="you@yourstore.com" autocomplete="email" style="height:50px;width:100%;min-width:0;padding:0 16px 0 46px;border:0;border-radius:var(--radius-sm);background:var(--surface);outline:none;font:inherit;font-size:15px;color:var(--text);box-shadow:{{ emailRing }};transition:box-shadow var(--dur-fast) var(--ease)" style-focus="box-shadow:inset 0 0 0 1.5px var(--primary),0 0 0 4px var(--brand-100)"></span>
+          <sc-if value="{{ emailErr }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--error-700)"><span style="width:13px;height:13px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/circle-alert.svg) center/contain no-repeat"></span>Enter a valid email address.</span></sc-if>
+        </label>
+        <sc-if value="{{ showPw }}" hint-placeholder-val="{{ true }}">
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:14px;font-weight:600">Password</span><button type="button" onClick="{{ toForgot }}" style="border:0;background:transparent;padding:0;font:inherit;font-size:13.5px;font-weight:600;color:var(--primary);cursor:pointer" style-hover="color:var(--primary-hover)">Forgot password?</button></span>
+            <span style="position:relative;display:flex"><span style="position:absolute;left:16px;top:16px;width:18px;height:18px;pointer-events:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/lock.svg) center/contain no-repeat"></span><input data-ui="Input" type="{{ pwType }}" value="{{ pw }}" onChange="{{ onPw }}" placeholder="8+ characters" autocomplete="current-password" style="height:50px;width:100%;min-width:0;padding:0 52px 0 46px;border:0;border-radius:var(--radius-sm);background:var(--surface);outline:none;font:inherit;font-size:15px;color:var(--text);box-shadow:{{ pwRing }};transition:box-shadow var(--dur-fast) var(--ease)" style-focus="box-shadow:inset 0 0 0 1.5px var(--primary),0 0 0 4px var(--brand-100)"><button type="button" onClick="{{ togglePw }}" aria-label="{{ pwLbl }}" title="{{ pwLbl }}" style="position:absolute;right:5px;top:5px;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:var(--surface-sunken);color:var(--text)"><span style="width:18px;height:18px;background:currentColor;mask:{{ pwMask }}"></span></button></span>
+            <sc-if value="{{ pwErr }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--error-700)"><span style="width:13px;height:13px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/circle-alert.svg) center/contain no-repeat"></span>Password must be at least 8 characters.</span></sc-if>
+          </label>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer"><input type="checkbox" checked="{{ remember }}" onChange="{{ onRemember }}" data-ui="Checkbox" style="width:18px;height:18px;margin:0;accent-color:var(--primary);cursor:pointer">Remember me for 30 days</label>
+            <a href="Vendor Register.dc.html" style="font-size:14px;font-weight:600">Register new store</a>
+          </div>
+        </sc-if>
+        <button type="submit" data-ui="Button" disabled="{{ busy }}" style="height:52px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font:inherit;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background var(--dur) var(--ease)" style-hover="background:var(--primary-hover)"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span style="width:17px;height:17px;border-radius:var(--radius-full);border:2px solid var(--on-dark-20);border-top-color:var(--neutral-0);animation:stoa-spin 0.8s linear infinite"></span></sc-if>{{ btnLbl }}</button>
+        <sc-if value="{{ isForgot }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toLogin }}" style="align-self:center;display:flex;align-items:center;gap:6px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--text-muted);cursor:pointer" style-hover="color:var(--text)"><span style="width:15px;height:15px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-left.svg) center/contain no-repeat"></span>Back to sign in</button></sc-if>
+      </form>
+      <sc-if value="{{ showDemo }}" hint-placeholder-val="{{ true }}">
+        <div data-ui="Card (demo credentials)" style="display:flex;align-items:center;gap:var(--space-2);padding:14px 14px 14px var(--space-2);border-radius:var(--radius-md);background:var(--brand-50)">
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--brand-900);line-height:1.5"><span style="font-weight:600">Demo seller account</span><span>Email: <span style="font-family:var(--font-mono);font-size:13px">demo@marlowfinch.com</span></span><span>Password: <span style="font-family:var(--font-mono);font-size:13px">finch2026</span></span></span>
+          <button type="button" onClick="{{ useDemo }}" title="Fill in demo credentials" aria-label="Fill in demo credentials" style="flex:none;width:44px;height:44px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur) var(--ease)" style-hover="background:var(--primary-hover)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/copy.svg) center/contain no-repeat"></span></button>
+        </div>
+      </sc-if>
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding-top:var(--space-2);box-shadow:inset 0 1px 0 var(--border);font-size:13px;color:var(--text-subtle)"><span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield-check.svg) center/contain no-repeat"></span>Protected by bot detection · <a href="#">Seller policies</a> · <a href="Login.dc.html">Shopper sign in</a></div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Default&quot;,&quot;Loading&quot;,&quot;Error&quot;],&quot;default&quot;:&quot;Default&quot;,&quot;tsType&quot;:&quot;'Default'|'Loading'|'Error'&quot;,&quot;section&quot;:&quot;Preview&quot;}}">
+const IC = n => 'url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/' + n + '.svg) center/contain no-repeat';
+const DEMO = ['demo@marlowfinch.com', 'finch2026'];
+class Component extends DCLogic {
+  state = { w: 1440, mode: 'login', email: '', pw: '', show: false, remember: true, touched: false, busy: false, err: '', ok: '' };
+  rootRef = el => { if (!el || this.el === el) return; this.el = el; this.ro && this.ro.disconnect(); this.ro = new ResizeObserver(e => { const w = Math.round(e[0].contentRect.width); if (Math.abs(w - this.state.w) > 2) this.setState({ w }); }); this.ro.observe(el); };
+  componentDidMount() { this.seed(); }
+  componentDidUpdate(pp) { if (pp.state !== this.props.state) this.seed(); }
+  componentWillUnmount() { this.ro && this.ro.disconnect(); clearTimeout(this.t); }
+  seed() {
+    const v = (this.props.state || 'Default').toLowerCase();
+    this.setState({ mode: 'login', busy: v === 'loading', email: v === 'default' ? '' : DEMO[0], pw: v === 'default' ? '' : 'finch2025', touched: false, ok: '',
+      err: v === 'error' ? 'That email and password don’t match a Seller Hub account. Check for typos, or reset your password.' : '' });
+  }
+  renderVals() {
+    const s = this.state, forgot = s.mode === 'forgot', compact = s.w < 960;
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email), pwOk = s.pw.length >= 8;
+    const eBad = s.touched && !emailOk, pBad = s.touched && !forgot && !pwOk;
+    const ring = b => b ? 'inset 0 0 0 1.5px var(--error-500)' : 'inset 0 0 0 1px var(--border-strong)';
+    return {
+      rootRef: this.rootRef, cols: compact ? 'minmax(0,1fr)' : 'minmax(0,1.15fr) minmax(0,1fr)', showAside: !compact, compact,
+      mainPad: compact ? 'var(--space-5) var(--space-2)' : 'var(--space-6) clamp(32px,5vw,80px)',
+      title: forgot ? 'Reset password' : 'Sign in', subtitle: forgot ? 'Enter your store email and we’ll send a reset link.' : 'Welcome back to Seller Hub.',
+      isForgot: forgot, showPw: !forgot, showDemo: !forgot,
+      email: s.email, pw: s.pw, remember: s.remember,
+      onEmail: e => this.setState({ email: e.target.value, err: '' }), onPw: e => this.setState({ pw: e.target.value, err: '' }), onRemember: e => this.setState({ remember: e.target.checked }),
+      emailRing: ring(eBad), pwRing: ring(pBad), emailErr: eBad, pwErr: pBad,
+      pwType: s.show ? 'text' : 'password', pwMask: IC(s.show ? 'eye' : 'eye-off'), pwLbl: s.show ? 'Hide password' : 'Show password', togglePw: () => this.setState({ show: !s.show }),
+      showErr: !!s.err, errText: s.err, showOk: !!s.ok, okText: s.ok,
+      toForgot: () => this.setState({ mode: 'forgot', err: '', ok: '', touched: false }), toLogin: () => this.setState({ mode: 'login', err: '', ok: '', touched: false }),
+      useDemo: () => this.setState({ email: DEMO[0], pw: DEMO[1], err: '', touched: false }),
+      busy: s.busy, btnLbl: s.busy ? (forgot ? 'Sending…' : 'Signing in…') : (forgot ? 'Send reset link' : 'Sign in'),
+      submit: e => {
+        e.preventDefault();
+        if (s.busy) return;
+        if (!emailOk || (!forgot && !pwOk)) { this.setState({ touched: true }); return; }
+        this.setState({ busy: true, err: '', ok: '' });
+        clearTimeout(this.t);
+        this.t = setTimeout(() => {
+          if (forgot) { this.setState({ busy: false, mode: 'login', ok: 'If ' + s.email + ' has a Seller Hub account, a reset link is on its way.' }); return; }
+          if (s.email.toLowerCase() === DEMO[0] && s.pw === DEMO[1]) { this.setState({ ok: 'Signed in — opening your dashboard…' }); this.t = setTimeout(() => { window.location.href = 'Vendor Dashboard.dc.html'; }, 600); return; }
+          this.setState({ busy: false, err: 'That email and password don’t match a Seller Hub account. Check for typos, or reset your password.' });
+        }, 900);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

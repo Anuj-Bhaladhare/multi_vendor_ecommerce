@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="stoa-tokens.css" rel="stylesheet">
+</helmet>
+<div style="min-height:100vh;background:{{ outerBg }};padding:{{ outerPad }};font-family:var(--font-body);font-size:var(--fs-body);color:var(--text);line-height:1.5">
+<div ref="{{ rootRef }}" data-ui="SidebarProvider" style="position:relative;max-width:{{ frameW }};min-height:{{ frameMinH }};margin:0 auto;background:var(--bg);display:flex;border-radius:{{ frameRadius }};box-shadow:{{ frameShadow }};overflow:clip">
+
+  <sc-if value="{{ showScrim }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeDrawer }}" style="position:absolute;inset:0;z-index:70;background:var(--scrim)"></div>
+  </sc-if>
+
+  <div data-ui="Sidebar" style="display:{{ sideDisplay }};position:{{ sidePos }};top:0;left:0;bottom:0;z-index:80;height:{{ sideH }};flex:none;transform:{{ sideTransform }};transition:transform var(--dur) var(--ease);box-shadow:{{ sideShadow }}">
+    <nav aria-label="Admin sections" style="width:72px;flex:none;background:var(--neutral-950);display:flex;flex-direction:column;align-items:center;gap:6px;padding:var(--space-2) 0">
+      <a href="AdminDashboard.dc.html" aria-label="Stoa Admin" style="width:44px;height:44px;margin-bottom:var(--space-1-5);border-radius:var(--radius-sm);background:var(--brand-700);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-0.05em;color:var(--neutral-0);line-height:1">s<span style="color:var(--accent-500)">.</span></a>
+      <sc-for list="{{ railItems }}" as="r" hint-placeholder-count="9">
+        <button onClick="{{ r.onClick }}" title="{{ r.label }}" aria-label="{{ r.label }}" style="width:44px;height:44px;border:0;border-radius:var(--radius-sm);background:{{ r.bg }};color:{{ r.fg }};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)" style-hover="background:var(--on-dark-10);color:var(--neutral-0)"><span style="width:20px;height:20px;background:currentColor;mask:{{ r.mask }}"></span></button>
+      </sc-for>
+      <span style="flex:1"></span>
+      <button title="Stoa AI support agent" aria-label="Stoa AI support agent" style="width:44px;height:44px;border:0;border-radius:var(--radius-sm);background:var(--on-dark-6);color:var(--brand-300);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--on-dark-10)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/bot.svg) center/contain no-repeat"></span></button>
+    </nav>
+    <sc-if value="{{ panelShow }}" hint-placeholder-val="{{ true }}">
+      <div style="width:236px;flex:none;background:var(--surface);box-shadow:inset -1px 0 0 var(--border);display:flex;flex-direction:column;padding:var(--space-3) var(--space-2) var(--space-2);overflow-y:auto;min-height:0">
+        <div style="display:flex;align-items:center;gap:10px;padding:0 var(--space-1) var(--space-2)">
+          <span style="flex:none;width:36px;height:36px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--neutral-0);display:flex;align-items:center;justify-content:center"><span style="width:17px;height:17px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield.svg) center/contain no-repeat"></span></span>
+          <span style="display:flex;flex-direction:column;line-height:1.25;min-width:0"><span style="font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Stoa Admin</span><span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-muted)"><span style="width:12px;height:12px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/key-round.svg) center/contain no-repeat"></span>Master admin</span></span>
+        </div>
+        <span style="height:1px;background:var(--border);margin:0 var(--space-1) var(--space-2)"></span>
+        <span style="padding:0 var(--space-1);font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600;letter-spacing:-0.015em">{{ panelTitle }}</span>
+        <sc-for list="{{ panelGroups }}" as="g" hint-placeholder-count="1">
+          <div style="display:flex;flex-direction:column;gap:2px;margin-top:var(--space-2)">
+            <span style="padding:0 var(--space-1) 6px;font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">{{ g.h }}</span>
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+              <button onClick="{{ it.onClick }}" style="position:relative;display:flex;align-items:center;gap:10px;height:40px;padding:0 var(--space-1-5);border:0;border-radius:var(--radius-sm);background:{{ it.bg }};color:{{ it.fg }};font-size:14px;font-weight:{{ it.weight }};text-align:left;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:{{ it.mask }}"></span>{{ it.label }}</button>
+            </sc-for>
+          </div>
+        </sc-for>
+        <span style="flex:1;min-height:var(--space-4)"></span>
+        <a href="#" data-ui="Card" style="display:flex;flex-direction:column;gap:10px;padding:var(--space-2);border-radius:var(--radius-md);background:var(--brand-900);color:var(--neutral-0);transition:transform var(--dur) var(--ease)" style-hover="transform:translateY(-2px);color:var(--neutral-0)">
+          <span style="display:flex;align-items:center;gap:10px">
+            <span style="flex:none;width:34px;height:34px;border-radius:var(--radius-sm);background:var(--on-dark-10);display:flex;align-items:center;justify-content:center"><span style="width:17px;height:17px;background:var(--brand-200);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/list-checks.svg) center/contain no-repeat"></span></span>
+            <span style="flex:1;display:flex;flex-direction:column;line-height:1.25"><span style="font-weight:600;font-size:14px">Setup guide</span><span style="font-size:12px;color:var(--on-dark-70)">38% complete</span></span>
+            <span style="width:16px;height:16px;background:var(--on-dark-70);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span>
+          </span>
+          <span data-ui="Progress" style="height:6px;border-radius:var(--radius-full);background:var(--on-dark-20);overflow:hidden"><span style="display:block;width:38%;height:100%;border-radius:inherit;background:var(--accent-500)"></span></span>
+        </a>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <header style="position:sticky;top:0;z-index:40;height:64px;flex:none;display:flex;align-items:center;gap:var(--space-1-5);padding:0 {{ contentPadX }};background:var(--surface-glass);backdrop-filter:blur(18px);box-shadow:var(--shadow-xs)">
+      <button onClick="{{ toggleSide }}" aria-label="Toggle sidebar" style="flex:none;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken);color:var(--text)"><span style="width:20px;height:20px;background:currentColor;mask:{{ sideBtnMask }}"></span></button>
+      <nav data-ui="Breadcrumb" aria-label="Breadcrumb" style="display:flex;align-items:center;gap:6px;font-size:var(--fs-small);min-width:0;overflow:hidden;white-space:nowrap">
+        <a href="AdminVendorList.dc.html" style="color:var(--text-muted)" style-hover="color:var(--primary)">People</a>
+        <span style="width:13px;height:13px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span>
+        <span style="font-weight:600;color:var(--text)">Vendor list</span>
+      </nav>
+      <span style="flex:1"></span>
+      <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+        <label data-ui="Command" style="display:flex;align-items:center;gap:8px;width:260px;height:40px;padding:0 6px 0 14px;border-radius:var(--radius-full);background:var(--surface-sunken);cursor:text">
+          <span style="width:16px;height:16px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search.svg) center/contain no-repeat"></span>
+          <input placeholder="Search orders, sellers, products" style="flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:13.5px">
+          <span style="height:26px;padding:0 8px;border-radius:var(--radius-full);background:var(--surface);font-family:var(--font-mono);font-size:11px;color:var(--text-muted);display:flex;align-items:center">⌘K</span>
+        </label>
+      </sc-if>
+      <div style="display:flex;align-items:center;gap:var(--space-half)">
+        <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+          <a href="Home.dc.html" title="View storefront" style="display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;margin:0 var(--space-1);border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--neutral-150);color:var(--text)"><span style="width:15px;height:15px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/globe.svg) center/contain no-repeat"></span>View marketplace</a>
+        </sc-if>
+        <button aria-label="Notifications" style="position:relative;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/bell.svg) center/contain no-repeat"></span><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:var(--radius-full);background:var(--error-500);color:var(--neutral-0);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">5</span></button>
+        <button aria-label="New orders" style="position:relative;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shopping-bag.svg) center/contain no-repeat"></span><span style="position:absolute;top:6px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--neutral-0);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">64</span></button>
+        <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+          <button aria-label="Support tickets" style="width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/life-buoy.svg) center/contain no-repeat"></span></button>
+          <button onClick="{{ fullscreen }}" aria-label="Full screen" style="width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken);color:var(--text)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/maximize.svg) center/contain no-repeat"></span></button>
+        </sc-if>
+        <div ref="{{ menuRef }}" onMouseEnter="{{ openMenu }}" onMouseLeave="{{ closeMenuSoon }}" data-ui="DropdownMenu" style="position:relative">
+        <button onClick="{{ toggleMenu }}" aria-haspopup="menu" aria-expanded="{{ menuOpen }}" data-ui="DropdownMenuTrigger" style="display:flex;align-items:center;gap:10px;height:46px;padding:0 10px 0 4px;margin-left:var(--space-half);border:0;border-radius:var(--radius-full);background:{{ menuBtnBg }};cursor:pointer;text-align:left;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)">
+          <span data-ui="Avatar" style="position:relative;width:38px;height:38px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--neutral-0);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:14px;font-weight:700">EA<span style="position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:var(--radius-full);background:var(--success-500);box-shadow:0 0 0 2px var(--surface)"></span></span>
+          <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+            <span style="display:flex;flex-direction:column;line-height:1.2;white-space:nowrap"><span style="font-size:14px;font-weight:600">Elena</span><span style="font-size:12px;color:var(--text-muted)">Master admin</span></span>
+            <span style="width:15px;height:15px;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat;transform:rotate({{ menuRot }});transition:transform var(--dur) var(--ease)"></span>
+          </sc-if>
+        </button>
+        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:100%;right:0;z-index:60;padding-top:8px">
+          <div role="menu" data-ui="DropdownMenuContent" style="width:240px;padding:var(--space-1);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-xl);display:flex;flex-direction:column;gap:2px;animation:stoa-rise var(--dur) var(--ease)">
+            <div style="display:flex;flex-direction:column;padding:8px 10px 10px;line-height:1.3"><span style="font-size:14px;font-weight:600">Elena Alvarez</span><span style="font-size:12px;color:var(--text-muted)">e****@stoa.market</span></div>
+            <span style="height:1px;background:var(--border);margin:0 4px 4px"></span>
+            <a href="#" role="menuitem" data-ui="DropdownMenuItem" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--radius-sm);color:var(--text);font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:var(--text-muted);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/user-cog.svg) center/contain no-repeat"></span>Profile settings</a>
+            <a href="#" role="menuitem" data-ui="DropdownMenuItem" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--radius-sm);color:var(--text);font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:var(--text-muted);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield-check.svg) center/contain no-repeat"></span>Roles &amp; permissions</a>
+            <span style="height:1px;background:var(--border);margin:4px"></span>
+            <a href="Login.dc.html" role="menuitem" data-ui="DropdownMenuItem" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--radius-sm);color:var(--error-700);font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--error-50);color:var(--error-700)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/log-out.svg) center/contain no-repeat"></span>Logout</a>
+          </div>
+          </div>
+        </sc-if>
+        </div>
+      </div>
+    </header>
+
+    <main style="flex:1;display:flex;flex-direction:column;gap:var(--space-3);padding:{{ contentPadY }} {{ contentPadX }} var(--space-5)">
+      <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+        <h1 style="margin:0;display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600">Vendor list<span data-ui="Badge" style="height:26px;padding:0 10px;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:0;display:flex;align-items:center;font-variant-numeric:tabular-nums">{{ total }}</span></h1>
+        <span style="color:var(--text-muted);text-wrap:pretty">Every seller on Stoa — status, catalog size and order volume at a glance.</span>
+      </div>
+
+      <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+        <div role="alert" data-ui="Alert variant=destructive" style="display:flex;align-items:center;gap:var(--space-1-5);flex-wrap:wrap;padding:var(--space-1-5) var(--space-2);border-radius:var(--radius-md);background:var(--error-50);color:var(--error-700)">
+          <span style="width:20px;height:20px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/triangle-alert.svg) center/contain no-repeat"></span>
+          <span style="flex:1;min-width:220px;display:flex;flex-direction:column;line-height:1.35"><b style="font-weight:600">Vendors couldn’t load</b><span style="font-size:var(--fs-small)">The seller directory timed out. Nothing has changed — retry in a moment.</span></span>
+          <button onClick="{{ retry }}" style="display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:var(--radius-full);background:var(--surface);color:var(--error-700);font-weight:600;font-size:13px;cursor:pointer;box-shadow:var(--shadow-xs)" style-hover="background:var(--neutral-50)"><span style="width:14px;height:14px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/refresh-cw.svg) center/contain no-repeat"></span>Retry</button>
+        </div>
+      </sc-if>
+
+      <section data-ui="Card" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0">
+        <div style="display:flex;align-items:center;gap:var(--space-1-5);flex-wrap:wrap;padding:{{ cardPad }}">
+          <label data-ui="InputGroup" style="flex:1 1 260px;max-width:420px;display:flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 16px;border-radius:var(--radius-full);background:var(--surface-sunken);cursor:text">
+            <span style="width:16px;height:16px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search.svg) center/contain no-repeat"></span>
+            <input value="{{ q }}" onChange="{{ onQ }}" placeholder="Search by shop or vendor name" aria-label="Search vendors" data-ui="Input" style="flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:14px">
+            <sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ clearQ }}" aria-label="Clear search" style="width:32px;height:32px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:var(--surface);color:var(--text)"><span style="width:15px;height:15px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/x.svg) center/contain no-repeat"></span></button></sc-if>
+          </label>
+          <span style="flex:1"></span>
+          <div style="display:flex;align-items:center;gap:var(--space-1);flex-wrap:wrap">
+            <button type="button" onClick="{{ exportCsv }}" data-ui="Button variant=outline" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:var(--radius-full);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border-strong);color:var(--text);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted);box-shadow:inset 0 0 0 1px var(--neutral-300);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/download.svg) center/contain no-repeat"></span>Export</button>
+            <div ref="{{ sortRef }}" data-ui="DropdownMenu" style="position:relative">
+              <button type="button" onClick="{{ toggleSort }}" aria-haspopup="menu" aria-expanded="{{ sortOpen }}" data-ui="DropdownMenuTrigger" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:var(--radius-full);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border-strong);color:var(--text);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted);box-shadow:inset 0 0 0 1px var(--neutral-300);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-up-down.svg) center/contain no-repeat"></span>{{ sortLabel }}<span style="width:14px;height:14px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat;transform:rotate({{ sortRot }});transition:transform var(--dur) var(--ease)"></span></button>
+              <sc-if value="{{ sortOpen }}" hint-placeholder-val="{{ false }}">
+                <div role="menu" data-ui="DropdownMenuContent" style="position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:220px;padding:var(--space-1);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-xl);display:flex;flex-direction:column;gap:2px;animation:stoa-rise var(--dur) var(--ease)">
+                  <span style="padding:6px 10px;font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">Sort by</span>
+                  <sc-for list="{{ sorts }}" as="o" hint-placeholder-count="5">
+                    <button type="button" role="menuitemradio" aria-checked="{{ o.on }}" onClick="{{ o.onClick }}" data-ui="DropdownMenuRadioItem" style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:40px;padding:0 10px;border:0;border-radius:var(--radius-sm);background:{{ o.bg }};color:{{ o.fg }};font-size:14px;font-weight:{{ o.weight }};text-align:left;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted)">{{ o.label }}<span style="width:16px;height:16px;flex:none;background:currentColor;opacity:{{ o.check }};mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/check.svg) center/contain no-repeat"></span></button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+            <a href="AdminAddVendor.dc.html" data-ui="Button" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease)" style-hover="background:var(--primary-hover);color:var(--primary-fg)"><span style="width:17px;height:17px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/plus.svg) center/contain no-repeat"></span>Add new vendor</a>
+          </div>
+        </div>
+
+        <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+          <div aria-busy="true" style="display:flex;flex-direction:column">
+            <span style="height:44px;background:var(--surface-muted);box-shadow:inset 0 1px 0 var(--border),inset 0 -1px 0 var(--border)"></span>
+            <sc-for list="{{ skel }}" as="s" hint-placeholder-count="6">
+              <div style="display:flex;align-items:center;gap:var(--space-2);padding:16px {{ cardPad }};box-shadow:inset 0 -1px 0 var(--border)">
+                <span style="width:44px;height:44px;flex:none;border-radius:var(--radius-sm);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span>
+                <span style="flex:1;display:flex;flex-direction:column;gap:8px"><span style="width:38%;height:14px;border-radius:var(--radius-xs);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span><span style="width:24%;height:11px;border-radius:var(--radius-xs);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span></span>
+                <span style="width:84px;height:26px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showTable }}" hint-placeholder-val="{{ true }}">
+          <div style="overflow-x:auto">
+            <div data-ui="Table" role="table" aria-label="Vendors" style="min-width:1120px">
+              <div role="row" data-ui="TableHeader" style="display:grid;grid-template-columns:44px minmax(240px,1.6fr) minmax(160px,1fr) minmax(220px,1.3fr) 128px 96px 96px 56px;gap:var(--space-2);align-items:center;height:44px;padding:0 {{ cardPad }};background:var(--surface-muted);box-shadow:inset 0 1px 0 var(--border),inset 0 -1px 0 var(--border);font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">
+                <span>SL</span><span>Shop</span><span>Vendor</span><span>Contact info</span><span>Status</span><span style="text-align:right">Products</span><span style="text-align:right">Orders</span><span style="text-align:right">Action</span>
+              </div>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+                <div role="row" data-ui="TableRow" style="display:grid;grid-template-columns:44px minmax(240px,1.6fr) minmax(160px,1fr) minmax(220px,1.3fr) 128px 96px 96px 56px;gap:var(--space-2);align-items:center;padding:14px {{ cardPad }};box-shadow:inset 0 -1px 0 var(--border);transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted)">
+                  <span style="font-family:var(--font-mono);font-size:12.5px;color:var(--text-subtle)">{{ r.sl }}</span>
+                  <span style="display:flex;align-items:center;gap:12px;min-width:0">
+                    <span data-ui="Avatar" style="flex:none;width:44px;height:44px;border-radius:var(--radius-sm);background:{{ r.tint }};color:{{ r.ink }};display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:15px;font-weight:700">{{ r.initials }}</span>
+                    <span style="display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;line-height:1.3">
+                      <a href="Vendor Store.dc.html" style="max-width:100%;font-weight:600;font-size:14.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" style-hover="color:var(--primary)">{{ r.shop }}</a>
+                      <sc-if value="{{ r.vacation }}" hint-placeholder-val="{{ false }}"><span data-ui="Badge" style="display:flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:var(--radius-full);background:var(--warning-50);color:var(--warning-700);font-size:11.5px;font-weight:600"><span style="width:12px;height:12px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/palmtree.svg) center/contain no-repeat"></span>On vacation</span></sc-if>
+                      <sc-if value="{{ r.working }}" hint-placeholder-val="{{ true }}"><span style="max-width:100%;font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.cat }}</span></sc-if>
+                    </span>
+                  </span>
+                  <span style="display:flex;flex-direction:column;min-width:0;line-height:1.35"><span style="font-size:14px;font-weight:500">{{ r.vendor }}</span><span style="font-size:12px;color:var(--text-muted)">Joined {{ r.joined }}</span></span>
+                  <span style="display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.35"><span style="display:flex;align-items:center;gap:6px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="width:13px;height:13px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/mail.svg) center/contain no-repeat"></span>{{ r.email }}</span><span style="display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12px;color:var(--text-muted);white-space:nowrap"><span style="width:13px;height:13px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/phone.svg) center/contain no-repeat"></span>{{ r.phone }}</span></span>
+                  <span><span data-ui="Badge" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--radius-full);background:{{ r.sTint }};color:{{ r.sInk }};font-size:12px;font-weight:600;white-space:nowrap"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:currentColor"></span>{{ r.status }}</span></span>
+                  <span style="text-align:right;font-weight:600;font-variant-numeric:tabular-nums">{{ r.products }}</span>
+                  <span style="text-align:right;font-weight:600;font-variant-numeric:tabular-nums">{{ r.orders }}</span>
+                  <span style="display:flex;justify-content:flex-end"><a href="Vendor Store.dc.html" title="View vendor" aria-label="View vendor" data-ui="Button variant=ghost size=icon" style="width:38px;height:38px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);display:flex;align-items:center;justify-content:center;transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)" style-hover="background:var(--primary-subtle);color:var(--primary)"><span style="width:17px;height:17px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/eye.svg) center/contain no-repeat"></span></a></span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showCards }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:var(--space-1);padding:0 {{ cardPad }}">
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+              <a href="Vendor Store.dc.html" data-ui="Card" style="display:flex;flex-direction:column;gap:12px;padding:var(--space-2);border-radius:var(--radius-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);color:var(--text);transition:box-shadow var(--dur) var(--ease)" style-hover="box-shadow:inset 0 0 0 1px var(--border-strong),var(--shadow-md);color:var(--text)">
+                <span style="display:flex;align-items:center;gap:12px">
+                  <span data-ui="Avatar" style="flex:none;width:44px;height:44px;border-radius:var(--radius-sm);background:{{ r.tint }};color:{{ r.ink }};display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:15px;font-weight:700">{{ r.initials }}</span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3"><span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.shop }}</span><span style="font-size:12.5px;color:var(--text-muted)">{{ r.vendor }}</span></span>
+                  <span data-ui="Badge" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:var(--radius-full);background:{{ r.sTint }};color:{{ r.sInk }};font-size:11.5px;font-weight:600"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:currentColor"></span>{{ r.status }}</span>
+                </span>
+                <sc-if value="{{ r.vacation }}" hint-placeholder-val="{{ false }}"><span data-ui="Badge" style="align-self:flex-start;display:flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:var(--radius-full);background:var(--warning-50);color:var(--warning-700);font-size:11.5px;font-weight:600"><span style="width:12px;height:12px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/palmtree.svg) center/contain no-repeat"></span>On vacation</span></sc-if>
+                <span style="display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--text-muted)"><span style="overflow:hidden;text-overflow:ellipsis">{{ r.email }}</span><span style="font-family:var(--font-mono);font-size:12px">{{ r.phone }}</span></span>
+                <span style="display:flex;align-items:center;gap:var(--space-2);padding-top:10px;box-shadow:inset 0 1px 0 var(--border);font-size:13px">
+                  <span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-size:11.5px;color:var(--text-subtle)">Products</span><b style="font-weight:600;font-variant-numeric:tabular-nums">{{ r.products }}</b></span>
+                  <span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-size:11.5px;color:var(--text-subtle)">Orders</span><b style="font-weight:600;font-variant-numeric:tabular-nums">{{ r.orders }}</b></span>
+                  <span style="flex:1"></span>
+                  <span style="display:flex;align-items:center;gap:4px;font-weight:600;color:var(--primary)">View<span style="width:14px;height:14px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span></span>
+                </span>
+              </a>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ noVendors }}" hint-placeholder-val="{{ false }}">
+          <div data-ui="Empty" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--space-8) var(--space-2);text-align:center;box-shadow:inset 0 1px 0 var(--border)">
+            <span style="width:56px;height:56px;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);display:flex;align-items:center;justify-content:center"><span style="width:26px;height:26px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/store.svg) center/contain no-repeat"></span></span>
+            <span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">No vendors yet</span>
+            <span style="font-size:var(--fs-small);color:var(--text-muted);max-width:340px">Add your first seller or approve an application — they’ll be listed here with their catalog and orders.</span>
+            <a href="AdminAddVendor.dc.html" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease);margin-top:8px" style-hover="background:var(--primary-hover);color:var(--primary-fg)"><span style="width:17px;height:17px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/plus.svg) center/contain no-repeat"></span>Add new vendor</a>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}">
+          <div data-ui="Empty" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--space-6) var(--space-2);text-align:center;box-shadow:inset 0 1px 0 var(--border)">
+            <span style="width:52px;height:52px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search-x.svg) center/contain no-repeat"></span></span>
+            <span style="font-weight:600">No vendors match “{{ q }}”</span>
+            <span style="font-size:var(--fs-small);color:var(--text-muted)">Try a shop name or the vendor’s first name.</span>
+            <button type="button" onClick="{{ clearQ }}" style="margin-top:6px;height:38px;padding:0 16px;border:0;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);font-weight:600;cursor:pointer" style-hover="background:var(--brand-100)">Clear search</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--space-6) var(--space-2);text-align:center;box-shadow:inset 0 1px 0 var(--border)">
+            <span style="width:52px;height:52px;border-radius:var(--radius-full);background:var(--error-50);color:var(--error-500);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/cloud-off.svg) center/contain no-repeat"></span></span>
+            <span style="font-weight:600">Couldn’t load vendors</span>
+            <button onClick="{{ retry }}" style="margin-top:4px;height:38px;padding:0 16px;border:0;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);font-weight:600;cursor:pointer" style-hover="background:var(--brand-100)">Try again</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showFooter }}" hint-placeholder-val="{{ true }}">
+          <div data-ui="Pagination" style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;padding:var(--space-2) {{ cardPad }}">
+            <span style="font-size:var(--fs-small);color:var(--text-muted)">Showing <b style="font-weight:600;color:var(--text)">{{ rangeText }}</b> of {{ shown }} vendors</span>
+            <span style="display:flex;align-items:center;gap:4px">
+              <button type="button" disabled aria-label="Previous page" style="width:36px;height:36px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-subtle);display:flex;align-items:center;justify-content:center;opacity:0.5"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-left.svg) center/contain no-repeat"></span></button>
+              <span aria-current="page" style="width:36px;height:36px;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600">1</span>
+              <button type="button" disabled aria-label="Next page" style="width:36px;height:36px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-subtle);display:flex;align-items:center;justify-content:center;opacity:0.5"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span></button>
+            </span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ footPad }}" hint-placeholder-val="{{ false }}"><span style="height:var(--space-2)"></span></sc-if>
+      </section>
+
+      <footer style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;padding-top:var(--space-2);font-size:var(--fs-small);color:var(--text-subtle)">
+        <span>© 2026 Stoa Marketplace · Admin console · Payments by Stripe</span>
+        <span style="display:flex;gap:var(--space-2)"><a href="#" style="color:var(--text-muted)" style-hover="color:var(--primary)">Marketplace policies</a><a href="#" style="color:var(--text-muted)" style-hover="color:var(--primary)">Fees</a><a href="#" style="color:var(--text-muted)" style-hover="color:var(--primary)">Help center</a></span>
+      </footer>
+    </main>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Default&quot;,&quot;Loading&quot;,&quot;Empty&quot;,&quot;Error&quot;],&quot;default&quot;:&quot;Default&quot;,&quot;tsType&quot;:&quot;'Default'|'Loading'|'Empty'|'Error'&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;frame&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Desktop&quot;,&quot;Mobile&quot;],&quot;default&quot;:&quot;Desktop&quot;,&quot;tsType&quot;:&quot;'Desktop'|'Mobile'&quot;,&quot;section&quot;:&quot;Preview&quot;}}">
+const IC = n => 'url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/' + n + '.svg) center/contain no-repeat';
+const num = n => n.toLocaleString('en-US');
+const TONE = {
+  warning: ['var(--warning-50)', 'var(--warning-700)'], info: ['var(--info-50)', 'var(--info-700)'],
+  brand: ['var(--primary-subtle)', 'var(--primary)'], success: ['var(--success-50)', 'var(--success-700)'],
+  neutral: ['var(--surface-sunken)', 'var(--neutral-700)'], error: ['var(--error-50)', 'var(--error-700)'],
+  accent: ['var(--accent-50)', 'var(--accent-700)']
+};
+const TONES = ['brand', 'info', 'accent', 'success', 'neutral', 'warning'];
+const initials = s => s.replace(/&/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase();
+const RAIL = [
+  ['home', 'house', 'Home', [['Overview', [['Dashboard', 'layout-dashboard', 'AdminDashboard.dc.html'], ['POS', 'monitor']]]]],
+  ['orders', 'shopping-bag', 'Orders', [['Orders', [['All orders', 'list', 'AdminAllOrder.dc.html'], ['Pending', 'clock'], ['Confirmed', 'circle-check'], ['Packaging', 'package'], ['Out for delivery', 'truck'], ['Delivered', 'package-check'], ['Returned', 'undo-2'], ['Failed to deliver', 'circle-x'], ['Canceled', 'ban']]], ['Refunds', [['Refund requests', 'receipt']]]]],
+  ['products', 'package', 'Catalog', [['In-house products', [['Product list', 'list', 'AdminProductList.dc.html'], ['Add new product', 'package-plus', 'AdminProductAdd.dc.html'], ['Limited stock', 'package-minus'], ['Restock requests', 'bell-ring'], ['Bulk import', 'upload']]], ['Vendor products', [['New product requests', 'clock', 'AdminVendorProductList.dc.html#new'], ['Update requests', 'refresh-cw', 'AdminVendorProductList.dc.html#update'], ['Approved products', 'badge-check', 'AdminVendorProductList.dc.html#approved'], ['Denied products', 'circle-x', 'AdminVendorProductList.dc.html#denied']]], ['Organization', [['Categories', 'layers'], ['Brands', 'tag'], ['Product attributes', 'sliders-horizontal'], ['Product gallery', 'images']]]]],
+  ['people', 'users', 'People', [['Customers', [['Customer list', 'users', 'AdminCustomerList.dc.html'], ['Customer reviews', 'star', 'AdminCustomerReview.dc.html'], ['Wallet', 'wallet'], ['Wallet bonus setup', 'gift'], ['Loyalty points', 'gem'], ['Subscribers', 'mail']]], ['Vendors', [['Add new vendor', 'user-plus', 'AdminAddVendor.dc.html'], ['Vendor list', 'store', 'AdminVendorList.dc.html'], ['Vendor withdraws', 'banknote']]], ['Delivery', [['Delivery partners', 'bike'], ['Add delivery partner', 'user-round-plus'], ['Partner withdraws', 'hand-coins'], ['Emergency contacts', 'phone']]], ['Team', [['Employees', 'id-card'], ['Roles & permissions', 'shield-check']]], ['Support', [['Support tickets', 'life-buoy'], ['AI support agent', 'bot'], ['Contact form', 'mail-question']]]]],
+  ['promo', 'megaphone', 'Marketing', [['Promotions', [['Banners', 'image'], ['Coupons', 'ticket-percent'], ['Flash deals', 'zap']]]]],
+  ['reports', 'chart-column', 'Reports', [['Finance', [['Earnings', 'trending-up', 'AdminEarningReports.dc.html'], ['Transactions', 'arrow-left-right']]], ['Operations', [['Product report', 'package', 'AdminProductReport.dc.html'], ['Product stock', 'warehouse', 'AdminProductStock.dc.html'], ['Order report', 'shopping-bag', 'AdminOrderReport.dc.html']]], ['Tax', [['Admin tax report', 'landmark'], ['Vendor VAT report', 'receipt']]]]],
+  ['settings', 'settings-2', 'Settings', [['System', [['Business setup', 'building-2'], ['Payments · Stripe', 'credit-card'], ['Roles & admins', 'shield-check'], ['Policies', 'file-text']]]]]
+];
+const NAV_COUNTS = { 'Product list': '194', 'New product requests': '36', 'Update requests': '0', 'Approved products': '172', 'Denied products': '0' };
+const STATUS = { Active: 'success', Pending: 'warning', Suspended: 'error', Rejected: 'neutral' };
+const VENDORS = [
+  ['Lumen Home Electronics', 'Electronics', 'Marcus Holloway', 'm****@lumenhome.com', '4821', 'Active', false, 214, 1862, '2023-02-14'],
+  ['Marlow & Finch', 'Bags & leather', 'James Dawson', 'j****@marlowfinch.com', '3307', 'Active', false, 86, 1204, '2023-05-02'],
+  ['Kiln & Co. Ceramics', 'Home & kitchen', 'Ingrid Sørensen', 'i****@kilnandco.com', '9150', 'Active', true, 64, 731, '2023-08-21'],
+  ['Northfield Outdoor', 'Sports & outdoors', 'Alex Moreno', 'a****@northfield.co', '6642', 'Active', false, 142, 988, '2023-11-09'],
+  ['Atelier Verde', 'Women’s fashion', 'Sofia Bellini', 's****@atelierverde.com', '2218', 'Active', true, 97, 512, '2024-01-17'],
+  ['Sundial Books', 'Books', 'Theo Nakamura', 't****@sundialbooks.com', '7784', 'Active', false, 1240, 640, '2024-03-28'],
+  ['Cobalt Cycle Works', 'Cycling', 'Ewan McCrae', 'e****@cobaltcycle.com', '5091', 'Suspended', false, 39, 276, '2024-06-11'],
+  ['Little Fern Kids', 'Kids & baby', 'Hana Lee', 'h****@littlefern.com', '1436', 'Active', false, 51, 88, '2024-09-04'],
+  ['Pepper & Pine Kitchen', 'Grocery', 'Rosa Delgado', 'r****@pepperpine.com', '8803', 'Pending', false, 18, 0, '2026-11-30'],
+  ['Paws & Whiskers', 'Pet supplies', 'Owen Price', 'o****@pawswhiskers.com', '3925', 'Rejected', false, 0, 0, '2026-12-03']
+];
+const SORTS = [['newest', 'Newest joined'], ['oldest', 'Oldest joined'], ['az', 'Shop name A–Z'], ['products', 'Most products'], ['orders', 'Most orders']];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+class Component extends DCLogic {
+  state = { w: 1440, view: null, rail: 'people', nav: 'Vendor list', drawer: false, collapsed: false, q: '', sort: 'newest', sortOpen: false };
+  sortRef = React.createRef();
+  rootRef = { current: null };
+  menuRef = React.createRef();
+  setRoot = el => { this.rootRef.current = el; if (el) { this.observe(); this.measure(); } };
+  measure = () => { const el = this.rootRef.current; if (!el) return; const w = Math.round(el.getBoundingClientRect().width); if (w && Math.abs(w - this.state.w) > 2) this.setState({ w }); };
+  view() { return (this.state.view || this.props.state || 'Default').toLowerCase(); }
+  onDocDown = e => { if (this.state.menu && this.menuRef.current && !this.menuRef.current.contains(e.target)) this.setState({ menu: false }); this.pageDocDown && this.pageDocDown(e); };
+  onKey = e => { if (e.key === 'Escape') this.setState({ menu: false, sortOpen: false }); };
+  componentDidMount() { this.observe(); this.measure(); window.addEventListener('resize', this.measure); document.addEventListener('mousedown', this.onDocDown); document.addEventListener('keydown', this.onKey); }
+  componentDidUpdate(pp) { if (pp.state !== this.props.state && this.state.view) this.setState({ view: null }); this.observe(); }
+  componentWillUnmount() { window.removeEventListener('resize', this.measure); document.removeEventListener('mousedown', this.onDocDown); document.removeEventListener('keydown', this.onKey); this.ro && this.ro.disconnect(); clearTimeout(this.rt); clearTimeout(this.mt); this.pageUnmount && this.pageUnmount(); }
+  observe() {
+    const el = this.rootRef.current; if (!el || this.observed === el) return;
+    this.observed = el; this.ro && this.ro.disconnect();
+    this.ro = new ResizeObserver(e => { const w = Math.round(e[0].contentRect.width); if (Math.abs(w - this.state.w) > 2) this.setState({ w }); });
+    this.ro.observe(el);
+  }
+  shellVals() {
+    const { w, rail, nav, drawer, collapsed } = this.state;
+    const mobileFrame = (this.props.frame || 'Desktop') === 'Mobile';
+    const sideOverlay = w < 1024, mainW = w - (sideOverlay || collapsed ? 0 : 308);
+    const menuOpen = !!this.state.menu, isMobile = mainW < 640, isWide = mainW >= 1000;
+    const railItems = RAIL.map(([k, icon, label]) => ({ label, mask: IC(icon), bg: k === rail ? 'var(--brand-700)' : 'transparent', fg: k === rail ? 'var(--neutral-0)' : 'var(--neutral-400)', onClick: () => this.setState({ rail: k }) }));
+    const sec = RAIL.find(r => r[0] === rail);
+    const panelGroups = sec[3].map(([h, items]) => ({ h, items: items.map(([label, icon, href]) => {
+      const on = label === nav;
+      return { label, mask: IC(icon), bg: on ? 'var(--primary-subtle)' : 'transparent', fg: on ? 'var(--primary)' : 'var(--text-muted)', weight: on ? 600 : 500, onClick: () => (href && label !== nav) ? (window.location.href = href) : this.setState({ nav: label, drawer: false }) };
+    }) }));
+    return {
+      mainW, isMobile, isWide,
+      rootRef: this.setRoot, menuRef: this.menuRef, showHeaderExtras: mainW >= 1000,
+      menuOpen, menuRot: menuOpen ? '180deg' : '0deg', menuBtnBg: menuOpen ? 'var(--surface-sunken)' : 'transparent',
+      toggleMenu: () => { clearTimeout(this.mt); this.setState({ menu: true }); },
+      openMenu: () => { clearTimeout(this.mt); this.setState({ menu: true }); },
+      closeMenuSoon: () => { clearTimeout(this.mt); this.mt = setTimeout(() => this.setState({ menu: false }), 180); },
+      sideDisplay: !sideOverlay && collapsed ? 'none' : 'flex',
+      outerBg: mobileFrame ? 'var(--neutral-200)' : 'var(--bg)', outerPad: mobileFrame ? 'var(--space-4) var(--space-2)' : '0',
+      frameW: mobileFrame ? '390px' : 'none', frameMinH: mobileFrame ? '844px' : '100vh',
+      frameRadius: mobileFrame ? 'var(--radius-xl)' : '0', frameShadow: mobileFrame ? 'var(--shadow-xl)' : 'none',
+      sidePos: sideOverlay ? 'absolute' : 'sticky', sideH: sideOverlay ? 'auto' : '100vh',
+      sideTransform: sideOverlay && !drawer ? 'translateX(-105%)' : 'none', sideShadow: sideOverlay && drawer ? 'var(--shadow-xl)' : 'none',
+      showScrim: sideOverlay && drawer, closeDrawer: () => this.setState({ drawer: false }),
+      panelShow: sideOverlay ? true : !collapsed,
+      sideBtnMask: IC(sideOverlay ? 'menu' : (collapsed ? 'panel-left-open' : 'panel-left-close')),
+      toggleSide: () => sideOverlay ? this.setState({ drawer: !drawer }) : this.setState({ collapsed: !collapsed }),
+      fullscreen: () => { const d = document; d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen && d.documentElement.requestFullscreen().catch(() => {}); },
+      railItems, panelTitle: sec[2], panelGroups,
+      contentPadX: isMobile ? 'var(--space-2)' : 'var(--space-4)', contentPadY: isMobile ? 'var(--space-3)' : 'var(--space-4)',
+      cardPad: isMobile ? 'var(--space-2)' : 'var(--space-3)'
+    };
+  }
+  pageDocDown = e => { if (this.state.sortOpen && this.sortRef.current && !this.sortRef.current.contains(e.target)) this.setState({ sortOpen: false }); };
+  list() {
+    if (this.view() === 'empty') return [];
+    const q = this.state.q.trim().toLowerCase();
+    const rows = VENDORS.filter(v => !q || v[0].toLowerCase().includes(q) || v[2].toLowerCase().includes(q));
+    const by = { newest: (a, b) => b[9].localeCompare(a[9]), oldest: (a, b) => a[9].localeCompare(b[9]), az: (a, b) => a[0].localeCompare(b[0]), products: (a, b) => b[7] - a[7], orders: (a, b) => b[8] - a[8] }[this.state.sort];
+    return rows.slice().sort(by);
+  }
+  exportCsv = () => {
+    const rows = this.list(), esc = s => '"' + String(s).replace(/"/g, '""') + '"';
+    const csv = [['Shop', 'Category', 'Vendor', 'Email', 'Status', 'On vacation', 'Products', 'Orders', 'Joined']].concat(rows.map(v => [v[0], v[1], v[2], v[3], v[5], v[6] ? 'Yes' : 'No', v[7], v[8], v[9]])).map(r => r.map(esc).join(',')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'stoa-vendors.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  renderVals() {
+    const s = this.shellVals(), v = this.view();
+    const loading = v === 'loading', error = v === 'error', empty = v === 'empty';
+    const { q, sort, sortOpen } = this.state;
+    const list = this.list(), ok = !loading && !error;
+    const rows = list.map((x, i) => {
+      const t = TONE[TONES[VENDORS.indexOf(x) % TONES.length]], st = TONE[STATUS[x[5]]], d = new Date(x[9] + 'T00:00:00');
+      return { sl: i + 1, shop: x[0], cat: x[1], vendor: x[2], email: x[3], phone: '+1 ••• ••• ' + x[4], status: x[5], vacation: x[6], working: !x[6], products: num(x[7]), orders: num(x[8]), joined: MONTHS[d.getMonth()] + ' ' + d.getFullYear(), initials: initials(x[0]), tint: t[0], ink: t[1], sTint: st[0], sInk: st[1] };
+    });
+    return Object.assign(s, {
+      isLoading: loading, isError: error,
+      retry: () => { this.setState({ view: 'loading' }); clearTimeout(this.rt); this.rt = setTimeout(() => this.setState({ view: 'default' }), 1100); },
+      total: empty ? 0 : VENDORS.length,
+      q, hasQ: !!q, onQ: e => this.setState({ q: e.target.value }), clearQ: () => this.setState({ q: '' }),
+      exportCsv: this.exportCsv,
+      sortRef: this.sortRef, sortOpen, sortRot: sortOpen ? '180deg' : '0deg',
+      sortLabel: s.isMobile ? 'Sort' : SORTS.find(o => o[0] === sort)[1],
+      toggleSort: () => this.setState({ sortOpen: !sortOpen }),
+      sorts: SORTS.map(([k, label]) => ({ label, on: k === sort, bg: k === sort ? 'var(--primary-subtle)' : 'transparent', fg: k === sort ? 'var(--primary)' : 'var(--text)', weight: k === sort ? 600 : 500, check: k === sort ? 1 : 0, onClick: () => this.setState({ sort: k, sortOpen: false }) })),
+      skel: [0, 1, 2, 3, 4, 5], rows,
+      showTable: ok && rows.length > 0 && !s.isMobile, showCards: ok && rows.length > 0 && s.isMobile,
+      noVendors: ok && empty, noMatch: ok && !empty && rows.length === 0,
+      showFooter: ok && rows.length > 0, footPad: !(ok && rows.length > 0) && !loading,
+      shown: rows.length, rangeText: rows.length ? '1–' + rows.length : '0'
+    });
+  }
+}
+</script>
+</body>
+</html>

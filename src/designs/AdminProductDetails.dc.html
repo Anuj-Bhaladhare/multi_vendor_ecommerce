@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="stoa-tokens.css" rel="stylesheet">
+</helmet>
+<div style="min-height:100vh;background:{{ outerBg }};padding:{{ outerPad }};font-family:var(--font-body);font-size:var(--fs-body);color:var(--text);line-height:1.5">
+<div ref="{{ rootRef }}" data-ui="SidebarProvider" style="position:relative;max-width:{{ frameW }};min-height:{{ frameMinH }};margin:0 auto;background:var(--bg);display:flex;border-radius:{{ frameRadius }};box-shadow:{{ frameShadow }};overflow:clip">
+
+  <sc-if value="{{ showScrim }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeDrawer }}" style="position:absolute;inset:0;z-index:70;background:var(--scrim)"></div>
+  </sc-if>
+
+  <div data-ui="Sidebar" style="display:{{ sideDisplay }};position:{{ sidePos }};top:0;left:0;bottom:0;z-index:80;height:{{ sideH }};flex:none;transform:{{ sideTransform }};transition:transform var(--dur) var(--ease);box-shadow:{{ sideShadow }}">
+    <nav aria-label="Admin sections" style="width:72px;flex:none;background:var(--neutral-950);display:flex;flex-direction:column;align-items:center;gap:6px;padding:var(--space-2) 0">
+      <a href="AdminDashboard.dc.html" aria-label="Stoa Admin" style="width:44px;height:44px;margin-bottom:var(--space-1-5);border-radius:var(--radius-sm);background:var(--brand-700);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-0.05em;color:var(--neutral-0);line-height:1">s<span style="color:var(--accent-500)">.</span></a>
+      <sc-for list="{{ railItems }}" as="r" hint-placeholder-count="9">
+        <button onClick="{{ r.onClick }}" title="{{ r.label }}" aria-label="{{ r.label }}" style="width:44px;height:44px;border:0;border-radius:var(--radius-sm);background:{{ r.bg }};color:{{ r.fg }};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)" style-hover="background:var(--on-dark-10);color:var(--neutral-0)"><span style="width:20px;height:20px;background:currentColor;mask:{{ r.mask }}"></span></button>
+      </sc-for>
+      <span style="flex:1"></span>
+      <button title="Stoa AI support agent" aria-label="Stoa AI support agent" style="width:44px;height:44px;border:0;border-radius:var(--radius-sm);background:var(--on-dark-6);color:var(--brand-300);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--on-dark-10)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/bot.svg) center/contain no-repeat"></span></button>
+    </nav>
+    <sc-if value="{{ panelShow }}" hint-placeholder-val="{{ true }}">
+      <div style="width:236px;flex:none;background:var(--surface);box-shadow:inset -1px 0 0 var(--border);display:flex;flex-direction:column;padding:var(--space-3) var(--space-2) var(--space-2);overflow-y:auto;min-height:0">
+        <div style="display:flex;align-items:center;gap:10px;padding:0 var(--space-1) var(--space-2)">
+          <span style="flex:none;width:36px;height:36px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--neutral-0);display:flex;align-items:center;justify-content:center"><span style="width:17px;height:17px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield.svg) center/contain no-repeat"></span></span>
+          <span style="display:flex;flex-direction:column;line-height:1.25;min-width:0"><span style="font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Stoa Admin</span><span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-muted)"><span style="width:12px;height:12px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/key-round.svg) center/contain no-repeat"></span>Master admin</span></span>
+        </div>
+        <span style="height:1px;background:var(--border);margin:0 var(--space-1) var(--space-2)"></span>
+        <span style="padding:0 var(--space-1);font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600;letter-spacing:-0.015em">{{ panelTitle }}</span>
+        <sc-for list="{{ panelGroups }}" as="g" hint-placeholder-count="1">
+          <div style="display:flex;flex-direction:column;gap:2px;margin-top:var(--space-2)">
+            <span style="padding:0 var(--space-1) 6px;font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">{{ g.h }}</span>
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+              <button onClick="{{ it.onClick }}" style="position:relative;display:flex;align-items:center;gap:10px;height:40px;padding:0 var(--space-1-5);border:0;border-radius:var(--radius-sm);background:{{ it.bg }};color:{{ it.fg }};font-size:14px;font-weight:{{ it.weight }};text-align:left;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:{{ it.mask }}"></span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ it.label }}</span><sc-if value="{{ it.count }}" hint-placeholder-val="{{ false }}"><span style="flex:none;min-width:28px;height:22px;padding:0 7px;border-radius:var(--radius-full);background:{{ it.cTint }};font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums">{{ it.count }}</span></sc-if></button>
+            </sc-for>
+          </div>
+        </sc-for>
+        <span style="flex:1;min-height:var(--space-4)"></span>
+        <a href="#" data-ui="Card" style="display:flex;flex-direction:column;gap:10px;padding:var(--space-2);border-radius:var(--radius-md);background:var(--brand-900);color:var(--neutral-0);transition:transform var(--dur) var(--ease)" style-hover="transform:translateY(-2px);color:var(--neutral-0)">
+          <span style="display:flex;align-items:center;gap:10px">
+            <span style="flex:none;width:34px;height:34px;border-radius:var(--radius-sm);background:var(--on-dark-10);display:flex;align-items:center;justify-content:center"><span style="width:17px;height:17px;background:var(--brand-200);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/list-checks.svg) center/contain no-repeat"></span></span>
+            <span style="flex:1;display:flex;flex-direction:column;line-height:1.25"><span style="font-weight:600;font-size:14px">Setup guide</span><span style="font-size:12px;color:var(--on-dark-70)">38% complete</span></span>
+            <span style="width:16px;height:16px;background:var(--on-dark-70);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span>
+          </span>
+          <span data-ui="Progress" style="height:6px;border-radius:var(--radius-full);background:var(--on-dark-20);overflow:hidden"><span style="display:block;width:38%;height:100%;border-radius:inherit;background:var(--accent-500)"></span></span>
+        </a>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <header style="position:sticky;top:0;z-index:40;height:64px;flex:none;display:flex;align-items:center;gap:var(--space-1-5);padding:0 {{ contentPadX }};background:var(--surface-glass);backdrop-filter:blur(18px);box-shadow:var(--shadow-xs)">
+      <button onClick="{{ toggleSide }}" aria-label="Toggle sidebar" style="flex:none;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken);color:var(--text)"><span style="width:20px;height:20px;background:currentColor;mask:{{ sideBtnMask }}"></span></button>
+      <nav data-ui="Breadcrumb" aria-label="Breadcrumb" style="display:flex;align-items:center;gap:6px;font-size:var(--fs-small);min-width:0;overflow:hidden;white-space:nowrap">
+        <a href="AdminProductList.dc.html" style="color:var(--text-muted)" style-hover="color:var(--primary)">Catalog</a>
+        <span style="width:13px;height:13px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span>
+        <span style="font-weight:600;color:var(--text)">Product details</span>
+      </nav>
+      <span style="flex:1"></span>
+      <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+        <label data-ui="Command" style="display:flex;align-items:center;gap:8px;width:260px;height:40px;padding:0 6px 0 14px;border-radius:var(--radius-full);background:var(--surface-sunken);cursor:text">
+          <span style="width:16px;height:16px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search.svg) center/contain no-repeat"></span>
+          <input placeholder="Search orders, sellers, products" style="flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:13.5px">
+          <span style="height:26px;padding:0 8px;border-radius:var(--radius-full);background:var(--surface);font-family:var(--font-mono);font-size:11px;color:var(--text-muted);display:flex;align-items:center">⌘K</span>
+        </label>
+      </sc-if>
+      <div style="display:flex;align-items:center;gap:var(--space-half)">
+        <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+          <a href="Home.dc.html" title="View storefront" style="display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;margin:0 var(--space-1);border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--neutral-150);color:var(--text)"><span style="width:15px;height:15px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/globe.svg) center/contain no-repeat"></span>View marketplace</a>
+        </sc-if>
+        <button aria-label="Notifications" style="position:relative;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/bell.svg) center/contain no-repeat"></span><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:var(--radius-full);background:var(--error-500);color:var(--neutral-0);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">5</span></button>
+        <button aria-label="New orders" style="position:relative;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shopping-bag.svg) center/contain no-repeat"></span><span style="position:absolute;top:6px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--neutral-0);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">64</span></button>
+        <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+          <button aria-label="Support tickets" style="width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/life-buoy.svg) center/contain no-repeat"></span></button>
+          <button onClick="{{ fullscreen }}" aria-label="Full screen" style="width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken);color:var(--text)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/maximize.svg) center/contain no-repeat"></span></button>
+        </sc-if>
+        <div ref="{{ menuRef }}" onMouseEnter="{{ openMenu }}" onMouseLeave="{{ closeMenuSoon }}" data-ui="DropdownMenu" style="position:relative">
+        <button onClick="{{ toggleMenu }}" aria-haspopup="menu" aria-expanded="{{ menuOpen }}" data-ui="DropdownMenuTrigger" style="display:flex;align-items:center;gap:10px;height:46px;padding:0 10px 0 4px;margin-left:var(--space-half);border:0;border-radius:var(--radius-full);background:{{ menuBtnBg }};cursor:pointer;text-align:left;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)">
+          <span data-ui="Avatar" style="position:relative;width:38px;height:38px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--neutral-0);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:14px;font-weight:700">EA<span style="position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:var(--radius-full);background:var(--success-500);box-shadow:0 0 0 2px var(--surface)"></span></span>
+          <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+            <span style="display:flex;flex-direction:column;line-height:1.2;white-space:nowrap"><span style="font-size:14px;font-weight:600">Elena</span><span style="font-size:12px;color:var(--text-muted)">Master admin</span></span>
+            <span style="width:15px;height:15px;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat;transform:rotate({{ menuRot }});transition:transform var(--dur) var(--ease)"></span>
+          </sc-if>
+        </button>
+        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:100%;right:0;z-index:60;padding-top:8px">
+          <div role="menu" data-ui="DropdownMenuContent" style="width:240px;padding:var(--space-1);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-xl);display:flex;flex-direction:column;gap:2px;animation:stoa-rise var(--dur) var(--ease)">
+            <div style="display:flex;flex-direction:column;padding:8px 10px 10px;line-height:1.3"><span style="font-size:14px;font-weight:600">Elena Alvarez</span><span style="font-size:12px;color:var(--text-muted)">e****@stoa.market</span></div>
+            <span style="height:1px;background:var(--border);margin:0 4px 4px"></span>
+            <a href="#" role="menuitem" data-ui="DropdownMenuItem" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--radius-sm);color:var(--text);font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:var(--text-muted);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/user-cog.svg) center/contain no-repeat"></span>Profile settings</a>
+            <a href="#" role="menuitem" data-ui="DropdownMenuItem" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--radius-sm);color:var(--text);font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:var(--text-muted);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield-check.svg) center/contain no-repeat"></span>Roles &amp; permissions</a>
+            <span style="height:1px;background:var(--border);margin:4px"></span>
+            <a href="Login.dc.html" role="menuitem" data-ui="DropdownMenuItem" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--radius-sm);color:var(--error-700);font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--error-50);color:var(--error-700)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/log-out.svg) center/contain no-repeat"></span>Logout</a>
+          </div>
+          </div>
+        </sc-if>
+        </div>
+      </div>
+    </header>
+
+    <main style="flex:1;display:flex;flex-direction:column;gap:var(--space-3);padding:{{ contentPadY }} {{ contentPadX }} var(--space-5)">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+          <a href="AdminVendorProductList.dc.html#new" style="display:flex;align-items:center;gap:6px;font-size:var(--fs-small);font-weight:600"><span style="width:14px;height:14px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-left.svg) center/contain no-repeat"></span>New product requests</a>
+          <h1 style="margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600">Product details<span data-ui="Badge" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:var(--radius-full);background:{{ stTint }};color:{{ stInk }};font-family:var(--font-body);font-size:12.5px;font-weight:600;letter-spacing:0;white-space:nowrap"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:currentColor"></span>{{ stLabel }}</span></h1>
+          <span style="color:var(--text-muted)">Request #190 · submitted 10 Oct 2026 by Little Fern Kids</span>
+        </div>
+        <sc-if value="{{ showMain }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;align-items:center;gap:var(--space-1);flex-wrap:wrap">
+            <sc-if value="{{ undecided }}" hint-placeholder-val="{{ true }}">
+              <button type="button" onClick="{{ openDeny }}" data-ui="Button variant=destructive" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:var(--radius-full);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border-strong);color:var(--text);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease);color:var(--error-700);box-shadow:inset 0 0 0 1px var(--error-50);background:var(--error-50)" style-hover="background:var(--error-50);box-shadow:inset 0 0 0 1.5px var(--error-500);color:var(--error-700)"><span style="width:17px;height:17px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/circle-x.svg) center/contain no-repeat"></span>Deny</button>
+              <button type="button" onClick="{{ approve }}" data-ui="Button" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease);background:var(--success-700)" style-hover="background:var(--primary-hover);color:var(--primary-fg)"><span style="width:17px;height:17px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/circle-check.svg) center/contain no-repeat"></span>Approve</button>
+            </sc-if>
+            <sc-if value="{{ decided }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ undo }}" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:var(--radius-full);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border-strong);color:var(--text);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted);box-shadow:inset 0 0 0 1px var(--neutral-300);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/undo-2.svg) center/contain no-repeat"></span>Undo decision</button></sc-if>
+            <button type="button" title="Delete product" aria-label="Delete product" onClick="{{ askDelete }}" data-ui="Button variant=ghost size=icon" style="width:38px;height:38px;border:0;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)" style-hover="background:var(--error-50);color:var(--error-700)"><span style="width:17px;height:17px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/trash-2.svg) center/contain no-repeat"></span></button>
+          </div>
+        </sc-if>
+      </div>
+      <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}"><div role="alert" data-ui="Alert variant=destructive" style="display:flex;align-items:center;gap:var(--space-1-5);flex-wrap:wrap;padding:var(--space-1-5) var(--space-2);border-radius:var(--radius-md);background:var(--error-50);color:var(--error-700)"><span style="width:20px;height:20px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/triangle-alert.svg) center/contain no-repeat"></span><span style="flex:1;min-width:220px;display:flex;flex-direction:column;line-height:1.35"><b style="font-weight:600">Product couldn’t load</b><span style="font-size:var(--fs-small)">The catalog service timed out. Nothing changed — retry in a moment.</span></span><button onClick="{{ retry }}" style="display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:var(--radius-full);background:var(--surface);color:var(--error-700);font-weight:600;font-size:13px;cursor:pointer;box-shadow:var(--shadow-xs)" style-hover="background:var(--neutral-50)"><span style="width:14px;height:14px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/refresh-cw.svg) center/contain no-repeat"></span>Retry</button></div></sc-if>
+      <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+        <div aria-busy="true" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;padding:{{ cardPad }};display:grid;grid-template-columns:{{ mainCols }};gap:var(--space-3)">
+          <div style="display:flex;flex-direction:column;gap:var(--space-1-5)"><span style="aspect-ratio:1/1;border-radius:var(--radius-md);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span><span style="height:120px;border-radius:var(--radius-md);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span></div>
+          <div style="display:flex;flex-direction:column;gap:var(--space-1-5)"><span style="width:60%;height:30px;border-radius:var(--radius-xs);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span><span style="height:220px;border-radius:var(--radius-md);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span><span style="height:120px;border-radius:var(--radius-md);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notFound }}" hint-placeholder-val="{{ false }}">
+        <div data-ui="Empty" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;align-items:center;gap:8px;padding:var(--space-8) var(--space-2);text-align:center"><span style="width:56px;height:56px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);display:flex;align-items:center;justify-content:center"><span style="width:25px;height:25px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/package-x.svg) center/contain no-repeat"></span></span><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">This product no longer exists</span><span style="font-size:var(--fs-small);color:var(--text-muted);max-width:360px">The seller withdrew the request or it was deleted by another admin.</span><a href="AdminVendorProductList.dc.html#new" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease);margin-top:8px" style-hover="background:var(--primary-hover);color:var(--primary-fg)">Back to requests</a></div>
+      </sc-if>
+      <sc-if value="{{ showMain }}" hint-placeholder-val="{{ true }}">
+        <section data-ui="Card" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;padding:{{ cardPad }};display:grid;grid-template-columns:{{ mainCols }};gap:var(--space-3)">
+          <div style="display:flex;flex-direction:column;gap:var(--space-1-5);min-width:0">
+            <div style="position:relative;aspect-ratio:1/1;border-radius:var(--radius-md);background:repeating-linear-gradient(135deg,var(--ph-a) 0 6px,var(--ph-b) 6px 12px);display:flex;align-items:center;justify-content:center"><span style="padding:4px 10px;border-radius:var(--radius-xs);background:var(--surface);font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted)">{{ imgLabel }}</span></div>
+            <div role="radiogroup" aria-label="Product images" style="display:flex;gap:var(--space-1)">
+              <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{ t.on }}" aria-label="{{ t.label }}" onClick="{{ t.onClick }}" style="width:64px;height:64px;border:0;border-radius:var(--radius-sm);background:repeating-linear-gradient(135deg,var(--ph-a) 0 6px,var(--ph-b) 6px 12px);box-shadow:{{ t.ring }};cursor:pointer;transition:box-shadow var(--dur-fast) var(--ease)"></button></sc-for>
+            </div>
+            <div data-ui="Card" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--space-2);border-radius:var(--radius-md);background:var(--surface-muted);text-align:center">
+              <span data-ui="Avatar" style="width:52px;height:52px;border-radius:var(--radius-md);background:var(--success-50);color:var(--success-700);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:17px;font-weight:700">LF</span>
+              <span style="display:flex;flex-direction:column;line-height:1.35"><span style="font-weight:600">Little Fern Kids</span><span style="font-size:12.5px;color:var(--text-muted)">51 products · ★ 4.7 · seller since Sep 2024</span></span>
+              <a href="Vendor Store.dc.html" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease);height:40px;font-size:13.5px" style-hover="background:var(--primary-hover);color:var(--primary-fg)"><span style="width:15px;height:15px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/store.svg) center/contain no-repeat"></span>Visit shop</a>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-1)">
+              <div style="display:flex;flex-direction:column;gap:2px;padding:var(--space-1-5) var(--space-2);border-radius:var(--radius-md);box-shadow:inset 0 0 0 1px var(--border)"><span style="font-size:12.5px;color:var(--text-muted)">Total orders</span><span style="font-family:var(--font-display);font-size:22px;font-weight:600">0</span></div>
+              <div style="display:flex;flex-direction:column;gap:2px;padding:var(--space-1-5) var(--space-2);border-radius:var(--radius-md);box-shadow:inset 0 0 0 1px var(--border)"><span style="font-size:12.5px;color:var(--text-muted)">Order value</span><span style="font-family:var(--font-display);font-size:22px;font-weight:600">$0.00</span></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--space-2);min-width:0">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-1);flex-wrap:wrap">
+              <nav aria-label="Category" style="display:flex;align-items:center;gap:6px;font-size:var(--fs-small);color:var(--text-muted)">Kids &amp; baby<span style="width:12px;height:12px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span>Clothing<span style="width:12px;height:12px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span>Pants</nav>
+              <span style="display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:var(--radius-full);background:var(--surface-sunken);font-size:13px;font-weight:600"><span style="width:14px;height:14px;flex:none;background:var(--accent-500);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/star.svg) center/contain no-repeat"></span>0.0<span style="font-weight:500;color:var(--text-muted)">· 0 reviews</span></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--tr-h1);font-weight:600;text-wrap:pretty">Kids Stretch Denim Pants</h2>
+              <span style="display:flex;align-items:baseline;gap:var(--space-1-5);flex-wrap:wrap"><span style="font-family:var(--font-display);font-size:var(--fs-price-lg);font-weight:600;letter-spacing:-0.02em">$25.00</span><span style="font-size:var(--fs-small);color:var(--text-muted)">+ $3.00 shipping per order</span></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-1-5);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);background:var(--surface-muted);font-size:15px;line-height:1.6;text-wrap:pretty">
+              <p style="margin:0">Keep little ones comfortable through a full day of play. Made from soft, breathable cotton denim with a touch of stretch, these pants move with climbing, crawling and running — and the elastic waistband means no fiddly buttons.</p>
+              <div style="display:flex;flex-direction:column;gap:6px"><b style="font-weight:600">Specifications</b><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:2px"><sc-for list="{{ specs }}" as="sp" hint-placeholder-count="5"><li><b style="font-weight:600">{{ sp.k }}:</b> {{ sp.v }}</li></sc-for></ul></div>
+              <p style="margin:0"><b style="font-weight:600">Good for:</b> nursery, school and weekend outings. Unisex fit for ages 2–12.</p>
+            </div>
+            <dl style="margin:0;display:grid;grid-template-columns:{{ attrCols }};gap:0 var(--space-3)">
+              <sc-for list="{{ attrs }}" as="a" hint-placeholder-count="8"><div style="display:flex;justify-content:space-between;gap:var(--space-2);padding:10px 0;box-shadow:inset 0 -1px 0 var(--border);font-size:14px"><dt style="color:var(--text-muted)">{{ a.k }}</dt><dd style="margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums">{{ a.v }}</dd></div></sc-for>
+            </dl>
+          </div>
+        </section>
+        <div style="display:grid;grid-template-columns:{{ pairCols }};gap:var(--space-3)">
+          <section data-ui="Card" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;overflow:hidden">
+            <span style="display:flex;align-items:center;gap:10px;padding:var(--space-2) {{ cardPad }};background:var(--surface-muted);font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600"><span style="width:18px;height:18px;flex:none;background:var(--primary);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search-check.svg) center/contain no-repeat"></span>Product SEO &amp; meta data</span>
+            <div style="display:flex;gap:var(--space-2);padding:{{ cardPad }};flex-wrap:wrap">
+              <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-weight:600">Kids Stretch Denim Pants | Little Fern Kids</span><span style="font-size:14px;line-height:1.55;color:var(--text-muted);text-wrap:pretty">Soft stretch denim pants with an elastic waistband for ages 2–12. Machine washable, in light blue, dark blue and black.</span><span style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px"><span data-ui="Badge" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--radius-full);background:var(--success-50);color:var(--success-700);font-size:12px;font-weight:600;white-space:nowrap">Index</span><span data-ui="Badge" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--radius-full);background:var(--success-50);color:var(--success-700);font-size:12px;font-weight:600;white-space:nowrap">Follow</span><span data-ui="Badge" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--neutral-700);font-size:12px;font-weight:600;white-space:nowrap">Image preview: large</span></span></div>
+              <div style="flex:none;display:flex;flex-direction:column;gap:6px"><span style="font-size:12.5px;color:var(--text-muted)">Meta image</span><span style="width:160px;aspect-ratio:2/1;border-radius:var(--radius-sm);background:repeating-linear-gradient(135deg,var(--ph-a) 0 6px,var(--ph-b) 6px 12px)"></span></div>
+            </div>
+          </section>
+          <section data-ui="Card" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;overflow:hidden">
+            <span style="display:flex;align-items:center;gap:10px;padding:var(--space-2) {{ cardPad }};background:var(--surface-muted);font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600"><span style="width:18px;height:18px;flex:none;background:var(--primary);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/video.svg) center/contain no-repeat"></span>Product video</span>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:var(--space-4) var(--space-2);text-align:center"><span style="width:48px;height:48px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);display:flex;align-items:center;justify-content:center"><span style="width:22px;height:22px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/video-off.svg) center/contain no-repeat"></span></span><span style="font-weight:600">No video added</span><span style="font-size:var(--fs-small);color:var(--text-muted)">The seller didn’t include a YouTube embed link.</span></div>
+          </section>
+        </div>
+        <section data-ui="Card" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0">
+          <span style="display:flex;align-items:center;gap:10px;padding:var(--space-2) {{ cardPad }}"><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">Reviews</span><span data-ui="Badge" style="height:24px;padding:0 9px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);font-size:12px;font-weight:600;display:flex;align-items:center">0</span></span>
+          <div style="overflow-x:auto"><div style="min-width:900px"><div role="row" data-ui="TableHeader" style="display:grid;grid-template-columns:44px 90px minmax(140px,1fr) 70px minmax(200px,2fr) 90px 100px 70px 80px;gap:var(--space-2);align-items:center;min-height:44px;padding:6px {{ cardPad }};background:var(--surface-muted);box-shadow:inset 0 1px 0 var(--border),inset 0 -1px 0 var(--border);font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle);line-height:1.3"><span>SL</span><span>Review ID</span><span>Reviewer</span><span>Rating</span><span>Review</span><span>Reply</span><span>Date</span><span>Visible</span><span style="text-align:right">Action</span></div></div></div>
+          <div data-ui="Empty" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--space-5) var(--space-2) var(--space-6);text-align:center"><span style="width:52px;height:52px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/message-square-dashed.svg) center/contain no-repeat"></span></span><span style="font-weight:600">No reviews yet</span><span style="font-size:var(--fs-small);color:var(--text-muted)">Customers can review this product after their first delivered order.</span></div>
+        </section>
+      </sc-if>
+      <sc-if value="{{ denyOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:var(--space-2);background:var(--scrim)" onClick="{{ closeDeny }}">
+          <div role="dialog" aria-modal="true" aria-label="Deny product" data-ui="Dialog" onClick="{{ stop }}" style="width:100%;max-width:460px;display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-xl);animation:stoa-rise var(--dur) var(--ease)">
+            <span style="display:flex;flex-direction:column;gap:6px"><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">Deny this product?</span><span style="font-size:14px;color:var(--text-muted)">Little Fern Kids will see your reason and can fix and resubmit.</span></span>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:13.5px;font-weight:600">Reason</span><label data-ui="Select" style="position:relative;display:flex;align-items:center;min-width:0"><select value="{{ reason }}" onChange="{{ onReason }}" aria-label="Reason" style="appearance:none;width:100%;height:44px;padding:0 40px 0 14px;border:0;border-radius:var(--radius-sm);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border-strong);font-size:14px;cursor:pointer;outline:none"><sc-for list="{{ reasonOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select><span style="position:absolute;right:14px;width:15px;height:15px;pointer-events:none;background:var(--text-muted);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat"></span></label></div>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:13.5px;font-weight:600">Note to seller</span><textarea value="{{ note }}" onChange="{{ onNote }}" rows="3" placeholder="e.g. Please add a size chart image and remove the watermark from photo 2." data-ui="Textarea" style="padding:12px 14px;border:0;border-radius:var(--radius-sm);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border-strong);outline:none;font:inherit;font-size:14px;line-height:1.45;resize:vertical" style-focus="box-shadow:inset 0 0 0 1.5px var(--primary),0 0 0 4px var(--brand-100)"></textarea></div>
+            <span style="display:flex;justify-content:flex-end;gap:var(--space-1)"><button type="button" onClick="{{ closeDeny }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-weight:600;font-size:14px;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--neutral-150)">Cancel</button><button type="button" onClick="{{ deny }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease);background:var(--error-700)" style-hover="background:var(--error-500);color:var(--primary-fg)">Deny product</button></span>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ delOpen }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:var(--space-2);background:var(--scrim)" onClick="{{ cancelDelete }}"><div role="alertdialog" aria-modal="true" data-ui="AlertDialog" onClick="{{ stop }}" style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-xl);animation:stoa-rise var(--dur) var(--ease)"><span style="width:48px;height:48px;border-radius:var(--radius-full);background:var(--error-50);color:var(--error-700);display:flex;align-items:center;justify-content:center"><span style="width:22px;height:22px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/trash-2.svg) center/contain no-repeat"></span></span><span style="display:flex;flex-direction:column;gap:6px"><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">Delete “{{ delName }}”?</span><span style="font-size:14px;color:var(--text-muted);text-wrap:pretty">{{ delBody }}</span></span><span style="display:flex;justify-content:flex-end;gap:var(--space-1)"><button type="button" onClick="{{ cancelDelete }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-weight:600;font-size:14px;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--neutral-150)">Cancel</button><button type="button" onClick="{{ confirmDelete }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease);background:var(--error-700)" style-hover="background:var(--error-500);color:var(--primary-fg)">Delete product</button></span></div></div></sc-if>
+      <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" data-ui="Toast (Sonner)" style="position:fixed;left:50%;bottom:24px;z-index:120;transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--neutral-0);font-size:14px;font-weight:500;box-shadow:var(--shadow-xl);animation:stoa-rise var(--dur) var(--ease)"><span style="width:17px;height:17px;flex:none;background:var(--brand-300);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/circle-check.svg) center/contain no-repeat"></span>{{ toast }}</div></sc-if>
+
+      <footer style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;padding-top:var(--space-2);font-size:var(--fs-small);color:var(--text-subtle)">
+        <span>© 2026 Stoa Marketplace · Admin console · Payments by Stripe</span>
+        <span style="display:flex;gap:var(--space-2)"><a href="#" style="color:var(--text-muted)" style-hover="color:var(--primary)">Marketplace policies</a><a href="#" style="color:var(--text-muted)" style-hover="color:var(--primary)">Fees</a><a href="#" style="color:var(--text-muted)" style-hover="color:var(--primary)">Help center</a></span>
+      </footer>
+    </main>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Default&quot;,&quot;Loading&quot;,&quot;Empty&quot;,&quot;Error&quot;],&quot;default&quot;:&quot;Default&quot;,&quot;tsType&quot;:&quot;'Default'|'Loading'|'Empty'|'Error'&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;frame&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Desktop&quot;,&quot;Mobile&quot;],&quot;default&quot;:&quot;Desktop&quot;,&quot;tsType&quot;:&quot;'Desktop'|'Mobile'&quot;,&quot;section&quot;:&quot;Preview&quot;}}">
+
+
+const IC = n => 'url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/' + n + '.svg) center/contain no-repeat';
+const num = n => n.toLocaleString('en-US');
+const TONE = {
+  warning: ['var(--warning-50)', 'var(--warning-700)'], info: ['var(--info-50)', 'var(--info-700)'],
+  brand: ['var(--primary-subtle)', 'var(--primary)'], success: ['var(--success-50)', 'var(--success-700)'],
+  neutral: ['var(--surface-sunken)', 'var(--neutral-700)'], error: ['var(--error-50)', 'var(--error-700)'],
+  accent: ['var(--accent-50)', 'var(--accent-700)']
+};
+const TONES = ['brand', 'info', 'accent', 'success', 'neutral', 'warning'];
+const initials = s => s.replace(/&/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase();
+const RAIL = [
+  ['home', 'house', 'Home', [['Overview', [['Dashboard', 'layout-dashboard', 'AdminDashboard.dc.html'], ['POS', 'monitor']]]]],
+  ['orders', 'shopping-bag', 'Orders', [['Orders', [['All orders', 'list', 'AdminAllOrder.dc.html'], ['Pending', 'clock'], ['Confirmed', 'circle-check'], ['Packaging', 'package'], ['Out for delivery', 'truck'], ['Delivered', 'package-check'], ['Returned', 'undo-2'], ['Failed to deliver', 'circle-x'], ['Canceled', 'ban']]], ['Refunds', [['Refund requests', 'receipt']]]]],
+  ['products', 'package', 'Catalog', [['In-house products', [['Product list', 'list', 'AdminProductList.dc.html'], ['Add new product', 'package-plus', 'AdminProductAdd.dc.html'], ['Limited stock', 'package-minus'], ['Restock requests', 'bell-ring'], ['Bulk import', 'upload']]], ['Vendor products', [['New product requests', 'clock', 'AdminVendorProductList.dc.html#new'], ['Update requests', 'refresh-cw', 'AdminVendorProductList.dc.html#update'], ['Approved products', 'badge-check', 'AdminVendorProductList.dc.html#approved'], ['Denied products', 'circle-x', 'AdminVendorProductList.dc.html#denied']]], ['Organization', [['Categories', 'layers'], ['Brands', 'tag'], ['Product attributes', 'sliders-horizontal'], ['Product gallery', 'images']]]]],
+  ['people', 'users', 'People', [['Customers', [['Customer list', 'users', 'AdminCustomerList.dc.html'], ['Customer reviews', 'star', 'AdminCustomerReview.dc.html'], ['Wallet', 'wallet'], ['Wallet bonus setup', 'gift'], ['Loyalty points', 'gem'], ['Subscribers', 'mail']]], ['Vendors', [['Add new vendor', 'user-plus', 'AdminAddVendor.dc.html'], ['Vendor list', 'store', 'AdminVendorList.dc.html'], ['Vendor withdraws', 'banknote']]], ['Delivery', [['Delivery partners', 'bike'], ['Add delivery partner', 'user-round-plus'], ['Partner withdraws', 'hand-coins'], ['Emergency contacts', 'phone']]], ['Team', [['Employees', 'id-card'], ['Roles & permissions', 'shield-check']]], ['Support', [['Support tickets', 'life-buoy'], ['AI support agent', 'bot'], ['Contact form', 'mail-question']]]]],
+  ['promo', 'megaphone', 'Marketing', [['Promotions', [['Banners', 'image'], ['Coupons', 'ticket-percent'], ['Flash deals', 'zap']]]]],
+  ['reports', 'chart-column', 'Reports', [['Finance', [['Earnings', 'trending-up', 'AdminEarningReports.dc.html'], ['Transactions', 'arrow-left-right']]], ['Operations', [['Product report', 'package', 'AdminProductReport.dc.html'], ['Product stock', 'warehouse', 'AdminProductStock.dc.html'], ['Order report', 'shopping-bag', 'AdminOrderReport.dc.html']]], ['Tax', [['Admin tax report', 'landmark'], ['Vendor VAT report', 'receipt']]]]],
+  ['settings', 'settings-2', 'Settings', [['System', [['Business setup', 'building-2'], ['Payments · Stripe', 'credit-card'], ['Roles & admins', 'shield-check'], ['Policies', 'file-text']]]]]
+];
+const NAV_COUNTS = { 'Product list': '194', 'New product requests': '36', 'Update requests': '0', 'Approved products': '172', 'Denied products': '0' };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = t => { const d = new Date(t); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); };
+const fmtTime = t => new Date(t).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const csv = (name, rows) => { const esc = s => '"' + String(s).split('"').join('""') + '"'; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(esc).join(',')).join('\n')], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+const pageNums = (cur, n) => { const out = []; for (let i = 1; i <= n; i++) { if (i === 1 || i === n || Math.abs(i - cur) <= 1) out.push(i); else if (out[out.length - 1] !== '…') out.push('…'); } return out; };
+const sw = on => ({ track: on ? 'var(--primary)' : 'var(--neutral-300)', knob: on ? '18px' : '0px' });
+
+
+const SPECS = [['Material', '98% cotton, 2% elastane'], ['Fit', 'Regular fit, elastic waistband with drawcord'], ['Sizes', '2T – 12Y'], ['Colours', 'Light blue, dark blue, black'], ['Care', 'Machine wash cold, tumble dry low']];
+const ATTRS = [['Brand', 'Little Fern'], ['Category', 'Kids & baby · Pants'], ['Product type', 'Physical'], ['Unit', 'pc'], ['Current stock', '1,110'], ['SKU', 'LFK-DNM-190'], ['Unit price', '$25.00'], ['Shipping cost', '$3.00'], ['Min. order qty', '1'], ['Discount', 'None']];
+const STATUS = { pending: ['Pending review', 'warning'], approved: ['Approved', 'success'], denied: ['Denied', 'error'] };
+const REASONS = ['Missing or unclear photos', 'Incomplete description', 'Prohibited or restricted item', 'Pricing looks incorrect', 'Duplicate listing', 'Other'];
+
+class Component extends DCLogic {
+  state = { w: 1440, view: null, rail: 'products', nav: 'New product requests', drawer: false, collapsed: false, img: 0, decision: 'pending', denyOpen: false, reason: REASONS[0], note: '', del: null, gone: false, toast: null };
+  rootRef = { current: null };
+  menuRef = React.createRef();
+  setRoot = el => { this.rootRef.current = el; if (el) { this.observe(); this.measure(); } };
+  measure = () => { const el = this.rootRef.current; if (!el) return; const w = Math.round(el.getBoundingClientRect().width); if (w && Math.abs(w - this.state.w) > 2) this.setState({ w }); };
+  view() { return (this.state.view || this.props.state || 'Default').toLowerCase(); }
+  onDocDown = e => { if (this.state.menu && this.menuRef.current && !this.menuRef.current.contains(e.target)) this.setState({ menu: false }); this.pageDocDown && this.pageDocDown(e); };
+  onKey = e => { if (e.key === 'Escape') this.setState({ menu: false, sortOpen: false }); };
+  componentDidMount() { this.observe(); this.measure(); window.addEventListener('resize', this.measure); document.addEventListener('mousedown', this.onDocDown); document.addEventListener('keydown', this.onKey); this.pageMount && this.pageMount(); }
+  componentDidUpdate(pp) { if (pp.state !== this.props.state && this.state.view) this.setState({ view: null }); this.observe(); }
+  componentWillUnmount() { window.removeEventListener('resize', this.measure); document.removeEventListener('mousedown', this.onDocDown); document.removeEventListener('keydown', this.onKey); this.ro && this.ro.disconnect(); clearTimeout(this.rt); clearTimeout(this.mt); this.pageUnmount && this.pageUnmount(); }
+  observe() {
+    const el = this.rootRef.current; if (!el || this.observed === el) return;
+    this.observed = el; this.ro && this.ro.disconnect();
+    this.ro = new ResizeObserver(e => { const w = Math.round(e[0].contentRect.width); if (Math.abs(w - this.state.w) > 2) this.setState({ w }); });
+    this.ro.observe(el);
+  }
+  shellVals() {
+    const { w, rail, nav, drawer, collapsed } = this.state;
+    const mobileFrame = (this.props.frame || 'Desktop') === 'Mobile';
+    const sideOverlay = w < 1024, mainW = w - (sideOverlay || collapsed ? 0 : 308);
+    const menuOpen = !!this.state.menu, isMobile = mainW < 640, isWide = mainW >= 1000;
+    const railItems = RAIL.map(([k, icon, label]) => ({ label, mask: IC(icon), bg: k === rail ? 'var(--brand-700)' : 'transparent', fg: k === rail ? 'var(--neutral-0)' : 'var(--neutral-400)', onClick: () => this.setState({ rail: k }) }));
+    const sec = RAIL.find(r => r[0] === rail);
+    const panelGroups = sec[3].map(([h, items]) => ({ h, items: items.map(([label, icon, href]) => {
+      const on = label === nav;
+      return { label, mask: IC(icon), bg: on ? 'var(--primary-subtle)' : 'transparent', fg: on ? 'var(--primary)' : 'var(--text-muted)', weight: on ? 600 : 500, count: Object.assign({}, NAV_COUNTS, this.navCounts || {})[label] || null, cTint: on ? 'var(--surface)' : 'var(--surface-sunken)', onClick: () => (href && label !== nav) ? (window.location.href = href) : this.setState({ nav: label, drawer: false }) };
+    }) }));
+    return {
+      mainW, isMobile, isWide,
+      rootRef: this.setRoot, menuRef: this.menuRef, showHeaderExtras: mainW >= 1000,
+      menuOpen, menuRot: menuOpen ? '180deg' : '0deg', menuBtnBg: menuOpen ? 'var(--surface-sunken)' : 'transparent',
+      toggleMenu: () => { clearTimeout(this.mt); this.setState({ menu: true }); },
+      openMenu: () => { clearTimeout(this.mt); this.setState({ menu: true }); },
+      closeMenuSoon: () => { clearTimeout(this.mt); this.mt = setTimeout(() => this.setState({ menu: false }), 180); },
+      sideDisplay: !sideOverlay && collapsed ? 'none' : 'flex',
+      outerBg: mobileFrame ? 'var(--neutral-200)' : 'var(--bg)', outerPad: mobileFrame ? 'var(--space-4) var(--space-2)' : '0',
+      frameW: mobileFrame ? '390px' : 'none', frameMinH: mobileFrame ? '844px' : '100vh',
+      frameRadius: mobileFrame ? 'var(--radius-xl)' : '0', frameShadow: mobileFrame ? 'var(--shadow-xl)' : 'none',
+      sidePos: sideOverlay ? 'absolute' : 'sticky', sideH: sideOverlay ? 'auto' : '100vh',
+      sideTransform: sideOverlay && !drawer ? 'translateX(-105%)' : 'none', sideShadow: sideOverlay && drawer ? 'var(--shadow-xl)' : 'none',
+      showScrim: sideOverlay && drawer, closeDrawer: () => this.setState({ drawer: false }),
+      panelShow: sideOverlay ? true : !collapsed,
+      sideBtnMask: IC(sideOverlay ? 'menu' : (collapsed ? 'panel-left-open' : 'panel-left-close')),
+      toggleSide: () => sideOverlay ? this.setState({ drawer: !drawer }) : this.setState({ collapsed: !collapsed }),
+      fullscreen: () => { const d = document; d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen && d.documentElement.requestFullscreen().catch(() => {}); },
+      railItems, panelTitle: sec[2], panelGroups,
+      contentPadX: isMobile ? 'var(--space-2)' : 'var(--space-4)', contentPadY: isMobile ? 'var(--space-3)' : 'var(--space-4)',
+      cardPad: isMobile ? 'var(--space-2)' : 'var(--space-3)'
+    };
+  }
+
+  toastMsg(m) { clearTimeout(this.tt); this.setState({ toast: m }); this.tt = setTimeout(() => this.setState({ toast: null }), 2600); }
+  pager(total, size, noun) {
+    const n = Math.max(1, Math.ceil(total / size)), cur = Math.min(this.state.page, n), from = (cur - 1) * size;
+    return { cur, from, size, pg: {
+      rangeText: total ? (from + 1) + '–' + Math.min(from + size, total) : '0', shown: num(total), noun,
+      prevDis: cur <= 1, nextDis: cur >= n, prevOp: cur <= 1 ? 0.4 : 1, nextOp: cur >= n ? 0.4 : 1,
+      prev: () => this.setState({ page: Math.max(1, cur - 1) }), next: () => this.setState({ page: Math.min(n, cur + 1) }),
+      pages: pageNums(cur, n).map(p => ({ label: p, gap: p === '…', bg: p === cur ? 'var(--primary)' : 'transparent', fg: p === cur ? 'var(--primary-fg)' : (p === '…' ? 'var(--text-subtle)' : 'var(--text)'), onClick: () => p !== '…' && this.setState({ page: p }) }))
+    } };
+  }
+
+
+  renderVals() {
+    const s = this.shellVals(), v = this.view();
+    const { img, decision, denyOpen, reason, note, del, gone } = this.state;
+    const st = STATUS[decision], ok = v !== 'loading' && v !== 'error' && v !== 'empty' && !gone;
+    return Object.assign(s, {
+      isLoading: v === 'loading', notLoading: v !== 'loading', isError: v === 'error',
+      retry: () => { this.setState({ view: 'loading' }); clearTimeout(this.rt); this.rt = setTimeout(() => this.setState({ view: 'default' }), 1100); },
+      skel: [0, 1, 2, 3, 4, 5], toast: this.state.toast,
+      notFound: (v === 'empty' || gone), showMain: ok,
+      stLabel: st[0], stTint: TONE[st[1]][0], stInk: TONE[st[1]][1], undecided: decision === 'pending', decided: decision !== 'pending',
+      approve: () => { this.setState({ decision: 'approved' }); this.toastMsg('Approved — Kids Stretch Denim Pants is live in Little Fern Kids'); },
+      undo: () => this.setState({ decision: 'pending' }),
+      openDeny: () => this.setState({ denyOpen: true }), closeDeny: () => this.setState({ denyOpen: false }), denyOpen,
+      reason, onReason: e => this.setState({ reason: e.target.value }), reasonOpts: REASONS.map(r => ({ v: r, label: r })),
+      note, onNote: e => this.setState({ note: e.target.value }),
+      deny: () => { this.setState({ decision: 'denied', denyOpen: false }); this.toastMsg('Denied · Little Fern Kids was notified'); },
+      mainCols: s.mainW >= 1000 ? '340px minmax(0,1fr)' : 'minmax(0,1fr)', pairCols: s.isWide ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)', attrCols: s.mainW >= 760 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
+      imgLabel: 'Product photo ' + (img + 1) + ' of 3',
+      thumbs: [0, 1, 2].map(i => ({ label: 'Photo ' + (i + 1), on: i === img, ring: i === img ? 'inset 0 0 0 2px var(--primary)' : 'inset 0 0 0 1px var(--border)', onClick: () => this.setState({ img: i }) })),
+      specs: SPECS.map(([k, v]) => ({ k, v })), attrs: ATTRS.map(([k, v]) => ({ k, v })),
+      askDelete: () => this.setState({ del: 190 }), delOpen: !!del, delName: 'Kids Stretch Denim Pants', delBody: 'The request is removed and Little Fern Kids is notified. This can’t be undone.',
+      stop: e => e.stopPropagation(), cancelDelete: () => this.setState({ del: null }),
+      confirmDelete: () => { this.setState({ del: null, gone: true }); this.toastMsg('Product deleted'); }
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:oklch(0.975 0.003 80);color:oklch(0.22 0.01 80);font-family:'Geist',Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:oklch(0.5 0.13 255);text-decoration:none}a:hover{text-decoration:underline}
+*{box-sizing:border-box}
+input,select,button{font-family:inherit}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh">
+  <aside style="flex:0 0 208px;border-right:1px solid oklch(0.91 0.004 80);padding:20px 14px;display:flex;flex-direction:column;gap:24px;background:oklch(0.985 0.002 80)">
+    <div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+      <div style="width:22px;height:22px;border-radius:6px;background:oklch(0.22 0.01 80);display:flex;align-items:center;justify-content:center"><div style="width:8px;height:8px;border-radius:50%;background:oklch(0.78 0.13 155)"></div></div>
+      <span style="font-weight:600;font-size:15px;letter-spacing:-0.01em">Waypoint</span>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:2px;font-size:14px">
+      <div style="padding:8px 10px;border-radius:7px;color:oklch(0.48 0.01 80)">Overview</div>
+      <div style="padding:8px 10px;border-radius:7px;background:oklch(0.93 0.004 80);font-weight:500;display:flex;justify-content:space-between"><span>Orders</span><span style="font-family:'Geist Mono',monospace;font-size:12px;color:oklch(0.48 0.01 80)">{{ activeCount }}</span></div>
+      <div style="padding:8px 10px;border-radius:7px;color:oklch(0.48 0.01 80)">Shipments</div>
+      <div style="padding:8px 10px;border-radius:7px;color:oklch(0.48 0.01 80)">Returns</div>
+      <div style="padding:8px 10px;border-radius:7px;color:oklch(0.48 0.01 80)">Customers</div>
+      <div style="padding:8px 10px;border-radius:7px;color:oklch(0.48 0.01 80)">Carriers</div>
+    </nav>
+    <div style="margin-top:auto;padding:0 10px;font-size:13px;color:oklch(0.48 0.01 80);display:flex;flex-direction:column;gap:2px">
+      <span style="color:oklch(0.22 0.01 80);font-weight:500">Dana Okafor</span><span>Fulfillment · East DC</span>
+    </div>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:24px 32px 48px;display:flex;flex-direction:column;gap:24px">
+    <header style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:13px;color:oklch(0.48 0.01 80)">Tuesday, Dec 8 · Updated 2 min ago</span>
+        <h1 style="margin:0;font-size:26px;font-weight:600;letter-spacing:-0.02em">Orders</h1>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Search order, customer, city…" style="width:260px;max-width:100%;height:36px;padding:0 12px;border:1px solid oklch(0.89 0.004 80);border-radius:8px;background:white;font-size:14px;outline:none">
+        <div style="display:flex;border:1px solid oklch(0.89 0.004 80);border-radius:8px;overflow:hidden;background:white;font-size:13px">
+          <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="3">
+            <button onClick="{{ r.onClick }}" style="height:34px;padding:0 12px;border:0;background:{{ r.bg }};color:{{ r.fg }};cursor:pointer;font-size:13px">{{ r.label }}</button>
+          </sc-for>
+        </div>
+        <button style="height:36px;padding:0 14px;border:0;border-radius:8px;background:oklch(0.22 0.01 80);color:white;font-size:14px;font-weight:500;cursor:pointer">Export</button>
+      </div>
+    </header>
+
+    <sc-if value="{{ showKpis }}" hint-placeholder-val="{{ true }}">
+      <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+          <div onClick="{{ k.onClick }}" style="background:white;border:1px solid oklch(0.91 0.004 80);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;cursor:pointer" style-hover="border-color:oklch(0.82 0.006 80)">
+            <span style="font-size:13px;color:oklch(0.48 0.01 80);display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:{{ k.dot }}"></span>{{ k.label }}</span>
+            <span style="font-size:30px;font-weight:500;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">{{ k.value }}</span>
+            <span style="font-size:12px;color:oklch(0.48 0.01 80)">{{ k.note }}</span>
+          </div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <section style="background:white;border:1px solid oklch(0.91 0.004 80);border-radius:12px;overflow:hidden">
+      <div style="display:flex;gap:4px;padding:10px 12px;border-bottom:1px solid oklch(0.93 0.004 80);overflow-x:auto">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="7">
+          <button onClick="{{ t.onClick }}" style="flex:none;display:flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:0;border-radius:7px;background:{{ t.bg }};color:{{ t.fg }};font-size:13px;font-weight:500;cursor:pointer">{{ t.label }}<span style="font-family:'Geist Mono',monospace;font-size:11px;opacity:0.65">{{ t.count }}</span></button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 16px;background:oklch(0.96 0.02 255);border-bottom:1px solid oklch(0.91 0.03 255);font-size:13px;flex-wrap:wrap">
+          <span style="font-weight:500">{{ selCount }} selected</span>
+          <button onClick="{{ bulkShip }}" style="height:28px;padding:0 10px;border:1px solid oklch(0.85 0.04 255);border-radius:6px;background:white;font-size:13px;cursor:pointer">Mark shipped</button>
+          <button onClick="{{ bulkDeliver }}" style="height:28px;padding:0 10px;border:1px solid oklch(0.85 0.04 255);border-radius:6px;background:white;font-size:13px;cursor:pointer">Mark delivered</button>
+          <button style="height:28px;padding:0 10px;border:1px solid oklch(0.85 0.04 255);border-radius:6px;background:white;font-size:13px;cursor:pointer">Print labels</button>
+          <button onClick="{{ clearSel }}" style="margin-left:auto;height:28px;padding:0 10px;border:0;background:transparent;font-size:13px;cursor:pointer;color:oklch(0.45 0.01 80)">Clear</button>
+        </div>
+      </sc-if>
+
+      <div style="overflow-x:auto">
+        <div style="min-width:860px">
+          <div style="display:grid;grid-template-columns:40px 1.1fr 1.5fr 1.3fr 1fr 1.1fr 0.9fr 0.8fr;align-items:center;padding:0 16px;height:38px;font-size:12px;color:oklch(0.48 0.01 80);border-bottom:1px solid oklch(0.93 0.004 80);background:oklch(0.985 0.002 80)">
+            <input type="checkbox" checked="{{ allChecked }}" onChange="{{ toggleAll }}" style="accent-color:oklch(0.5 0.13 255);width:15px;height:15px">
+            <span onClick="{{ sortId }}" style="cursor:pointer">Order {{ arrows.id }}</span>
+            <span onClick="{{ sortCustomer }}" style="cursor:pointer">Customer {{ arrows.customer }}</span>
+            <span onClick="{{ sortStatus }}" style="cursor:pointer">Status {{ arrows.status }}</span>
+            <span>Carrier</span>
+            <span onClick="{{ sortEta }}" style="cursor:pointer">ETA {{ arrows.eta }}</span>
+            <span>Items</span>
+            <span onClick="{{ sortTotal }}" style="cursor:pointer;text-align:right">Total {{ arrows.total }}</span>
+          </div>
+          <sc-for list="{{ rows }}" as="row" hint-placeholder-count="10">
+            <div onClick="{{ row.onOpen }}" style="display:grid;grid-template-columns:40px 1.1fr 1.5fr 1.3fr 1fr 1.1fr 0.9fr 0.8fr;align-items:center;padding:{{ row.pad }} 16px;font-size:14px;border-bottom:1px solid oklch(0.95 0.003 80);background:{{ row.bg }};cursor:pointer" style-hover="background:oklch(0.975 0.004 80)">
+              <input type="checkbox" checked="{{ row.checked }}" onChange="{{ row.onCheck }}" onClick="{{ row.stop }}" style="accent-color:oklch(0.5 0.13 255);width:15px;height:15px">
+              <span style="font-family:'Geist Mono',monospace;font-size:13px">{{ row.id }}</span>
+              <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ row.customer }}</span><span style="font-size:12px;color:oklch(0.52 0.01 80)">{{ row.city }}</span></span>
+              <span><span style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;background:{{ row.pillBg }};color:{{ row.pillFg }};font-size:12px;font-weight:500"><span style="width:6px;height:6px;border-radius:50%;background:{{ row.dot }}"></span>{{ row.status }}</span></span>
+              <span style="color:oklch(0.4 0.01 80)">{{ row.carrier }}</span>
+              <span style="display:flex;flex-direction:column;gap:2px"><span style="color:{{ row.etaColor }}">{{ row.eta }}</span><span style="font-size:12px;color:oklch(0.52 0.01 80)">{{ row.etaNote }}</span></span>
+              <span style="color:oklch(0.4 0.01 80)">{{ row.items }}</span>
+              <span style="text-align:right;font-variant-numeric:tabular-nums">{{ row.total }}</span>
+            </div>
+          </sc-for>
+          <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:48px;text-align:center;color:oklch(0.48 0.01 80);font-size:14px">No orders match your filters.</div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:12px 16px;font-size:13px;color:oklch(0.48 0.01 80)">
+        <span>Showing {{ shownCount }} of {{ totalCount }} orders</span>
+        <span>Page 1 of 1</span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeDrawer }}" style="position:fixed;inset:0;background:oklch(0.2 0.01 80 / 0.18)"></div>
+  <aside style="position:fixed;top:0;right:0;bottom:0;width:460px;max-width:100vw;background:white;border-left:1px solid oklch(0.9 0.004 80);box-shadow:-12px 0 40px oklch(0.2 0.01 80 / 0.08);display:flex;flex-direction:column;overflow-y:auto">
+    <div style="padding:20px 24px;border-bottom:1px solid oklch(0.93 0.004 80);display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-family:'Geist Mono',monospace;font-size:13px;color:oklch(0.48 0.01 80)">{{ sel.id }}</span>
+        <button onClick="{{ closeDrawer }}" style="width:30px;height:30px;border:1px solid oklch(0.9 0.004 80);border-radius:7px;background:white;cursor:pointer;font-size:15px;color:oklch(0.4 0.01 80)">×</button>
+      </div>
+      <h2 style="margin:0;font-size:22px;font-weight:600;letter-spacing:-0.02em">{{ sel.customer }}</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:{{ sel.pillBg }};color:{{ sel.pillFg }};font-size:13px;font-weight:500"><span style="width:6px;height:6px;border-radius:50%;background:{{ sel.dot }}"></span>{{ sel.status }}</span>
+        <span style="font-size:13px;color:oklch(0.48 0.01 80)">ETA {{ sel.eta }}</span>
+      </div>
+    </div>
+
+    <div style="padding:20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;font-size:13px;border-bottom:1px solid oklch(0.93 0.004 80)">
+      <div style="display:flex;flex-direction:column;gap:3px"><span style="color:oklch(0.52 0.01 80)">Ship to</span><span>{{ sel.address }}</span></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><span style="color:oklch(0.52 0.01 80)">Carrier</span><span>{{ sel.carrier }}</span></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><span style="color:oklch(0.52 0.01 80)">Tracking</span><span style="font-family:'Geist Mono',monospace;font-size:12px">{{ sel.tracking }}</span></div>
+      <div style="display:flex;flex-direction:column;gap:3px"><span style="color:oklch(0.52 0.01 80)">Placed</span><span>{{ sel.placed }}</span></div>
+    </div>
+
+    <div style="padding:20px 24px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid oklch(0.93 0.004 80)">
+      <span style="font-size:13px;font-weight:600">Tracking history</span>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ sel.events }}" as="ev" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:20px 1fr;gap:12px">
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <div style="width:11px;height:11px;border-radius:50%;margin-top:4px;background:{{ ev.dot }};border:2px solid {{ ev.ring }}"></div>
+              <div style="flex:1;width:1px;background:{{ ev.line }};min-height:18px"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:2px;padding-bottom:16px">
+              <span style="font-size:14px;color:{{ ev.fg }};font-weight:{{ ev.weight }}">{{ ev.label }}</span>
+              <span style="font-size:12px;color:oklch(0.52 0.01 80)">{{ ev.meta }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="padding:20px 24px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid oklch(0.93 0.004 80)">
+      <span style="font-size:13px;font-weight:600">Items</span>
+      <sc-for list="{{ sel.lines }}" as="ln" hint-placeholder-count="2">
+        <div style="display:flex;justify-content:space-between;font-size:14px;gap:12px"><span>{{ ln.name }} <span style="color:oklch(0.52 0.01 80)">× {{ ln.qty }}</span></span><span style="font-variant-numeric:tabular-nums">{{ ln.price }}</span></div>
+      </sc-for>
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;padding-top:10px;border-top:1px solid oklch(0.94 0.003 80)"><span>Total</span><span>{{ sel.total }}</span></div>
+    </div>
+
+    <div style="padding:20px 24px;display:flex;gap:8px;margin-top:auto;flex-wrap:wrap">
+      <select value="{{ sel.statusKey }}" onChange="{{ onStatusChange }}" style="flex:1;height:38px;padding:0 10px;border:1px solid oklch(0.89 0.004 80);border-radius:8px;background:white;font-size:14px">
+        <sc-for list="{{ statusOptions }}" as="o" hint-placeholder-count="7"><option value="{{ o.key }}">{{ o.label }}</option></sc-for>
+      </select>
+      <button style="height:38px;padding:0 14px;border:1px solid oklch(0.89 0.004 80);border-radius:8px;background:white;font-size:14px;cursor:pointer">Contact customer</button>
+    </div>
+  </aside>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;balanced&quot;,&quot;compact&quot;],&quot;default&quot;:&quot;balanced&quot;,&quot;tsType&quot;:&quot;'balanced'|'compact'&quot;},&quot;showKpis&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;highlightDelayed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const ST = {
+  processing: { label: 'Processing', h: 75 },
+  shipped: { label: 'Shipped', h: 255 },
+  transit: { label: 'In transit', h: 220 },
+  out: { label: 'Out for delivery', h: 295 },
+  delivered: { label: 'Delivered', h: 155 },
+  delayed: { label: 'Delayed', h: 25 },
+  returned: { label: 'Returned', h: null },
+};
+const ORDER = ['processing','shipped','transit','out','delivered','delayed','returned'];
+const pill = k => { const h = ST[k].h; return h == null
+  ? { pillBg: 'oklch(0.94 0.003 80)', pillFg: 'oklch(0.42 0.01 80)', dot: 'oklch(0.6 0.01 80)' }
+  : { pillBg: `oklch(0.95 0.04 ${h})`, pillFg: `oklch(0.42 0.12 ${h})`, dot: `oklch(0.62 0.15 ${h})` }; };
+
+function makeOrders() {
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const pick = a => a[Math.floor(r() * a.length)];
+  const names = ['Maya Lindqvist','Jonah Reyes','Priya Natarajan','Theo Marchetti','Amara Osei','Lucas Brandt','Hana Sato','Diego Fuentes','Elise Moreau','Kwame Asante','Sofia Petrov','Owen Gallagher','Leila Haddad','Ravi Menon','Ingrid Holm','Marcus Bell','Yuki Tanaka','Clara Novak','Samir Aziz','Nora Whitfield','Felix Adeyemi','Isabel Cruz','Arjun Kapoor','Greta Svensson'];
+  const cities = ['Brooklyn, NY','Austin, TX','Portland, OR','Denver, CO','Chicago, IL','Raleigh, NC','Oakland, CA','Boston, MA','Seattle, WA','Atlanta, GA'];
+  const streets = ['Maple Ave','Harbor St','Linden Rd','Cedar Ln','Grand Blvd','Elm Ct'];
+  const carriers = ['Northline','Parcelo','SwiftPost','Cargoway'];
+  const products = [['Linen duvet set',148],['Ceramic pour-over',42],['Wool throw',96],['Oak side table',210],['Stoneware mugs (4)',58],['Desk lamp',89],['Cotton towels',64],['Glass carafe',34]];
+  const weights = [['processing',6],['shipped',5],['transit',9],['out',5],['delivered',12],['delayed',4],['returned',2]];
+  const wsum = weights.reduce((a,b)=>a+b[1],0);
+  const status = () => { let x = r()*wsum; for (const [k,w] of weights) { if ((x-=w) < 0) return k; } return 'transit'; };
+  const out = [];
+  for (let i = 0; i < 43; i++) {
+    const n = 1 + Math.floor(r()*3), lines = [];
+    for (let j = 0; j < n; j++) { const p = pick(products); lines.push({ name: p[0], qty: 1 + Math.floor(r()*2), unit: p[1] }); }
+    const placedAgo = Math.floor(r()*7);
+    out.push({
+      id: 'ORD-' + (48290 - i*7 - Math.floor(r()*5)),
+      customer: names[i % names.length], city: pick(cities),
+      street: (100 + Math.floor(r()*900)) + ' ' + pick(streets),
+      carrier: pick(carriers), status: status(),
+      placedAgo, etaIn: Math.floor(r()*5) - 1,
+      tracking: Math.floor(r()*1e12).toString(36).toUpperCase().padStart(10,'X'),
+      lines, total: lines.reduce((a,l)=>a+l.qty*l.unit,0), late: r() < 0.08,
+    });
+  }
+  return out;
+}
+const day = off => { const d = new Date(2026, 11, 8 + off); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+const money = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+class Component extends DCLogic {
+  state = { orders: makeOrders(), tab: 'all', query: '', sort: { key: 'eta', dir: 1 }, checked: {}, open: null, range: '7d' };
+
+  eta(o) {
+    if (o.status === 'delivered') return { eta: 'Delivered', note: day(-Math.max(0, o.placedAgo - 3)), color: 'oklch(0.42 0.01 80)' };
+    if (o.status === 'returned') return { eta: '—', note: 'Return received', color: 'oklch(0.42 0.01 80)' };
+    if (o.status === 'delayed') return { eta: day(o.etaIn + 2), note: 'Was ' + day(o.etaIn), color: 'oklch(0.5 0.16 25)' };
+    if (o.status === 'out') return { eta: 'Today', note: 'by 8:00 PM', color: 'oklch(0.22 0.01 80)' };
+    const d = Math.max(1, o.etaIn + (o.status === 'processing' ? 3 : 1));
+    return { eta: day(d), note: d === 1 ? 'Tomorrow' : 'in ' + d + ' days', color: 'oklch(0.22 0.01 80)' };
+  }
+
+  events(o) {
+    const steps = [
+      ['Order placed', 'Web store', -o.placedAgo],
+      ['Packed', 'East DC · Newark, NJ', -o.placedAgo],
+      ['Picked up by ' + o.carrier, 'Newark, NJ', -o.placedAgo + 1],
+      ['Arrived at hub', o.carrier + ' hub · Columbus, OH', -o.placedAgo + 2],
+      ['Out for delivery', o.city, 0],
+      ['Delivered', 'Left at front door · ' + o.city, 0],
+    ];
+    const reached = { processing: 2, shipped: 3, transit: 4, out: 5, delivered: 6, delayed: 4, returned: 6 }[o.status];
+    const evs = steps.map((s, i) => ({ label: s[0], meta: (i < reached ? day(Math.min(0, s[2])) + ' · ' : '') + s[1], done: i < reached }));
+    if (o.status === 'delayed') evs.splice(4, 0, { label: 'Delay reported', meta: 'Today · Weather hold at Columbus hub', done: true, alert: true });
+    if (o.status === 'returned') evs.push({ label: 'Return received', meta: 'Today · East DC', done: true });
+    const lastDone = evs.map(e => e.done).lastIndexOf(true);
+    return evs.map((e, i) => ({
+      label: e.label, meta: e.meta,
+      dot: e.alert ? 'oklch(0.62 0.17 25)' : i === lastDone ? 'oklch(0.22 0.01 80)' : e.done ? 'oklch(0.7 0.01 80)' : 'white',
+      ring: e.alert ? 'oklch(0.62 0.17 25)' : e.done ? (i === lastDone ? 'oklch(0.22 0.01 80)' : 'oklch(0.7 0.01 80)') : 'oklch(0.85 0.004 80)',
+      line: i === evs.length - 1 ? 'transparent' : e.done && evs[i+1].done ? 'oklch(0.75 0.01 80)' : 'oklch(0.91 0.004 80)',
+      fg: e.done ? 'oklch(0.22 0.01 80)' : 'oklch(0.6 0.01 80)', weight: i === lastDone ? 600 : 400,
+    }));
+  }
+
+  setStatus(ids, status) {
+    this.setState(s => ({ orders: s.orders.map(o => ids.includes(o.id) ? { ...o, status } : o) }));
+  }
+
+  renderVals() {
+    const { orders, tab, query, sort, checked, open, range } = this.state;
+    const compact = (this.props.density ?? 'balanced') === 'compact';
+    const highlight = this.props.highlightDelayed ?? true;
+    const count = k => orders.filter(o => o.status === k).length;
+    const q = query.trim().toLowerCase();
+    let list = orders.filter(o => (tab === 'all' || o.status === tab) && (!q || (o.id + o.customer + o.city + o.carrier).toLowerCase().includes(q)));
+    const val = { id: o => o.id, customer: o => o.customer, status: o => ORDER.indexOf(o.status), total: o => o.total,
+      eta: o => o.status === 'delivered' || o.status === 'returned' ? 99 + o.placedAgo : o.status === 'out' ? 0 : o.etaIn + (o.status === 'processing' ? 3 : 1) }[sort.key];
+    list = [...list].sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * sort.dir);
+    const sortBy = key => () => this.setState(s => ({ sort: { key, dir: s.sort.key === key ? -s.sort.dir : 1 } }));
+    const arrows = {}; ['id','customer','status','eta','total'].forEach(k => arrows[k] = sort.key === k ? (sort.dir > 0 ? '↑' : '↓') : '');
+    const selIds = Object.keys(checked).filter(k => checked[k]);
+    const active = orders.filter(o => !['delivered','returned'].includes(o.status)).length;
+    const delivered = orders.filter(o => o.status === 'delivered');
+    const onTime = delivered.length ? Math.round(delivered.filter(o => !o.late).length / delivered.length * 1000) / 10 : 100;
+    const setTab = t => () => this.setState({ tab: t });
+
+    const rows = list.map(o => {
+      const e = this.eta(o);
+      return { ...pill(o.status), id: o.id, customer: o.customer, city: o.city, carrier: o.carrier, status: ST[o.status].label,
+        eta: e.eta, etaNote: e.note, etaColor: e.color, total: money(o.total),
+        items: o.lines.reduce((a, l) => a + l.qty, 0) + (o.lines.reduce((a, l) => a + l.qty, 0) === 1 ? ' item' : ' items'),
+        pad: compact ? '7px' : '13px', checked: !!checked[o.id],
+        bg: open === o.id ? 'oklch(0.965 0.006 80)' : checked[o.id] ? 'oklch(0.975 0.012 255)' : highlight && o.status === 'delayed' ? 'oklch(0.985 0.012 25)' : 'white',
+        onOpen: () => this.setState({ open: o.id }),
+        onCheck: ev => this.setState(s => ({ checked: { ...s.checked, [o.id]: ev.target.checked } })),
+        stop: ev => ev.stopPropagation() };
+    });
+
+    const so = orders.find(o => o.id === open);
+    let sel = {};
+    if (so) {
+      const e = this.eta(so);
+      sel = { ...pill(so.status), id: so.id, customer: so.customer, status: ST[so.status].label, statusKey: so.status,
+        eta: e.eta === 'Delivered' ? '—' : e.eta, address: so.street + ', ' + so.city, carrier: so.carrier, tracking: so.tracking,
+        placed: day(-so.placedAgo) + ', 2026', total: money(so.total), events: this.events(so),
+        lines: so.lines.map(l => ({ name: l.name, qty: l.qty, price: money(l.qty * l.unit) })) };
+    }
+
+    return {
+      query, activeCount: active, showKpis: this.props.showKpis ?? true,
+      onQuery: e => this.setState({ query: e.target.value }),
+      ranges: [['today','Today'],['7d','7 days'],['30d','30 days']].map(([k, l]) => ({ label: l,
+        bg: range === k ? 'oklch(0.94 0.004 80)' : 'white', fg: range === k ? 'oklch(0.22 0.01 80)' : 'oklch(0.48 0.01 80)',
+        onClick: () => this.setState({ range: k }) })),
+      kpis: [
+        { label: 'Active orders', value: active, note: count('processing') + ' awaiting pickup', dot: 'oklch(0.62 0.15 255)', onClick: setTab('all') },
+        { label: 'Out for delivery', value: count('out'), note: 'Arriving today', dot: 'oklch(0.62 0.15 295)', onClick: setTab('out') },
+        { label: 'Delayed', value: count('delayed'), note: 'Needs follow-up', dot: 'oklch(0.62 0.17 25)', onClick: setTab('delayed') },
+        { label: 'On-time delivery', value: onTime + '%', note: 'Last 7 days · ' + delivered.length + ' delivered', dot: 'oklch(0.62 0.15 155)', onClick: setTab('delivered') },
+      ],
+      tabs: [['all','All orders', orders.length], ...ORDER.map(k => [k, ST[k].label, count(k)])].map(([k, l, c]) => ({
+        label: l, count: c, bg: tab === k ? 'oklch(0.22 0.01 80)' : 'transparent', fg: tab === k ? 'white' : 'oklch(0.42 0.01 80)', onClick: setTab(k) })),
+      rows, empty: rows.length === 0, shownCount: rows.length, totalCount: orders.length, arrows,
+      sortId: sortBy('id'), sortCustomer: sortBy('customer'), sortStatus: sortBy('status'), sortEta: sortBy('eta'), sortTotal: sortBy('total'),
+      allChecked: rows.length > 0 && rows.every(r => r.checked),
+      toggleAll: ev => { const v = ev.target.checked; this.setState(s => { const c = { ...s.checked }; list.forEach(o => c[o.id] = v); return { checked: c }; }); },
+      hasSelection: selIds.length > 0, selCount: selIds.length,
+      bulkShip: () => { this.setStatus(selIds, 'shipped'); this.setState({ checked: {} }); },
+      bulkDeliver: () => { this.setStatus(selIds, 'delivered'); this.setState({ checked: {} }); },
+      clearSel: () => this.setState({ checked: {} }),
+      drawerOpen: !!so, sel, closeDrawer: () => this.setState({ open: null }),
+      statusOptions: ORDER.map(k => ({ key: k, label: ST[k].label })),
+      onStatusChange: e => this.setStatus([open], e.target.value),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="stoa-tokens.css" rel="stylesheet">
+</helmet>
+<div style="min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:var(--fs-body);line-height:1.5">
+  <header style="position:sticky;top:0;z-index:40;background:var(--surface-glass);backdrop-filter:blur(18px);box-shadow:var(--shadow-xs)">
+    <div style="max-width:1280px;margin:0 auto;padding:var(--space-2) var(--gutter);display:flex;align-items:center;gap:var(--space-3)">
+      <span style="font-family:var(--font-display);font-size:26px;font-weight:700;letter-spacing:-0.05em;line-height:1">stoa<span style="color:var(--accent-500)">.</span></span>
+      <span style="font-size:var(--fs-small);color:var(--text-muted)">Design system</span>
+      <a href="Marketplace%20Home.dc.html" style="margin-left:auto;height:40px;padding:0 16px;display:flex;align-items:center;gap:8px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-size:14px;font-weight:600" style-hover="background:var(--neutral-150);color:var(--text)">View home page<span style="width:15px;height:15px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+    </div>
+  </header>
+
+  <div style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--gutter) var(--space-12);display:flex;flex-direction:column;gap:var(--space-8)">
+    <header style="display:flex;flex-direction:column;gap:var(--space-2)">
+      <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary)">Design system · v1.0</span>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap">
+        <span style="font-family:var(--font-display);font-size:clamp(80px,12vw,160px);font-weight:700;letter-spacing:-0.06em;line-height:0.85">stoa<span style="color:var(--accent-500)">.</span></span>
+        <p style="margin:0;max-width:46ch;font-size:var(--fs-body-lg);color:var(--text-muted);text-wrap:pretty">A <i>stoa</i> was the covered colonnade where independent merchants traded in the agora. Jade is the brand — calm, premium, used sparingly for actions. Saffron is reserved for deals. Everything else is warm stone.</p>
+      </div>
+    </header>
+
+    <section style="display:flex;flex-direction:column;gap:var(--space-4)">
+      <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h1);letter-spacing:var(--tr-h1);font-weight:600">Color</h2>
+      <sc-for list="{{ colorGroups }}" as="g" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:var(--space-1-5)">
+          <div style="display:flex;align-items:baseline;gap:var(--space-2);flex-wrap:wrap"><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">{{ g.name }}</span><span style="font-size:var(--fs-small);color:var(--text-muted)">{{ g.note }}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:var(--space-1)">
+            <sc-for list="{{ g.swatches }}" as="s" hint-placeholder-count="10">
+              <div style="display:flex;flex-direction:column;gap:6px"><div style="height:64px;border-radius:var(--radius-sm);background:{{ s.bg }};box-shadow:inset 0 0 0 1px var(--border)"></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">{{ s.token }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:var(--space-3)">
+      <div style="display:flex;align-items:baseline;gap:var(--space-2);flex-wrap:wrap"><h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h1);letter-spacing:var(--tr-h1);font-weight:600">Typography</h2><span style="color:var(--text-muted);font-size:var(--fs-small)">Bricolage Grotesque (display, headings, prices) · Instrument Sans (UI, body) · JetBrains Mono (codes, SKUs)</span></div>
+      <div style="display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:var(--space-2) var(--space-4)">
+        <sc-for list="{{ typeScale }}" as="t" hint-placeholder-count="9">
+          <div style="display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);gap:var(--space-3);align-items:baseline;padding:var(--space-2) 0;border-bottom:1px solid var(--border)">
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:14px">{{ t.name }}</span><span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">{{ t.spec }}</span></span>
+            <span style="font-family:{{ t.family }};font-size:{{ t.size }};font-weight:{{ t.weight }};letter-spacing:{{ t.track }};line-height:1.15;text-transform:{{ t.case }};color:{{ t.color }}">{{ t.sample }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--space-4)">
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600">Spacing · 8px</h2>
+        <sc-for list="{{ spacing }}" as="s" hint-placeholder-count="10">
+          <div style="display:grid;grid-template-columns:96px 1fr;align-items:center;gap:var(--space-2)"><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted)">{{ s.token }}</span><div style="height:12px;width:{{ s.v }};border-radius:3px;background:var(--brand-300)"></div></div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600">Radius</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2)">
+          <sc-for list="{{ radii }}" as="r" hint-placeholder-count="6">
+            <div style="display:flex;flex-direction:column;gap:6px"><div style="height:72px;border-radius:{{ r.v }};background:var(--brand-100)"></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">{{ r.token }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600">Elevation</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:var(--space-3);padding:var(--space-2);background:var(--surface-muted);border-radius:var(--radius-lg)">
+          <sc-for list="{{ shadows }}" as="s" hint-placeholder-count="5">
+            <div style="display:flex;flex-direction:column;gap:8px"><div style="height:72px;border-radius:var(--radius-md);background:var(--surface);box-shadow:{{ s.v }}"></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">{{ s.token }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:var(--space-3)">
+      <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h1);letter-spacing:var(--tr-h1);font-weight:600">Components</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:var(--space-3)">
+        <div style="display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3);background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs)">
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">Button → shadcn &lt;Button variant&gt;</span>
+          <div style="display:flex;gap:var(--space-1);flex-wrap:wrap;align-items:center">
+            <button style="height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-weight:600;cursor:pointer" style-hover="background:var(--primary-hover)">Primary</button>
+            <button style="height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--text-inverse);font-weight:600;cursor:pointer">Ink</button>
+            <button style="height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-weight:600;cursor:pointer" style-hover="background:var(--neutral-150)">Secondary</button>
+            <button style="height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);font-weight:600;cursor:pointer">Soft</button>
+            <button style="height:44px;padding:0 16px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--primary);font-weight:600;cursor:pointer" style-hover="background:var(--surface-muted)">Ghost</button>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);margin-top:var(--space-1)">Badge → shadcn &lt;Badge&gt;</span>
+          <div style="display:flex;gap:var(--space-1);flex-wrap:wrap">
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--accent-200);color:var(--accent-900);font-size:12px;font-weight:600">−18%</span>
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);font-size:12px;font-weight:600">New</span>
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;gap:4px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-size:12px;font-weight:600"><span style="width:12px;height:12px;background:var(--primary);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/badge-check.svg) center/contain no-repeat"></span>Verified seller</span>
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--success-50);color:var(--success-700);font-size:12px;font-weight:600">In stock</span>
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--warning-50);color:var(--warning-700);font-size:12px;font-weight:600">Only 3 left</span>
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--error-50);color:var(--error-700);font-size:12px;font-weight:600">Sold out</span>
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--info-50);color:var(--info-700);font-size:12px;font-weight:600">Ships in 2 days</span>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);margin-top:var(--space-1)">Input → shadcn &lt;Input&gt;</span>
+          <div style="display:flex;align-items:center;height:48px;padding:0 16px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-subtle);gap:10px"><span style="width:17px;height:17px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search.svg) center/contain no-repeat"></span>Search products, sellers, brands</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3);background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs)">
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">ProductCard (row) · default + Skeleton</span>
+          <dc-import name="ProductCard" product="{{ dsRow }}" hint-size="100%,116px"></dc-import>
+          <dc-import name="ProductCard" product="{{ dsRowSkel }}" hint-size="100%,116px"></dc-import>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);margin-top:var(--space-1)">Empty state</span>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--space-4) var(--space-2);text-align:center;background:var(--surface-muted);border-radius:var(--radius-lg)">
+            <div style="width:48px;height:48px;border-radius:var(--radius-full);background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--text-muted)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/heart.svg) center/contain no-repeat"></span></div>
+            <span style="font-weight:600">Your wishlist is empty</span>
+            <span style="font-size:var(--fs-small);color:var(--text-muted)">Tap the heart on any product to save it here.</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-3)">
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">ProductCard · default</span><dc-import name="ProductCard" product="{{ dsCard }}" hint-size="100%,420px"></dc-import></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">· wishlisted, no discount</span><dc-import name="ProductCard" product="{{ dsCardWished }}" hint-size="100%,420px"></dc-import></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">· flash deal (stock)</span><dc-import name="ProductCard" product="{{ dsCardFlash }}" hint-size="100%,420px"></dc-import></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">· loading (Skeleton)</span><dc-import name="ProductCard" product="{{ dsCardSkel }}" hint-size="100%,420px"></dc-import></div>
+      </div>
+    </section>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-3)">
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600">shadcn/ui mapping</h2>
+        <div style="display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:var(--space-1) var(--space-3)">
+          <sc-for list="{{ shadcn }}" as="m" hint-placeholder-count="12">
+            <div style="display:grid;grid-template-columns:150px 1fr;gap:var(--space-2);padding:10px 0;border-bottom:1px solid var(--border);font-size:14px"><span style="font-family:var(--font-mono);font-size:12.5px;color:var(--primary)">{{ m.c }}</span><span style="color:var(--text-muted)">{{ m.where }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600">Tailwind theme</h2>
+        <pre style="margin:0;padding:var(--space-3);border-radius:var(--radius-xl);background:var(--neutral-950);color:var(--neutral-200);font-family:var(--font-mono);font-size:12.5px;line-height:1.65;overflow-x:auto">{{ twConfig }}</pre>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="stoa-tokens.css" rel="stylesheet">
+</helmet>
+<div style="min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:var(--fs-body);line-height:1.5;padding-bottom:{{ pagePadBottom }}">
+
+<sc-if value="{{ showHome }}" hint-placeholder-val="{{ true }}">
+  <!-- Utility bar -->
+  <div style="background:var(--neutral-950);color:var(--neutral-300);font-size:var(--fs-small)">
+    <div style="max-width:var(--container);margin:0 auto;padding:0 var(--gutter);height:38px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)">
+      <span style="display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="width:15px;height:15px;flex:none;background:var(--accent-500);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/truck.svg) center/contain no-repeat"></span>Free delivery over $50 from participating sellers</span>
+      <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:center;gap:var(--space-3)">
+          <a href="#" style="color:var(--neutral-300)" style-hover="color:var(--neutral-0)">Sell on Stoa</a>
+          <a href="#" style="color:var(--neutral-300)" style-hover="color:var(--neutral-0)">Track an order</a>
+          <a href="#" style="color:var(--neutral-300)" style-hover="color:var(--neutral-0)">Help center</a>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/phone.svg) center/contain no-repeat"></span>+1 (800) 555‑0142</span>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header style="position:sticky;top:0;z-index:40;background:var(--surface-glass);backdrop-filter:blur(18px);box-shadow:var(--shadow-xs)">
+    <div style="max-width:var(--container);margin:0 auto;padding:var(--space-2) var(--gutter);display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;row-gap:var(--space-1-5)">
+      <sc-if value="{{ isNarrow }}" hint-placeholder-val="{{ false }}">
+        <button aria-label="Menu" style="width:44px;height:44px;margin-right:-8px;border:0;background:transparent;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:22px;height:22px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/menu.svg) center/contain no-repeat"></span></button>
+      </sc-if>
+      <a href="#" style="display:flex;align-items:baseline;color:var(--text);font-family:var(--font-display);font-size:30px;font-weight:700;letter-spacing:-0.05em;line-height:1">stoa<span style="color:var(--accent-500)">.</span></a>
+
+      <div style="flex:{{ searchFlex }};order:{{ searchOrder }};position:relative;min-width:0">
+        <div style="display:flex;align-items:center;height:52px;border-radius:var(--radius-full);background:var(--surface-sunken);padding:4px 4px 4px 20px;gap:var(--space-1-5);box-shadow:{{ searchRing }};transition:box-shadow var(--dur) var(--ease)">
+          <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+            <span style="display:flex;align-items:center;gap:6px;font-size:var(--fs-small);font-weight:500;white-space:nowrap;color:var(--text-muted)">All categories<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat"></span></span>
+            <span style="width:1px;height:22px;background:var(--border-strong)"></span>
+          </sc-if>
+          <input value="{{ query }}" onChange="{{ onQuery }}" onFocus="{{ onSearchFocus }}" onBlur="{{ onSearchBlur }}" placeholder="Search 2.4M products from 12,400 sellers" style="flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font-size:15px">
+          <button aria-label="Search" style="flex:none;width:44px;height:44px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur) var(--ease)" style-hover="background:var(--primary-hover)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search.svg) center/contain no-repeat"></span></button>
+        </div>
+        <sc-if value="{{ searchOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:60px;left:0;right:0;z-index:50;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:var(--space-1);animation:stoa-rise var(--dur) var(--ease)">
+            <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+              <span style="display:block;padding:8px 12px;font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">Products</span>
+              <sc-for list="{{ results }}" as="r" hint-placeholder-count="4">
+                <div onMouseDown="{{ r.onPick }}" style="display:flex;align-items:center;gap:var(--space-1-5);padding:8px 12px;border-radius:var(--radius-sm);cursor:pointer" style-hover="background:var(--surface-muted)">
+                  <div style="flex:none;width:40px;height:40px;border-radius:var(--radius-xs);background:repeating-linear-gradient(135deg,var(--ph-a) 0 6px,var(--ph-b) 6px 12px)"></div>
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:12px;color:var(--text-muted)">by {{ r.seller }}</span></div>
+                  <span style="font-weight:600;font-variant-numeric:tabular-nums">{{ r.priceStr }}</span>
+                </div>
+              </sc-for>
+            </sc-if>
+            <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--space-4) var(--space-2);text-align:center">
+                <div style="width:48px;height:48px;border-radius:var(--radius-full);background:var(--surface-sunken);display:flex;align-items:center;justify-content:center;color:var(--text-muted)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search-x.svg) center/contain no-repeat"></span></div>
+                <span style="font-weight:600">No results for “{{ query }}”</span>
+                <span style="font-size:var(--fs-small);color:var(--text-muted);max-width:300px">Check the spelling, or try a broader term like “headphones” or a seller name.</span>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:var(--space-half);margin-left:auto;order:2">
+        <button aria-label="Wishlist" style="position:relative;width:44px;height:44px;border:0;background:transparent;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur) var(--ease)" style-hover="background:var(--surface-sunken)">
+          <span style="width:21px;height:21px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/heart.svg) center/contain no-repeat"></span>
+          <span style="position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--text-inverse);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">{{ wishCount }}</span>
+        </button>
+        <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+          <button style="display:flex;align-items:center;gap:10px;height:48px;padding:0 12px 0 8px;border:0;background:transparent;border-radius:var(--radius-full);cursor:pointer;text-align:left;transition:background var(--dur) var(--ease)" style-hover="background:var(--surface-sunken)">
+            <span style="width:36px;height:36px;border-radius:var(--radius-full);background:var(--surface-sunken);display:flex;align-items:center;justify-content:center"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/user.svg) center/contain no-repeat"></span></span>
+            <span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-size:12px;color:var(--text-muted)">Hello, sign in</span><span style="font-size:14px;font-weight:600">Account</span></span>
+          </button>
+        </sc-if>
+        <button style="position:relative;display:flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 12px;border:0;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--text-inverse);cursor:pointer;transition:background var(--dur) var(--ease)" style-hover="background:var(--neutral-800)">
+          <span style="position:relative;display:flex"><span style="width:21px;height:21px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shopping-bag.svg) center/contain no-repeat"></span><span style="position:absolute;top:-7px;right:-9px;min-width:18px;height:18px;padding:0 5px;border-radius:var(--radius-full);background:var(--accent-500);color:var(--accent-900);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;transform:scale({{ cartBump }});transition:transform var(--dur) var(--ease)">{{ cartCount }}</span></span>
+          <span style="display:flex;flex-direction:column;line-height:1.2;text-align:left;margin-left:4px"><span style="font-size:11px;opacity:0.7">Cart</span><span style="font-size:14px;font-weight:600;font-variant-numeric:tabular-nums">{{ cartTotal }}</span></span>
+        </button>
+      </div>
+    </div>
+
+    <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+      <div style="max-width:var(--container);margin:0 auto;padding:0 var(--gutter) var(--space-1-5);display:flex;align-items:center;gap:var(--space-4)">
+        <button onClick="{{ toggleMega }}" style="display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);font-weight:600;font-size:14px;cursor:pointer;transition:background var(--dur) var(--ease)" style-hover="background:var(--brand-100)"><span style="width:17px;height:17px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/layout-grid.svg) center/contain no-repeat"></span>All categories</button>
+        <nav style="display:flex;align-items:center;gap:var(--space-3);font-size:14px;font-weight:500">
+          <a href="#" style="color:var(--text)">Home</a>
+          <a href="#" style="color:var(--text-muted)" style-hover="color:var(--text)">Brands</a>
+          <a href="#" style="color:var(--text-muted);display:flex;align-items:center;gap:6px" style-hover="color:var(--text)">Offers<span style="height:18px;padding:0 6px;border-radius:var(--radius-full);background:var(--accent-200);color:var(--accent-900);font-size:10.5px;font-weight:700;display:flex;align-items:center">−40%</span></a>
+          <a href="#" style="color:var(--text-muted)" style-hover="color:var(--text)">All sellers</a>
+          <a href="#" style="color:var(--text-muted);display:flex;align-items:center;gap:4px" style-hover="color:var(--text)">Seller zone<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat"></span></a>
+        </nav>
+        <a href="#" style="margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600"><span style="width:16px;height:16px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/store.svg) center/contain no-repeat"></span>Become a seller</a>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- Hero: mega-nav + slider -->
+  <section style="max-width:var(--container);margin:var(--space-3) auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:{{ heroCols }};gap:var(--space-3)">
+    <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+      <aside onMouseLeave="{{ clearCat }}" style="position:relative;z-index:20;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:var(--space-1);display:flex;flex-direction:column;gap:2px">
+        <sc-for list="{{ megaCats }}" as="c" hint-placeholder-count="10">
+          <div onMouseEnter="{{ c.onEnter }}" style="display:flex;align-items:center;gap:12px;padding:0 12px;height:41px;border-radius:var(--radius-sm);background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)">
+            <span style="width:18px;height:18px;flex:none;background:currentColor;mask:{{ c.mask }}"></span>
+            <span style="flex:1">{{ c.name }}</span>
+            <span style="width:14px;height:14px;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span>
+          </div>
+        </sc-for>
+        <sc-if value="{{ hasFlyout }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:0;left:calc(100% + 10px);width:600px;min-height:100%;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:var(--space-4);display:grid;grid-template-columns:1fr 220px;gap:var(--space-4);animation:stoa-rise var(--dur) var(--ease)">
+            <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+              <h3 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600;letter-spacing:-0.015em">{{ flyout.name }}</h3>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px var(--space-3)">
+                <sc-for list="{{ flyout.subs }}" as="s" hint-placeholder-count="8">
+                  <a href="#" style="padding:7px 0;color:var(--text-muted);font-size:14px" style-hover="color:var(--primary)">{{ s }}</a>
+                </sc-for>
+              </div>
+              <a href="#" style="margin-top:auto;font-size:var(--fs-small);font-weight:600">Shop all {{ flyout.count }} items →</a>
+            </div>
+            <div style="background:var(--surface-muted);border-radius:var(--radius-md);padding:var(--space-2);display:flex;flex-direction:column;gap:var(--space-1-5)">
+              <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">Top sellers</span>
+              <sc-for list="{{ flyout.sellers }}" as="sv" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:10px"><span style="width:32px;height:32px;border-radius:var(--radius-full);background:var(--surface);box-shadow:var(--shadow-xs);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:12px;font-weight:700;color:var(--primary)">{{ sv.initials }}</span><span style="display:flex;flex-direction:column;line-height:1.25"><span style="font-size:13.5px;font-weight:600">{{ sv.name }}</span><span style="font-size:12px;color:var(--text-muted)">★ {{ sv.rating }} · {{ sv.products }} products</span></span></div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </aside>
+    </sc-if>
+
+    <div style="position:relative;border-radius:var(--radius-xl);overflow:hidden;min-height:{{ heroH }};box-shadow:var(--shadow-sm)">
+      <div style="display:flex;height:100%;transform:translateX({{ slideX }});transition:transform 800ms var(--ease)">
+        <sc-for list="{{ slides }}" as="s" hint-placeholder-count="1">
+          <div style="flex:0 0 100%;display:grid;grid-template-columns:{{ slideCols }};background:{{ s.bg }};color:{{ s.fg }}">
+            <div style="display:flex;flex-direction:column;justify-content:center;gap:var(--space-2);padding:{{ slidePad }}">
+              <span style="align-self:flex-start;height:28px;padding:0 12px;display:flex;align-items:center;border-radius:var(--radius-full);background:{{ s.pillBg }};color:{{ s.pillFg }};font-size:12.5px;font-weight:600">{{ s.eyebrow }}</span>
+              <h1 style="margin:0;font-family:var(--font-display);font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);font-weight:600;max-width:12ch;text-wrap:balance">{{ s.title }}</h1>
+              <p style="margin:0;font-size:var(--fs-body-lg);line-height:1.55;max-width:42ch;opacity:0.82;text-wrap:pretty">{{ s.body }}</p>
+              <div style="display:flex;gap:var(--space-1-5);margin-top:var(--space-1);flex-wrap:wrap">
+                <a href="#" style="height:48px;padding:0 22px;display:flex;align-items:center;gap:8px;border-radius:var(--radius-full);background:{{ s.ctaBg }};color:{{ s.ctaFg }};font-weight:600;transition:transform var(--dur) var(--ease)" style-hover="transform:translateY(-1px)">{{ s.cta }}<span style="width:16px;height:16px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+              </div>
+            </div>
+            <sc-if value="{{ slideShowImg }}" hint-placeholder-val="{{ true }}">
+              <div style="position:relative;margin:var(--space-3);border-radius:var(--radius-lg);background:{{ s.ph }}"><span style="position:absolute;left:16px;bottom:14px;font-family:var(--font-mono);font-size:11px;opacity:0.6">{{ s.img }}</span></div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="position:absolute;left:{{ dotsLeft }};bottom:var(--space-3);display:flex;gap:6px">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+          <button onClick="{{ d.onClick }}" aria-label="Go to slide" style="width:{{ d.w }};height:6px;border:0;padding:0;border-radius:var(--radius-full);background:{{ d.bg }};cursor:pointer;transition:width var(--dur) var(--ease)"></button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;right:var(--space-3);bottom:var(--space-3);display:flex;gap:8px">
+          <button onClick="{{ prevSlide }}" aria-label="Previous" style="width:44px;height:44px;border:0;border-radius:var(--radius-full);background:var(--surface-glass);backdrop-filter:blur(8px);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text)" style-hover="background:var(--surface)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-left.svg) center/contain no-repeat"></span></button>
+          <button onClick="{{ nextSlide }}" aria-label="Next" style="width:44px;height:44px;border:0;border-radius:var(--radius-full);background:var(--surface-glass);backdrop-filter:blur(8px);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text)" style-hover="background:var(--surface)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span></button>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- Flash deal -->
+  <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter)">
+    <div style="display:grid;grid-template-columns:{{ flashCols }};gap:var(--space-3);background:var(--brand-50);border-radius:var(--radius-xl);padding:{{ flashPad }}">
+      <div style="background:var(--brand-900);color:var(--text-inverse);border-radius:var(--radius-lg);padding:var(--space-4) var(--space-3);display:flex;flex-direction:column;gap:var(--space-3);justify-content:space-between">
+        <div style="display:flex;flex-direction:column;gap:var(--space-1)">
+          <span style="display:flex;align-items:center;gap:6px;font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-500)"><span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/zap.svg) center/contain no-repeat"></span>Flash deal</span>
+          <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--tr-h1);font-weight:600">Up to 40% off, today only</h2>
+          <p style="margin:0;font-size:var(--fs-small);color:var(--on-dark-70)">Limited stock from five top‑rated sellers. Prices return at midnight.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:var(--fs-small);color:var(--on-dark-70)">Ends in</span>
+          {{ flashCountdown }}
+        </div>
+        <a href="#" style="height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--radius-full);background:var(--neutral-0);color:var(--brand-900);font-weight:600;font-size:14px">See all flash deals<span style="width:15px;height:15px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+      </div>
+      <sc-if value="{{ flashHasItems }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-auto-flow:column;grid-auto-columns:minmax(176px,1fr);gap:var(--space-2);overflow-x:auto;scrollbar-width:none;align-items:stretch">
+          <sc-for list="{{ flash }}" as="p" hint-placeholder-count="5">
+            <dc-import name="ProductCard" product="{{ p }}" hint-size="100%,420px"></dc-import>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:var(--space-6) var(--space-3);text-align:center;background:var(--surface);border-radius:var(--radius-lg)">
+          <div style="width:56px;height:56px;border-radius:var(--radius-full);background:var(--brand-50);display:flex;align-items:center;justify-content:center;color:var(--primary)"><span style="width:24px;height:24px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/zap.svg) center/contain no-repeat"></span></div>
+          <span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">No live flash deals right now</span>
+          <span style="font-size:var(--fs-small);color:var(--text-muted);max-width:340px">The next drop starts at 6:00 PM. Turn on alerts and we’ll tell you when it goes live.</span>
+          <button style="margin-top:6px;height:40px;padding:0 18px;border:0;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);font-weight:600;cursor:pointer">Notify me</button>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- Featured products -->
+  <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter)">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-3)">
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary)">Editor’s picks</span><h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600">Featured products</h2></div>
+      <a href="#" style="display:flex;align-items:center;gap:4px;font-size:var(--fs-small);font-weight:600;white-space:nowrap">View all<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+    </div>
+    <div style="display:grid;grid-auto-flow:column;grid-auto-columns:minmax(176px,1fr);gap:var(--space-2);overflow-x:auto;scrollbar-width:none">
+      <sc-for list="{{ featured }}" as="p" hint-placeholder-count="6"><dc-import name="ProductCard" product="{{ p }}" hint-size="100%,400px"></dc-import></sc-for>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter)">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-3)">
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary)">Browse</span><h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600">Shop by category</h2></div>
+      <a href="#" style="display:flex;align-items:center;gap:4px;font-size:var(--fs-small);font-weight:600;white-space:nowrap">View all<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:var(--space-2)">
+      <sc-for list="{{ tiles }}" as="c" hint-placeholder-count="8">
+        <a href="#" style="display:flex;flex-direction:column;align-items:center;gap:var(--space-1-5);padding:var(--space-3) var(--space-1) var(--space-2);border-radius:var(--radius-lg);background:var(--surface);color:var(--text);transition:box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)" style-hover="box-shadow:var(--shadow-md);transform:translateY(-3px);color:var(--text)">
+          <span style="width:84px;height:84px;border-radius:var(--radius-full);background:{{ c.tint }};display:flex;align-items:center;justify-content:center;color:{{ c.ink }}"><span style="width:30px;height:30px;background:currentColor;mask:{{ c.mask }}"></span></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center"><span style="font-size:14px;font-weight:600;line-height:1.25">{{ c.name }}</span><span style="font-size:12px;color:var(--text-muted)">{{ c.count }} items</span></span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Featured deals -->
+  <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter)">
+    <div style="background:var(--surface-muted);border-radius:var(--radius-xl);padding:{{ panelPad }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-3)">
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary)">Handpicked weekly</span><h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600">Featured deals</h2><span style="font-size:var(--fs-small);color:var(--text-muted)">Our merch team’s favorite markdowns from verified sellers.</span></div>
+        <a href="#" style="display:flex;align-items:center;gap:4px;font-size:var(--fs-small);font-weight:600;white-space:nowrap">View all<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:var(--space-2)">
+        <sc-for list="{{ featuredDeals }}" as="p" hint-placeholder-count="4"><dc-import name="ProductCard" product="{{ p }}" hint-size="100%,116px"></dc-import></sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wide promo -->
+  <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter)">
+    <div style="display:grid;grid-template-columns:{{ promoCols }};border-radius:var(--radius-xl);overflow:hidden;background:var(--brand-800);color:var(--text-inverse);min-height:340px">
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:var(--space-2);padding:{{ slidePad }}">
+        <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--brand-200)">Northwind Audio · Seller spotlight</span>
+        <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);font-weight:600;max-width:11ch">Hear every detail.</h2>
+        <p style="margin:0;font-size:var(--fs-body-lg);color:var(--on-dark-70);max-width:40ch">Sony WH‑1000XM5 with industry-leading noise cancelling — now $348, shipped free by a Stoa-verified audio specialist.</p>
+        <a href="#" style="align-self:flex-start;margin-top:var(--space-1);height:48px;padding:0 22px;display:flex;align-items:center;gap:8px;border-radius:var(--radius-full);background:var(--neutral-0);color:var(--brand-900);font-weight:600">Shop now<span style="width:16px;height:16px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+      </div>
+      <div style="position:relative;min-height:240px;margin:var(--space-3);border-radius:var(--radius-lg);background:repeating-linear-gradient(135deg,var(--on-dark-10) 0 12px,var(--on-dark-6) 12px 24px)"><span style="position:absolute;left:16px;bottom:14px;font-family:var(--font-mono);font-size:11px;color:var(--on-dark-70)">lifestyle shot · over-ear headphones</span></div>
+    </div>
+  </section>
+
+  <!-- Top sellers -->
+  <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter)">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-3)">
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary)">Independent stores</span><h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600">Top sellers</h2></div>
+      <a href="#" style="display:flex;align-items:center;gap:4px;font-size:var(--fs-small);font-weight:600;white-space:nowrap">All sellers<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--space-2)">
+      <sc-for list="{{ sellers }}" as="s" hint-placeholder-count="4">
+        <article style="background:var(--surface);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-xs);transition:box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)" style-hover="box-shadow:var(--shadow-md);transform:translateY(-3px)">
+          <div style="position:relative;height:104px;background:{{ s.cover }}"><span style="position:absolute;right:12px;top:10px;font-family:var(--font-mono);font-size:10px;color:var(--text-subtle)">store banner</span></div>
+          <div style="display:flex;flex-direction:column;gap:var(--space-1-5);padding:0 var(--space-3) var(--space-3)">
+            <span style="width:60px;height:60px;margin-top:-30px;border-radius:var(--radius-md);background:var(--surface);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--primary)">{{ s.initials }}</span>
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="display:flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">{{ s.name }}<span style="width:16px;height:16px;background:var(--primary);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/badge-check.svg) center/contain no-repeat"></span></span>
+              <span style="font-size:var(--fs-small);color:var(--text-muted)">{{ s.about }}</span>
+            </div>
+            <div style="display:flex;gap:var(--space-2);font-size:var(--fs-small)">
+              <span style="display:flex;align-items:center;gap:5px"><span style="width:13px;height:13px;background:var(--accent-500);mask:{{ starMask }}"></span><b style="font-weight:600">{{ s.rating }}</b><span style="color:var(--text-muted)">({{ s.reviews }})</span></span>
+              <span style="color:var(--text-muted)">{{ s.products }} products</span>
+            </div>
+            <a href="#" style="height:40px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-size:14px;font-weight:600;transition:background var(--dur) var(--ease)" style-hover="background:var(--neutral-150);color:var(--text)">Visit store</a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Deal of the day + Latest -->
+  <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:{{ dotdCols }};gap:var(--space-4);align-items:start">
+    <article style="background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="display:flex;align-items:center;gap:6px;font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-700)"><span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/flame.svg) center/contain no-repeat"></span>Deal of the day</span>
+        <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--accent-200);color:var(--accent-900);font-size:12px;font-weight:600">−13%</span>
+      </div>
+      <div style="position:relative;aspect-ratio:1 / 1;border-radius:var(--radius-lg);background:repeating-linear-gradient(135deg,var(--ph-a) 0 10px,var(--ph-b) 10px 20px)"><span style="position:absolute;left:12px;bottom:10px;font-family:var(--font-mono);font-size:10.5px;color:var(--text-subtle)">product shot · cordless vacuum</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--text-muted)"><span style="width:13px;height:13px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/store.svg) center/contain no-repeat"></span>Volt Supply</span>
+        <h3 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:600;letter-spacing:-0.015em">Dyson V15 Detect Cordless Vacuum</h3>
+        <span style="display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--text-muted)"><span style="width:13px;height:13px;background:var(--accent-500);mask:{{ starMask }}"></span><b style="color:var(--text);font-weight:500">4.8</b>(2.9k)</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+        <span style="font-family:var(--font-display);font-size:var(--fs-price-lg);font-weight:600;letter-spacing:-0.02em;color:var(--primary)">$649</span>
+        <span style="color:var(--text-subtle);text-decoration:line-through">$749</span>
+        <span style="font-size:var(--fs-small);font-weight:600;color:var(--success-700)">You save $100</span>
+      </div>
+      {{ dotdCountdown }}
+      <button onClick="{{ addDotd }}" style="height:48px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background var(--dur) var(--ease)" style-hover="background:var(--primary-hover)"><span style="width:17px;height:17px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shopping-bag.svg) center/contain no-repeat"></span>Add to cart</button>
+    </article>
+    <div style="min-width:0">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-3)">
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary)">Just listed</span><h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600">Latest products</h2></div>
+        <a href="#" style="display:flex;align-items:center;gap:4px;font-size:var(--fs-small);font-weight:600;white-space:nowrap">View all<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+      </div>
+      <sc-if value="{{ latestHasItems }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,{{ latestMin }}),1fr));gap:var(--space-2)">
+          <sc-for list="{{ latest }}" as="p" hint-placeholder-count="8"><dc-import name="ProductCard" product="{{ p }}" hint-size="100%,400px"></dc-import></sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:var(--space-8) var(--space-3);text-align:center;background:var(--surface);border-radius:var(--radius-xl)">
+          <div style="width:56px;height:56px;border-radius:var(--radius-full);background:var(--surface-sunken);display:flex;align-items:center;justify-content:center;color:var(--text-muted)"><span style="width:24px;height:24px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/package-open.svg) center/contain no-repeat"></span></div>
+          <span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">Nothing new in the last 24 hours</span>
+          <span style="font-size:var(--fs-small);color:var(--text-muted);max-width:340px">Sellers usually list new products in the morning. Follow your favorite stores to see their drops first.</span>
+          <button style="margin-top:6px;height:40px;padding:0 18px;border:0;border-radius:var(--radius-full);background:var(--surface-sunken);font-weight:600;cursor:pointer">Browse top sellers</button>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- New arrivals -->
+  <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter)">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-3)">
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary)">This week</span><h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600">New arrivals</h2></div>
+      <a href="#" style="display:flex;align-items:center;gap:4px;font-size:var(--fs-small);font-weight:600;white-space:nowrap">View all<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:var(--space-2)">
+      <sc-for list="{{ arrivals }}" as="p" hint-placeholder-count="4"><dc-import name="ProductCard" product="{{ p }}" hint-size="100%,116px"></dc-import></sc-for>
+    </div>
+  </section>
+
+  <!-- Best selling / Top rated -->
+  <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter)">
+    <div style="background:var(--surface-muted);border-radius:var(--radius-xl);padding:{{ panelPad }}">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-3);flex-wrap:wrap">
+        <div role="tablist" style="display:flex;gap:4px;padding:4px;border-radius:var(--radius-full);background:var(--surface-sunken)">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+            <button role="tab" onClick="{{ t.onClick }}" style="height:40px;padding:0 18px;border:0;border-radius:var(--radius-full);background:{{ t.bg }};box-shadow:{{ t.shadow }};color:{{ t.fg }};font-family:var(--font-display);font-size:16px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)"><span style="width:16px;height:16px;background:currentColor;mask:{{ t.mask }}"></span>{{ t.label }}</button>
+          </sc-for>
+        </div>
+        <a href="#" style="display:flex;align-items:center;gap:4px;font-size:var(--fs-small);font-weight:600;white-space:nowrap">View all<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:var(--space-2)">
+        <sc-for list="{{ tabItems }}" as="p" hint-placeholder-count="6"><dc-import name="ProductCard" product="{{ p }}" hint-size="100%,116px"></dc-import></sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Twin banners -->
+  <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-3)">
+    <div style="display:grid;grid-template-columns:1fr 1fr;border-radius:var(--radius-xl);overflow:hidden;background:var(--accent-100);min-height:260px">
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:var(--space-1-5);padding:var(--space-4)">
+        <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-700)">Audio week</span>
+        <h3 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600;color:var(--accent-900)">Elevate your listening</h3>
+        <a href="#" style="align-self:flex-start;height:40px;padding:0 18px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--text-inverse);font-size:14px;font-weight:600" style-hover="color:var(--text-inverse)">Explore audio</a>
+      </div>
+      <div style="position:relative;margin:var(--space-2);border-radius:var(--radius-lg);background:repeating-linear-gradient(135deg,var(--accent-200) 0 10px,var(--accent-50) 10px 20px)"><span style="position:absolute;left:12px;bottom:10px;font-family:var(--font-mono);font-size:10.5px;color:var(--accent-700)">product shot · earbuds</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;border-radius:var(--radius-xl);overflow:hidden;background:var(--brand-100);min-height:260px">
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:var(--space-1-5);padding:var(--space-4)">
+        <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--brand-700)">Little Sprout</span>
+        <h3 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600;color:var(--brand-950)">Cozy comfort for little ones</h3>
+        <a href="#" style="align-self:flex-start;height:40px;padding:0 18px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--text-inverse);font-size:14px;font-weight:600" style-hover="color:var(--text-inverse)">Shop baby essentials</a>
+      </div>
+      <div style="position:relative;margin:var(--space-2);border-radius:var(--radius-lg);background:repeating-linear-gradient(135deg,var(--brand-200) 0 10px,var(--brand-50) 10px 20px)"><span style="position:absolute;left:12px;bottom:10px;font-family:var(--font-mono);font-size:10.5px;color:var(--brand-700)">product shot · plush toy</span></div>
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter)">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-3)">
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary)">Authorized resellers</span><h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600">Brands</h2></div>
+      <a href="#" style="display:flex;align-items:center;gap:4px;font-size:var(--fs-small);font-weight:600;white-space:nowrap">All brands<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:var(--space-2)">
+      <sc-for list="{{ brands }}" as="b" hint-placeholder-count="8">
+        <a href="#" style="height:88px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-lg);background:var(--surface);color:var(--neutral-500);font-family:var(--font-display);font-size:19px;font-weight:700;letter-spacing:-0.02em;transition:color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)" style-hover="color:var(--text);box-shadow:var(--shadow-md)">{{ b }}</a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Category rails -->
+  <sc-for list="{{ rails }}" as="r" hint-placeholder-count="2">
+    <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter)">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-3)">
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary)">{{ r.sub }}</span><h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600">{{ r.title }}</h2></div>
+        <a href="#" style="display:flex;align-items:center;gap:4px;font-size:var(--fs-small);font-weight:600;white-space:nowrap">View all<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+      </div>
+      <div style="display:grid;grid-auto-flow:column;grid-auto-columns:minmax(176px,1fr);gap:var(--space-2);overflow-x:auto;scrollbar-width:none">
+        <sc-for list="{{ r.items }}" as="p" hint-placeholder-count="6"><dc-import name="ProductCard" product="{{ p }}" hint-size="100%,400px"></dc-import></sc-for>
+      </div>
+    </section>
+  </sc-for>
+
+  <!-- Trust + info -->
+  <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter);display:flex;flex-direction:column;gap:var(--space-2)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--space-4);background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:{{ panelPad }}">
+      <sc-for list="{{ trust }}" as="t" hint-placeholder-count="4">
+        <div style="display:flex;gap:var(--space-2);align-items:flex-start">
+          <span style="flex:none;width:48px;height:48px;border-radius:var(--radius-md);background:var(--brand-50);color:var(--primary);display:flex;align-items:center;justify-content:center"><span style="width:22px;height:22px;background:currentColor;mask:{{ t.mask }}"></span></span>
+          <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">{{ t.title }}</span><span style="font-size:var(--fs-small);color:var(--text-muted)">{{ t.body }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--space-2)">
+      <sc-for list="{{ info }}" as="t" hint-placeholder-count="4">
+        <a href="#" style="display:flex;align-items:center;gap:var(--space-1-5);padding:var(--space-2) var(--space-3);border-radius:var(--radius-lg);background:var(--surface-muted);color:var(--text);transition:background var(--dur) var(--ease)" style-hover="background:var(--surface-sunken);color:var(--text)">
+          <span style="width:20px;height:20px;flex:none;background:var(--text-muted);mask:{{ t.mask }}"></span>
+          <span style="flex:1;display:flex;flex-direction:column;line-height:1.3"><span style="font-weight:600">{{ t.title }}</span><span style="font-size:12.5px;color:var(--text-muted)">{{ t.body }}</span></span>
+          <span style="width:16px;height:16px;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-up-right.svg) center/contain no-repeat"></span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="margin-top:var(--section-gap);background:var(--neutral-950);color:var(--neutral-300)">
+    <div style="max-width:var(--container);margin:0 auto;padding:var(--space-8) var(--gutter) var(--space-4);display:grid;grid-template-columns:{{ footerCols }};gap:var(--space-5)">
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <span style="font-family:var(--font-display);font-size:34px;font-weight:700;letter-spacing:-0.05em;line-height:1;color:var(--neutral-0)">stoa<span style="color:var(--accent-500)">.</span></span>
+        <p style="margin:0;font-size:var(--fs-small);max-width:32ch;line-height:1.6">One storefront for 12,400 independent sellers. One cart, one checkout, one delivery promise.</p>
+        <span style="margin-top:var(--space-1);font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--neutral-500)">Get the app</span>
+        <div style="display:flex;gap:var(--space-1);flex-wrap:wrap">
+          <a href="#" style="height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;border-radius:var(--radius-sm);background:var(--on-dark-10);color:var(--neutral-0);font-size:13px;font-weight:600" style-hover="background:var(--on-dark-20);color:var(--neutral-0)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/smartphone.svg) center/contain no-repeat"></span>App Store</a>
+          <a href="#" style="height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;border-radius:var(--radius-sm);background:var(--on-dark-10);color:var(--neutral-0);font-size:13px;font-weight:600" style-hover="background:var(--on-dark-20);color:var(--neutral-0)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/play.svg) center/contain no-repeat"></span>Google Play</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-1-5)">
+        <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--neutral-500)">Shop</span>
+        <sc-for list="{{ quickLinks }}" as="l" hint-placeholder-count="6"><a href="#" style="color:var(--neutral-300);font-size:14px" style-hover="color:var(--neutral-0)">{{ l }}</a></sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-1-5)">
+        <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--neutral-500)">Company &amp; policies</span>
+        <sc-for list="{{ policyLinks }}" as="l" hint-placeholder-count="6"><a href="#" style="color:var(--neutral-300);font-size:14px" style-hover="color:var(--neutral-0)">{{ l }}</a></sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--neutral-500)">Newsletter</span>
+        <span style="font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600;color:var(--neutral-0);line-height:1.25">The weekly drop — new sellers, early deals.</span>
+        <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:6px;padding:4px;border-radius:var(--radius-full);background:var(--on-dark-10)">
+            <input value="{{ email }}" onChange="{{ onEmail }}" placeholder="you@email.com" style="flex:1;min-width:0;height:40px;padding:0 14px;border:0;outline:none;background:transparent;color:var(--neutral-0);font-size:14px">
+            <button onClick="{{ subscribe }}" style="height:40px;padding:0 18px;border:0;border-radius:var(--radius-full);background:var(--accent-500);color:var(--accent-900);font-weight:700;font-size:14px;cursor:pointer">Subscribe</button>
+          </div>
+          <sc-if value="{{ emailError }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:var(--error-500)">Enter a valid email address.</span></sc-if>
+        </sc-if>
+        <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--radius-md);background:var(--on-dark-10);color:var(--neutral-0);font-size:14px;animation:stoa-rise var(--dur) var(--ease)"><span style="width:18px;height:18px;background:var(--success-500);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/circle-check.svg) center/contain no-repeat"></span>You’re in. First drop lands Friday.</div>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+          <span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/mail.svg) center/contain no-repeat"></span>support@stoa.market</span>
+          <span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/map-pin.svg) center/contain no-repeat"></span>88 Wythe Ave, Brooklyn, NY 11249</span>
+        </div>
+        <div style="display:flex;gap:var(--space-1)">
+          <sc-for list="{{ socials }}" as="s" hint-placeholder-count="5">
+            <a href="#" aria-label="Social" style="width:40px;height:40px;border-radius:var(--radius-full);background:var(--on-dark-10);display:flex;align-items:center;justify-content:center;color:var(--neutral-300)" style-hover="background:var(--on-dark-20);color:var(--neutral-0)"><span style="width:17px;height:17px;background:currentColor;mask:{{ s }}"></span></a>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:var(--container);margin:0 auto;padding:var(--space-3) var(--gutter);display:flex;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;font-size:12.5px;color:var(--neutral-500);border-top:1px solid var(--on-dark-10)">
+      <span>© 2026 Stoa Marketplace, Inc. All sellers are independently owned.</span>
+      <span>Visa · Mastercard · Amex · PayPal · Apple Pay · Klarna</span>
+    </div>
+  </footer>
+
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <nav style="position:fixed;left:0;right:0;bottom:0;z-index:45;height:68px;padding:0 var(--space-1) 6px;background:var(--surface-glass);backdrop-filter:blur(18px);box-shadow:0 -1px 0 var(--border);display:grid;grid-template-columns:repeat(5,1fr)">
+      <sc-for list="{{ tabbar }}" as="t" hint-placeholder-count="5">
+        <a href="#" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:{{ t.fg }}"><span style="position:relative;width:22px;height:22px;background:currentColor;mask:{{ t.mask }}"></span>{{ t.label }}</a>
+      </sc-for>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;right:{{ toastRight }};bottom:{{ toastBottom }};z-index:60;display:flex;align-items:center;gap:var(--space-1-5);padding:12px 12px 12px 16px;border-radius:var(--radius-md);background:var(--neutral-900);color:var(--text-inverse);box-shadow:var(--shadow-xl);max-width:calc(100vw - 32px);animation:stoa-rise var(--dur) var(--ease)">
+      <span style="width:20px;height:20px;flex:none;background:var(--success-500);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/circle-check.svg) center/contain no-repeat"></span>
+      <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="font-size:14px;font-weight:600">Added to cart</span><span style="font-size:12.5px;color:var(--neutral-400);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ toast }}</span></span>
+      <a href="#" style="margin-left:var(--space-1);height:34px;padding:0 14px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--on-dark-10);color:var(--neutral-0);font-size:13px;font-weight:600;white-space:nowrap" style-hover="color:var(--neutral-0)">View cart</a>
+    </div>
+  </sc-if>
+</sc-if>
+
+<sc-if value="{{ showSystem }}" hint-placeholder-val="{{ false }}">
+  <div style="max-width:1280px;margin:0 auto;padding:var(--space-8) var(--gutter) 140px;display:flex;flex-direction:column;gap:var(--space-8)">
+    <header style="display:flex;flex-direction:column;gap:var(--space-2)">
+      <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary)">Design system · v1.0</span>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap">
+        <span style="font-family:var(--font-display);font-size:clamp(80px,12vw,160px);font-weight:700;letter-spacing:-0.06em;line-height:0.85">stoa<span style="color:var(--accent-500)">.</span></span>
+        <p style="margin:0;max-width:46ch;font-size:var(--fs-body-lg);color:var(--text-muted);text-wrap:pretty">A <i>stoa</i> was the covered colonnade where independent merchants traded in the agora. Jade is the brand — calm, premium, used sparingly for actions. Saffron is reserved for deals. Everything else is warm stone.</p>
+      </div>
+    </header>
+
+    <section style="display:flex;flex-direction:column;gap:var(--space-4)">
+      <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h1);letter-spacing:var(--tr-h1);font-weight:600">Color</h2>
+      <sc-for list="{{ colorGroups }}" as="g" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:var(--space-1-5)">
+          <div style="display:flex;align-items:baseline;gap:var(--space-2);flex-wrap:wrap"><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">{{ g.name }}</span><span style="font-size:var(--fs-small);color:var(--text-muted)">{{ g.note }}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:var(--space-1)">
+            <sc-for list="{{ g.swatches }}" as="s" hint-placeholder-count="10">
+              <div style="display:flex;flex-direction:column;gap:6px"><div style="height:64px;border-radius:var(--radius-sm);background:{{ s.bg }};box-shadow:inset 0 0 0 1px var(--border)"></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">{{ s.token }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:var(--space-3)">
+      <div style="display:flex;align-items:baseline;gap:var(--space-2);flex-wrap:wrap"><h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h1);letter-spacing:var(--tr-h1);font-weight:600">Typography</h2><span style="color:var(--text-muted);font-size:var(--fs-small)">Bricolage Grotesque (display, headings, prices) · Instrument Sans (UI, body) · JetBrains Mono (codes, SKUs)</span></div>
+      <div style="display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:var(--space-2) var(--space-4)">
+        <sc-for list="{{ typeScale }}" as="t" hint-placeholder-count="9">
+          <div style="display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);gap:var(--space-3);align-items:baseline;padding:var(--space-2) 0;border-bottom:1px solid var(--border)">
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:14px">{{ t.name }}</span><span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">{{ t.spec }}</span></span>
+            <span style="font-family:{{ t.family }};font-size:{{ t.size }};font-weight:{{ t.weight }};letter-spacing:{{ t.track }};line-height:1.15;text-transform:{{ t.case }};color:{{ t.color }}">{{ t.sample }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--space-4)">
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600">Spacing · 8px</h2>
+        <sc-for list="{{ spacing }}" as="s" hint-placeholder-count="10">
+          <div style="display:grid;grid-template-columns:96px 1fr;align-items:center;gap:var(--space-2)"><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted)">{{ s.token }}</span><div style="height:12px;width:{{ s.v }};border-radius:3px;background:var(--brand-300)"></div></div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600">Radius</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2)">
+          <sc-for list="{{ radii }}" as="r" hint-placeholder-count="6">
+            <div style="display:flex;flex-direction:column;gap:6px"><div style="height:72px;border-radius:{{ r.v }};background:var(--brand-100)"></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">{{ r.token }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600">Elevation</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:var(--space-3);padding:var(--space-2);background:var(--surface-muted);border-radius:var(--radius-lg)">
+          <sc-for list="{{ shadows }}" as="s" hint-placeholder-count="5">
+            <div style="display:flex;flex-direction:column;gap:8px"><div style="height:72px;border-radius:var(--radius-md);background:var(--surface);box-shadow:{{ s.v }}"></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">{{ s.token }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:var(--space-3)">
+      <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h1);letter-spacing:var(--tr-h1);font-weight:600">Components</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:var(--space-3)">
+        <div style="display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3);background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs)">
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">Button → shadcn &lt;Button variant&gt;</span>
+          <div style="display:flex;gap:var(--space-1);flex-wrap:wrap;align-items:center">
+            <button style="height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-weight:600;cursor:pointer" style-hover="background:var(--primary-hover)">Primary</button>
+            <button style="height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--text-inverse);font-weight:600;cursor:pointer">Ink</button>
+            <button style="height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-weight:600;cursor:pointer" style-hover="background:var(--neutral-150)">Secondary</button>
+            <button style="height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);font-weight:600;cursor:pointer">Soft</button>
+            <button style="height:44px;padding:0 16px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--primary);font-weight:600;cursor:pointer" style-hover="background:var(--surface-muted)">Ghost</button>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);margin-top:var(--space-1)">Badge → shadcn &lt;Badge&gt;</span>
+          <div style="display:flex;gap:var(--space-1);flex-wrap:wrap">
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--accent-200);color:var(--accent-900);font-size:12px;font-weight:600">−18%</span>
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);font-size:12px;font-weight:600">New</span>
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;gap:4px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-size:12px;font-weight:600"><span style="width:12px;height:12px;background:var(--primary);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/badge-check.svg) center/contain no-repeat"></span>Verified seller</span>
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--success-50);color:var(--success-700);font-size:12px;font-weight:600">In stock</span>
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--warning-50);color:var(--warning-700);font-size:12px;font-weight:600">Only 3 left</span>
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--error-50);color:var(--error-700);font-size:12px;font-weight:600">Sold out</span>
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--info-50);color:var(--info-700);font-size:12px;font-weight:600">Ships in 2 days</span>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);margin-top:var(--space-1)">Input → shadcn &lt;Input&gt;</span>
+          <div style="display:flex;align-items:center;height:48px;padding:0 16px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-subtle);gap:10px"><span style="width:17px;height:17px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search.svg) center/contain no-repeat"></span>Search products, sellers, brands</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3);background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs)">
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">ProductCard (row) · default + Skeleton</span>
+          <dc-import name="ProductCard" product="{{ dsRow }}" hint-size="100%,116px"></dc-import>
+          <dc-import name="ProductCard" product="{{ dsRowSkel }}" hint-size="100%,116px"></dc-import>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);margin-top:var(--space-1)">Empty state</span>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--space-4) var(--space-2);text-align:center;background:var(--surface-muted);border-radius:var(--radius-lg)">
+            <div style="width:48px;height:48px;border-radius:var(--radius-full);background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--text-muted)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/heart.svg) center/contain no-repeat"></span></div>
+            <span style="font-weight:600">Your wishlist is empty</span>
+            <span style="font-size:var(--fs-small);color:var(--text-muted)">Tap the heart on any product to save it here.</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-3)">
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">ProductCard · default</span><dc-import name="ProductCard" product="{{ dsCard }}" hint-size="100%,420px"></dc-import></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">· wishlisted, no discount</span><dc-import name="ProductCard" product="{{ dsCardWished }}" hint-size="100%,420px"></dc-import></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">· flash deal (stock)</span><dc-import name="ProductCard" product="{{ dsCardFlash }}" hint-size="100%,420px"></dc-import></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">· loading (Skeleton)</span><dc-import name="ProductCard" product="{{ dsCardSkel }}" hint-size="100%,420px"></dc-import></div>
+      </div>
+    </section>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-3)">
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600">shadcn/ui mapping</h2>
+        <div style="display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:var(--space-1) var(--space-3)">
+          <sc-for list="{{ shadcn }}" as="m" hint-placeholder-count="12">
+            <div style="display:grid;grid-template-columns:150px 1fr;gap:var(--space-2);padding:10px 0;border-bottom:1px solid var(--border);font-size:14px"><span style="font-family:var(--font-mono);font-size:12.5px;color:var(--primary)">{{ m.c }}</span><span style="color:var(--text-muted)">{{ m.where }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600">Tailwind theme</h2>
+        <pre style="margin:0;padding:var(--space-3);border-radius:var(--radius-xl);background:var(--neutral-950);color:var(--neutral-200);font-family:var(--font-mono);font-size:12.5px;line-height:1.65;overflow-x:auto">{{ twConfig }}</pre>
+      </div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{ showMobile }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height:100vh;padding:var(--space-6) var(--gutter) 140px;display:flex;justify-content:center;align-items:flex-start;gap:var(--space-8);flex-wrap:wrap">
+    <div style="flex:none;width:414px;height:868px;padding:12px;border-radius:56px;background:var(--neutral-950);box-shadow:var(--shadow-xl)">
+      <iframe src="Marketplace%20Home.dc.html?view=page" title="Mobile preview" style="width:390px;height:844px;border:0;border-radius:44px;background:var(--bg);display:block"></iframe>
+    </div>
+    <div style="max-width:380px;display:flex;flex-direction:column;gap:var(--space-2);padding-top:var(--space-4)">
+      <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary)">Mobile · 390px</span>
+      <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h1);letter-spacing:var(--tr-h1);line-height:var(--lh-h1);font-weight:600">Same page, thumb-first.</h2>
+      <sc-for list="{{ mobileNotes }}" as="n" hint-placeholder-count="5">
+        <div style="display:flex;gap:var(--space-1-5);font-size:14.5px;color:var(--text-muted)"><span style="flex:none;width:6px;height:6px;margin-top:9px;border-radius:var(--radius-full);background:var(--primary)"></span>{{ n }}</div>
+      </sc-for>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ showSwitcher }}" hint-placeholder-val="{{ true }}">
+  <div style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;display:flex;gap:4px;padding:5px;border-radius:var(--radius-full);background:var(--neutral-950);box-shadow:var(--shadow-xl)">
+    <sc-for list="{{ views }}" as="v" hint-placeholder-count="3">
+      <button onClick="{{ v.onClick }}" style="height:38px;padding:0 16px;border:0;border-radius:var(--radius-full);background:{{ v.bg }};color:{{ v.fg }};font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease)">{{ v.label }}</button>
+    </sc-for>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;pageState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;live&quot;,&quot;loading&quot;,&quot;empty&quot;],&quot;default&quot;:&quot;live&quot;,&quot;tsType&quot;:&quot;'live'|'loading'|'empty'&quot;},&quot;cardRatio&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;4:5&quot;,&quot;1:1&quot;],&quot;default&quot;:&quot;4:5&quot;,&quot;tsType&quot;:&quot;'4:5'|'1:1'&quot;}}">
+const LU = n => `url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/${n}.svg) center/contain no-repeat`;
+const STAR = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z'/></svg>")}") center/contain no-repeat`;
+const money = (n, cents) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
+const kfmt = n => n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : String(n);
+
+// [name, seller, price, compare, rating, reviews, image label]
+const RAW = [
+  ['Linen Wrap Midi Dress','Maison Lune',89,120,4.7,312,'dress'],
+  ['Leather Crossbody Saddle Bag','Atelier Nomad',145,0,4.8,208,'leather bag'],
+  ['Cashmere Crewneck Sweater','Maison Lune',128,160,4.6,541,'knitwear'],
+  ['Pointed Suede Ballet Flats','Urban Thread',72,0,4.5,96,'flats'],
+  ['Gold Vermeil Hoop Earrings','Atelier Nomad',48,0,4.9,1204,'earrings'],
+  ['Wide-Leg Pleated Trousers','Urban Thread',79,99,4.4,187,'trousers'],
+  ['iPhone 15 Pro, 256 GB','Pixel Harbor',1099,0,4.8,2381,'smartphone'],
+  ['Samsung Galaxy S24 Ultra','Pixel Harbor',1199,1299,4.7,1652,'smartphone'],
+  ['Google Pixel 8a, 128 GB','Volt Supply',449,499,4.6,874,'smartphone'],
+  ['Anker 737 Power Bank, 24,000 mAh','Volt Supply',89,110,4.7,3120,'power bank'],
+  ['AirPods Pro (2nd generation)','Northwind Audio',199,249,4.8,5402,'earbuds'],
+  ['MagSafe Leather Wallet','Atelier Nomad',59,0,4.3,142,'wallet'],
+  ['CeraVe Hydrating Facial Cleanser, 16 oz','Verde Botanics',17,0,4.8,8920,'cleanser'],
+  ['The Ordinary Niacinamide 10% + Zinc 1%','Verde Botanics',12,0,4.6,6410,'serum bottle'],
+  ['La Roche-Posay Anthelios SPF 50 Fluid','Verde Botanics',36,0,4.7,2210,'sunscreen'],
+  ['Dyson Supersonic Hair Dryer','Volt Supply',429,0,4.8,1830,'hair dryer'],
+  ['Vitamin C Brightening Serum, 30 ml','Verde Botanics',34,42,4.5,640,'serum'],
+  ['Mulberry Silk Pillowcase, 22 Momme','Kettle & Co.',69,0,4.7,455,'pillowcase'],
+  ['MacBook Air 13″ M3, 256 GB','Pixel Harbor',1099,1199,4.9,1104,'laptop'],
+  ['Sony WH-1000XM5 Wireless Headphones','Northwind Audio',348,399,4.8,4310,'headphones'],
+  ['Kindle Paperwhite, 16 GB','Pixel Harbor',149,0,4.7,9120,'e-reader'],
+  ['LG 27″ UltraFine 4K Monitor','Volt Supply',399,449,4.6,512,'monitor'],
+  ['Logitech MX Master 3S Mouse','Volt Supply',99,0,4.8,3870,'mouse'],
+  ['Nintendo Switch OLED','Pixel Harbor',349,0,4.9,6650,'console'],
+  ['Le Creuset 5.5 qt Dutch Oven','Kettle & Co.',420,0,4.9,2140,'dutch oven'],
+  ['Breville Barista Express Espresso Machine','Kettle & Co.',699,749,4.7,1388,'espresso machine'],
+  ['Stonewashed Linen Duvet Set, Queen','Copperline Home',189,0,4.6,402,'bedding'],
+  ['Solid Oak Floating Wall Shelf','Copperline Home',64,0,4.5,218,'shelf'],
+  ['Ninja Air Fryer Max XL, 5.5 qt','Kettle & Co.',119,159,4.7,7210,'air fryer'],
+  ['Stoneware Dinner Set, 16 pc','Copperline Home',98,0,4.6,330,'dinnerware'],
+  ['Oxford Cotton Button-Down Shirt','Urban Thread',68,0,4.5,610,'shirt'],
+  ['Selvedge Slim-Fit Denim','Urban Thread',118,0,4.7,288,'jeans'],
+  ['Merino Wool Quarter-Zip','Urban Thread',95,120,4.6,174,'knitwear'],
+  ['Leather Chelsea Boots','Atelier Nomad',210,0,4.8,520,'boots'],
+  ['Seiko 5 Sports Automatic Watch','Hour & Hand',295,325,4.7,760,'watch'],
+  ['Waxed Canvas Weekender Bag','Atelier Nomad',165,0,4.8,233,'duffel bag'],
+  ['Organic Cotton Romper Set','Little Sprout',28,0,4.8,412,'romper'],
+  ['Kids’ Puffer Jacket, Ages 4–8','Little Sprout',54,68,4.6,198,'jacket'],
+  ['Light-Up Canvas Sneakers','Little Sprout',39,0,4.4,305,'sneakers'],
+  ['Rainbow Knit Cardigan','Little Sprout',36,0,4.7,121,'cardigan'],
+  ['Dino Print Pajama Set','Little Sprout',24,0,4.8,640,'pajamas'],
+  ['Water-Resistant Rain Boots','Little Sprout',32,40,4.5,156,'rain boots'],
+  ['Dyson V15 Detect Cordless Vacuum','Volt Supply',649,749,4.8,2904,'vacuum'],
+];
+const PRODUCTS = RAW.map(([name, seller, price, compare, rating, reviews, img], id) => ({
+  id, name, seller, price, imgLabel: 'product shot · ' + img,
+  priceStr: money(price), compareStr: compare ? money(compare) : '',
+  discount: compare ? '−' + Math.round((1 - price / compare) * 100) + '%' : '',
+  rating: rating.toFixed(1), reviewsStr: kfmt(reviews),
+}));
+const FLASH = [[7,'72%'],[19,'58%'],[28,'81%'],[2,'44%'],[8,'63%']];
+const FEATURED = [10,24,4,18,1,15], FDEALS = [25,21,32,37], LATEST = [23,26,13,33,29,39,22,17];
+const ARRIVALS = [0,35,27,16], BEST = [12,10,28,20,9,40], TOP = [18,24,4,23,33,36];
+const RAILS = [["Women's Fashion",'From 340 boutiques',0],['Phones & Gadgets','Authorized resellers',6],['Health & Beauty','Clean & clinical',12],['Electronics','Free 2-day delivery',18],['Home & Kitchen','Makers & studios',24],["Men's Fashion",'Everyday essentials',30],["Kid's Fashion",'Organic & durable',36]];
+
+const SELLERS = [
+  { name: 'Northwind Audio', initials: 'NA', about: 'Headphones & hi-fi · Portland, OR', rating: '4.9', reviews: '2.1k', products: 186, hue: 'var(--brand-100)' },
+  { name: 'Maison Lune', initials: 'ML', about: 'Womenswear · Brooklyn, NY', rating: '4.8', reviews: '1.4k', products: 312, hue: 'var(--accent-100)' },
+  { name: 'Kettle & Co.', initials: 'K&', about: 'Cookware & coffee · Austin, TX', rating: '4.9', reviews: '3.3k', products: 428, hue: 'var(--neutral-150)' },
+  { name: 'Little Sprout', initials: 'LS', about: 'Organic kidswear · Denver, CO', rating: '4.8', reviews: '980', products: 154, hue: 'var(--info-50)' },
+];
+const CATS = [
+  ["Women's Fashion",'shirt','18.2k',['Dresses','Tops & blouses','Knitwear','Trousers','Bags','Jewelry','Shoes','Outerwear']],
+  ["Men's Fashion",'shirt','12.7k',['Shirts','Denim','Knitwear','Outerwear','Boots','Watches','Bags','Accessories']],
+  ["Kid's Fashion",'baby','6.4k',['Baby 0–24m','Girls 2–12','Boys 2–12','Sleepwear','Outerwear','Shoes','School','Toys']],
+  ['Health & Beauty','sparkles','9.1k',['Skincare','Sun care','Haircare','Hair tools','Fragrance','Makeup','Wellness','Bath & body']],
+  ['Phones & Gadgets','smartphone','4.3k',['Smartphones','Cases','Chargers','Power banks','Earbuds','Smartwatches','Tablets','Refurbished']],
+  ['Electronics','laptop','7.8k',['Laptops','Monitors','Headphones','Speakers','Cameras','Gaming','E-readers','Accessories']],
+  ['Home & Kitchen','sofa','15.6k',['Cookware','Coffee & tea','Small appliances','Bedding','Tableware','Storage','Decor','Lighting']],
+  ['Books & Stationery','book-open','22.0k',['Fiction','Non-fiction','Kids’ books','Notebooks','Pens','Planners','Art supplies','Desk']],
+  ['Sports & Outdoors','dumbbell','5.2k',['Fitness','Running','Cycling','Camping','Yoga','Team sports','Swim','Recovery']],
+  ['Toys & Games','puzzle','3.9k',['Building sets','Board games','Puzzles','Plush','Outdoor play','Arts & crafts','STEM','Baby toys']],
+];
+const TINTS = [['var(--accent-100)','var(--accent-700)'],['var(--brand-50)','var(--brand-700)'],['var(--info-50)','var(--info-700)'],['var(--error-50)','var(--error-700)'],['var(--neutral-100)','var(--neutral-700)']];
+
+function Countdown({ end, tone }) {
+  const [now, setNow] = React.useState(Date.now());
+  React.useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
+  const s = Math.max(0, Math.floor((end - now) / 1000));
+  const parts = [['Hrs', Math.floor(s / 3600)], ['Min', Math.floor(s % 3600 / 60)], ['Sec', s % 60]];
+  const dark = tone === 'dark', h = React.createElement;
+  return h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 } }, parts.map(([l, v]) =>
+    h('div', { key: l, style: { padding: '12px 0 10px', borderRadius: 'var(--radius-sm)', background: dark ? 'var(--on-dark-10)' : 'var(--surface-sunken)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 } },
+      h('span', { style: { fontFamily: 'var(--font-display)', fontSize: dark ? 30 : 24, fontWeight: 600, fontVariantNumeric: 'tabular-nums', lineHeight: 1, letterSpacing: '-0.02em' } }, String(v).padStart(2, '0')),
+      h('span', { style: { fontSize: 10.5, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', opacity: 0.65 } }, l))));
+}
+
+const TW = `// tailwind.config.js — every value points at a CSS variable
+theme: { extend: {
+  colors: {
+    brand:   { 50:'var(--brand-50)', /* … */ 950:'var(--brand-950)' },
+    accent:  { 100:'var(--accent-100)', 500:'var(--accent-500)', 900:'var(--accent-900)' },
+    neutral: { 0:'var(--neutral-0)', /* … */ 950:'var(--neutral-950)' },
+    success: 'var(--success-500)', warning: 'var(--warning-500)',
+    error:   'var(--error-500)',   info:    'var(--info-500)',
+    background:'var(--bg)', card:'var(--surface)', muted:'var(--surface-muted)',
+    foreground:'var(--text)', primary:{ DEFAULT:'var(--primary)', foreground:'var(--primary-fg)' },
+    ring:'var(--ring)', border:'var(--border)',
+  },
+  fontFamily: { display:['var(--font-display)'], sans:['var(--font-body)'], mono:['var(--font-mono)'] },
+  borderRadius: { sm:'var(--radius-sm)', md:'var(--radius-md)', lg:'var(--radius-lg)', xl:'var(--radius-xl)' },
+  boxShadow: { xs:'var(--shadow-xs)', sm:'var(--shadow-sm)', md:'var(--shadow-md)', lg:'var(--shadow-lg)' },
+  spacing: { 1:'8px', 1.5:'12px', 2:'16px', 3:'24px', 4:'32px', 6:'48px', 8:'64px' },
+}}`;
+
+class Component extends DCLogic {
+  renderVals() {
+    const ratio = '4 / 5';
+    const card = (i, extra = {}) => ({ ...PRODUCTS[i], ...extra, ratio });
+    const row = i => card(i, { variant: 'row' });
+    const swatches = (pre, keys) => keys.map(k => ({ token: `${pre}-${k}`, bg: `var(--${pre}-${k})` }));
+    return {
+      colorGroups: [
+        { name: 'Brand · Jade', note: 'Primary actions, links, focus. Accent, not flood.', swatches: swatches('brand', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]) },
+        { name: 'Accent · Saffron', note: 'Deals, discounts, countdowns only.', swatches: swatches('accent', [50, 100, 200, 500, 700, 900]) },
+        { name: 'Neutral · Stone', note: 'Surfaces, text, dividers.', swatches: swatches('neutral', [0, 25, 50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 900, 950]) },
+        { name: 'Status', note: 'Success · warning · error · info (50 / 500 / 700).', swatches: ['success', 'warning', 'error', 'info'].flatMap(p => swatches(p, [50, 500, 700])) },
+      ],
+      typeScale: [
+        ['Display', 'clamp 40→64 / 1.02 / −3.5%', 'var(--font-display)', 'var(--fs-display)', 600, '-0.035em', 'Made by many.'],
+        ['H1', 'clamp 30→44 / 1.08', 'var(--font-display)', 'var(--fs-h1)', 600, '-0.03em', 'Up to 40% off, today only'],
+        ['H2 · section', 'clamp 22→28 / 1.15', 'var(--font-display)', 'var(--fs-h2)', 600, '-0.02em', 'Featured products'],
+        ['H3', '21 / 1.25', 'var(--font-display)', 'var(--fs-h3)', 600, '-0.015em', 'Dyson V15 Detect Cordless Vacuum'],
+        ['H4 · card title', '17 / 1.3', 'var(--font-display)', 'var(--fs-h4)', 600, '0', 'Northwind Audio'],
+        ['Price', '19 · lg 34 / tabular', 'var(--font-display)', 'var(--fs-price)', 600, '-0.01em', '$1,099  $348  $17'],
+        ['Body', '15 / 1.5', 'var(--font-body)', 'var(--fs-body)', 400, '0', 'Ships from Portland, OR in 1–2 business days.'],
+        ['Small', '13 / 1.45', 'var(--font-body)', 'var(--fs-small)', 400, '0', 'Sold by Maison Lune · 4.8 (312 reviews)'],
+        ['Caption', '11.5 / caps / +10%', 'var(--font-body)', 'var(--fs-caption)', 600, '0.1em', 'Editor’s picks'],
+      ].map(([name, spec, family, size, weight, track, sample]) => ({ name, spec, family, size, weight, track, sample, case: name === 'Caption' ? 'uppercase' : 'none', color: name === 'Caption' ? 'var(--primary)' : 'var(--text)' })),
+      spacing: [['half', '4px'], ['1', '8px'], ['1-5', '12px'], ['2', '16px'], ['3', '24px'], ['4', '32px'], ['5', '40px'], ['6', '48px'], ['8', '64px'], ['10', '80px'], ['12', '96px']].map(([k, v]) => ({ token: `--space-${k}`, v })),
+      radii: ['xs', 'sm', 'md', 'lg', 'xl', 'full'].map(k => ({ token: `--radius-${k}`, v: `var(--radius-${k})` })),
+      shadows: ['xs', 'sm', 'md', 'lg', 'xl'].map(k => ({ token: `--shadow-${k}`, v: `var(--shadow-${k})` })),
+      dsCard: card(19), dsCardWished: card(24, { wished: true }), dsCardFlash: card(28, { stockPct: '81%' }), dsCardSkel: { ...card(0), loading: true },
+      dsRow: row(10), dsRowSkel: { ...row(10), loading: true },
+      shadcn: [
+        ['Button', 'CTAs, add to cart, icon buttons (size="icon")'], ['Input', 'Search, newsletter'], ['Command', 'Search suggestions dropdown'],
+        ['NavigationMenu', 'Category mega-nav + flyout'], ['Carousel', 'Hero slider, horizontal product rails'], ['Card', 'ProductCard, store cards, deal of the day'],
+        ['Badge', 'Discount, new, verified, stock status'], ['Tabs', 'Best selling / Top rated'], ['Avatar', 'Seller logos'],
+        ['Progress', 'Flash deal “claimed” bar'], ['Skeleton', 'Card loading states'], ['Sonner (Toast)', 'Added to cart'], ['Sheet', 'Mobile menu & cart drawer'],
+      ].map(([c, where]) => ({ c, where })),
+      twConfig: TW,
+      starMask: STAR,
+    };
+  }
+}
+</script>
+</body>
+</html>

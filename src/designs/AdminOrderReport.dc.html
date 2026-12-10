@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="stoa-tokens.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+</helmet>
+<div style="min-height:100vh;background:{{ outerBg }};padding:{{ outerPad }};font-family:var(--font-body);font-size:var(--fs-body);color:var(--text);line-height:1.5">
+<div ref="{{ rootRef }}" data-ui="SidebarProvider" style="position:relative;max-width:{{ frameW }};min-height:{{ frameMinH }};margin:0 auto;background:var(--bg);display:flex;border-radius:{{ frameRadius }};box-shadow:{{ frameShadow }};overflow:clip">
+
+  <sc-if value="{{ showScrim }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeDrawer }}" style="position:absolute;inset:0;z-index:70;background:var(--scrim)"></div>
+  </sc-if>
+
+  <div data-ui="Sidebar" style="display:{{ sideDisplay }};position:{{ sidePos }};top:0;left:0;bottom:0;z-index:80;height:{{ sideH }};flex:none;transform:{{ sideTransform }};transition:transform var(--dur) var(--ease);box-shadow:{{ sideShadow }}">
+    <nav aria-label="Admin sections" style="width:72px;flex:none;background:var(--neutral-950);display:flex;flex-direction:column;align-items:center;gap:6px;padding:var(--space-2) 0">
+      <a href="AdminDashboard.dc.html" aria-label="Stoa Admin" style="width:44px;height:44px;margin-bottom:var(--space-1-5);border-radius:var(--radius-sm);background:var(--brand-700);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-0.05em;color:var(--neutral-0);line-height:1">s<span style="color:var(--accent-500)">.</span></a>
+      <sc-for list="{{ railItems }}" as="r" hint-placeholder-count="9">
+        <button onClick="{{ r.onClick }}" title="{{ r.label }}" aria-label="{{ r.label }}" style="width:44px;height:44px;border:0;border-radius:var(--radius-sm);background:{{ r.bg }};color:{{ r.fg }};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)" style-hover="background:var(--on-dark-10);color:var(--neutral-0)"><span style="width:20px;height:20px;background:currentColor;mask:{{ r.mask }}"></span></button>
+      </sc-for>
+      <span style="flex:1"></span>
+      <button title="Stoa AI support agent" aria-label="Stoa AI support agent" style="width:44px;height:44px;border:0;border-radius:var(--radius-sm);background:var(--on-dark-6);color:var(--brand-300);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--on-dark-10)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/bot.svg) center/contain no-repeat"></span></button>
+    </nav>
+    <sc-if value="{{ panelShow }}" hint-placeholder-val="{{ true }}">
+      <div style="width:236px;flex:none;background:var(--surface);box-shadow:inset -1px 0 0 var(--border);display:flex;flex-direction:column;padding:var(--space-3) var(--space-2) var(--space-2);overflow-y:auto;min-height:0">
+        <div style="display:flex;align-items:center;gap:10px;padding:0 var(--space-1) var(--space-2)">
+          <span style="flex:none;width:36px;height:36px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--neutral-0);display:flex;align-items:center;justify-content:center"><span style="width:17px;height:17px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield.svg) center/contain no-repeat"></span></span>
+          <span style="display:flex;flex-direction:column;line-height:1.25;min-width:0"><span style="font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Stoa Admin</span><span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-muted)"><span style="width:12px;height:12px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/key-round.svg) center/contain no-repeat"></span>Master admin</span></span>
+        </div>
+        <span style="height:1px;background:var(--border);margin:0 var(--space-1) var(--space-2)"></span>
+        <span style="padding:0 var(--space-1);font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600;letter-spacing:-0.015em">{{ panelTitle }}</span>
+        <sc-for list="{{ panelGroups }}" as="g" hint-placeholder-count="1">
+          <div style="display:flex;flex-direction:column;gap:2px;margin-top:var(--space-2)">
+            <span style="padding:0 var(--space-1) 6px;font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">{{ g.h }}</span>
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+              <button onClick="{{ it.onClick }}" style="position:relative;display:flex;align-items:center;gap:10px;height:40px;padding:0 var(--space-1-5);border:0;border-radius:var(--radius-sm);background:{{ it.bg }};color:{{ it.fg }};font-size:14px;font-weight:{{ it.weight }};text-align:left;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:{{ it.mask }}"></span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ it.label }}</span><sc-if value="{{ it.count }}" hint-placeholder-val="{{ false }}"><span style="flex:none;min-width:28px;height:22px;padding:0 7px;border-radius:var(--radius-full);background:{{ it.cTint }};font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums">{{ it.count }}</span></sc-if></button>
+            </sc-for>
+          </div>
+        </sc-for>
+        <span style="flex:1;min-height:var(--space-4)"></span>
+        <a href="#" data-ui="Card" style="display:flex;flex-direction:column;gap:10px;padding:var(--space-2);border-radius:var(--radius-md);background:var(--brand-900);color:var(--neutral-0);transition:transform var(--dur) var(--ease)" style-hover="transform:translateY(-2px);color:var(--neutral-0)">
+          <span style="display:flex;align-items:center;gap:10px">
+            <span style="flex:none;width:34px;height:34px;border-radius:var(--radius-sm);background:var(--on-dark-10);display:flex;align-items:center;justify-content:center"><span style="width:17px;height:17px;background:var(--brand-200);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/list-checks.svg) center/contain no-repeat"></span></span>
+            <span style="flex:1;display:flex;flex-direction:column;line-height:1.25"><span style="font-weight:600;font-size:14px">Setup guide</span><span style="font-size:12px;color:var(--on-dark-70)">38% complete</span></span>
+            <span style="width:16px;height:16px;background:var(--on-dark-70);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span>
+          </span>
+          <span data-ui="Progress" style="height:6px;border-radius:var(--radius-full);background:var(--on-dark-20);overflow:hidden"><span style="display:block;width:38%;height:100%;border-radius:inherit;background:var(--accent-500)"></span></span>
+        </a>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <header style="position:sticky;top:0;z-index:40;height:64px;flex:none;display:flex;align-items:center;gap:var(--space-1-5);padding:0 {{ contentPadX }};background:var(--surface-glass);backdrop-filter:blur(18px);box-shadow:var(--shadow-xs)">
+      <button onClick="{{ toggleSide }}" aria-label="Toggle sidebar" style="flex:none;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken);color:var(--text)"><span style="width:20px;height:20px;background:currentColor;mask:{{ sideBtnMask }}"></span></button>
+      <nav data-ui="Breadcrumb" aria-label="Breadcrumb" style="display:flex;align-items:center;gap:6px;font-size:var(--fs-small);min-width:0;overflow:hidden;white-space:nowrap">
+        <a href="AdminEarningReports.dc.html" style="color:var(--text-muted)" style-hover="color:var(--primary)">Reports</a>
+        <span style="width:13px;height:13px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span>
+        <span style="font-weight:600;color:var(--text)">Order report</span>
+      </nav>
+      <span style="flex:1"></span>
+      <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+        <label data-ui="Command" style="display:flex;align-items:center;gap:8px;width:260px;height:40px;padding:0 6px 0 14px;border-radius:var(--radius-full);background:var(--surface-sunken);cursor:text">
+          <span style="width:16px;height:16px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search.svg) center/contain no-repeat"></span>
+          <input placeholder="Search orders, sellers, products" style="flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:13.5px">
+          <span style="height:26px;padding:0 8px;border-radius:var(--radius-full);background:var(--surface);font-family:var(--font-mono);font-size:11px;color:var(--text-muted);display:flex;align-items:center">⌘K</span>
+        </label>
+      </sc-if>
+      <div style="display:flex;align-items:center;gap:var(--space-half)">
+        <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+          <a href="Home.dc.html" title="View storefront" style="display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;margin:0 var(--space-1);border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--neutral-150);color:var(--text)"><span style="width:15px;height:15px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/globe.svg) center/contain no-repeat"></span>View marketplace</a>
+        </sc-if>
+        <button aria-label="Notifications" style="position:relative;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/bell.svg) center/contain no-repeat"></span><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:var(--radius-full);background:var(--error-500);color:var(--neutral-0);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">5</span></button>
+        <button aria-label="New orders" style="position:relative;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shopping-bag.svg) center/contain no-repeat"></span><span style="position:absolute;top:6px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--neutral-0);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">64</span></button>
+        <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+          <button aria-label="Support tickets" style="width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/life-buoy.svg) center/contain no-repeat"></span></button>
+          <button onClick="{{ fullscreen }}" aria-label="Full screen" style="width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken);color:var(--text)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/maximize.svg) center/contain no-repeat"></span></button>
+        </sc-if>
+        <div ref="{{ menuRef }}" onMouseEnter="{{ openMenu }}" onMouseLeave="{{ closeMenuSoon }}" data-ui="DropdownMenu" style="position:relative">
+        <button onClick="{{ toggleMenu }}" aria-haspopup="menu" aria-expanded="{{ menuOpen }}" data-ui="DropdownMenuTrigger" style="display:flex;align-items:center;gap:10px;height:46px;padding:0 10px 0 4px;margin-left:var(--space-half);border:0;border-radius:var(--radius-full);background:{{ menuBtnBg }};cursor:pointer;text-align:left;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)">
+          <span data-ui="Avatar" style="position:relative;width:38px;height:38px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--neutral-0);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:14px;font-weight:700">EA<span style="position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:var(--radius-full);background:var(--success-500);box-shadow:0 0 0 2px var(--surface)"></span></span>
+          <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+            <span style="display:flex;flex-direction:column;line-height:1.2;white-space:nowrap"><span style="font-size:14px;font-weight:600">Elena</span><span style="font-size:12px;color:var(--text-muted)">Master admin</span></span>
+            <span style="width:15px;height:15px;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat;transform:rotate({{ menuRot }});transition:transform var(--dur) var(--ease)"></span>
+          </sc-if>
+        </button>
+        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:100%;right:0;z-index:60;padding-top:8px">
+          <div role="menu" data-ui="DropdownMenuContent" style="width:240px;padding:var(--space-1);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-xl);display:flex;flex-direction:column;gap:2px;animation:stoa-rise var(--dur) var(--ease)">
+            <div style="display:flex;flex-direction:column;padding:8px 10px 10px;line-height:1.3"><span style="font-size:14px;font-weight:600">Elena Alvarez</span><span style="font-size:12px;color:var(--text-muted)">e****@stoa.market</span></div>
+            <span style="height:1px;background:var(--border);margin:0 4px 4px"></span>
+            <a href="#" role="menuitem" data-ui="DropdownMenuItem" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--radius-sm);color:var(--text);font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:var(--text-muted);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/user-cog.svg) center/contain no-repeat"></span>Profile settings</a>
+            <a href="#" role="menuitem" data-ui="DropdownMenuItem" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--radius-sm);color:var(--text);font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:var(--text-muted);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield-check.svg) center/contain no-repeat"></span>Roles &amp; permissions</a>
+            <span style="height:1px;background:var(--border);margin:4px"></span>
+            <a href="Login.dc.html" role="menuitem" data-ui="DropdownMenuItem" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--radius-sm);color:var(--error-700);font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--error-50);color:var(--error-700)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/log-out.svg) center/contain no-repeat"></span>Logout</a>
+          </div>
+          </div>
+        </sc-if>
+        </div>
+      </div>
+    </header>
+
+    <main style="flex:1;display:flex;flex-direction:column;gap:var(--space-3);padding:{{ contentPadY }} {{ contentPadX }} var(--space-5)">
+      <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><h1 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600">Order report</h1><span style="color:var(--text-muted);text-wrap:pretty">Order value, settlement and refunds — split by seller so payouts reconcile with Stripe.</span></div>
+      <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}"><div role="alert" data-ui="Alert variant=destructive" style="display:flex;align-items:center;gap:var(--space-1-5);flex-wrap:wrap;padding:var(--space-1-5) var(--space-2);border-radius:var(--radius-md);background:var(--error-50);color:var(--error-700)"><span style="width:20px;height:20px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/triangle-alert.svg) center/contain no-repeat"></span><span style="flex:1;min-width:220px;display:flex;flex-direction:column;line-height:1.35"><b style="font-weight:600">Order report couldn’t load</b><span style="font-size:var(--fs-small)">The reporting service timed out. Nothing changed — retry in a moment.</span></span><button onClick="{{ retry }}" style="display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:var(--radius-full);background:var(--surface);color:var(--error-700);font-weight:600;font-size:13px;cursor:pointer;box-shadow:var(--shadow-xs)" style-hover="background:var(--neutral-50)"><span style="width:14px;height:14px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/refresh-cw.svg) center/contain no-repeat"></span>Retry</button></div></sc-if>
+      <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}"><section data-ui="Card" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;padding:{{ cardPad }};gap:var(--space-2)"><span style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);display:flex;align-items:center;justify-content:center"><span style="width:17px;height:17px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/sliders-horizontal.svg) center/contain no-repeat"></span></span><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">Filter data</span><sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:var(--warning-700);font-weight:600">· Unapplied changes</span></sc-if></span><div style="display:grid;grid-template-columns:{{ filterCols }};gap:var(--space-2);align-items:end"><div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:13.5px;font-weight:600">Select seller</span><label data-ui="Select" style="position:relative;display:flex;align-items:center;min-width:0"><select value="{{ d.seller }}" onChange="{{ onF.seller }}" aria-label="Select seller" style="appearance:none;width:100%;height:44px;padding:0 40px 0 14px;border:0;border-radius:var(--radius-sm);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border-strong);font-size:14px;cursor:pointer;outline:none"><sc-for list="{{ sellerOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select><span style="position:absolute;right:14px;width:15px;height:15px;pointer-events:none;background:var(--text-muted);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat"></span></label></div><div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span style="font-size:13.5px;font-weight:600">Select date</span><label data-ui="Select" style="position:relative;display:flex;align-items:center;min-width:0"><select value="{{ d.period }}" onChange="{{ onF.period }}" aria-label="Select date" style="appearance:none;width:100%;height:44px;padding:0 40px 0 14px;border:0;border-radius:var(--radius-sm);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border-strong);font-size:14px;cursor:pointer;outline:none"><sc-for list="{{ periodOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select><span style="position:absolute;right:14px;width:15px;height:15px;pointer-events:none;background:var(--text-muted);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat"></span></label></div><div style="display:flex;gap:var(--space-1)"><button type="button" onClick="{{ resetF }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border:0;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-weight:600;font-size:14px;cursor:pointer;transition:background var(--dur-fast) var(--ease);flex:1" style-hover="background:var(--neutral-150)">Reset</button><button type="button" onClick="{{ applyF }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease);flex:1" style-hover="background:var(--primary-hover);color:var(--primary-fg)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/list-filter.svg) center/contain no-repeat"></span>Filter</button></div></div></section></sc-if>
+      <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><div aria-busy="true" style="display:flex;flex-direction:column;gap:var(--space-3)"><span style="height:132px;border-radius:var(--radius-lg);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span><div style="display:grid;grid-template-columns:{{ statCols }};gap:var(--space-3)"><span style="height:340px;border-radius:var(--radius-lg);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span><span style="height:340px;border-radius:var(--radius-lg);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span><span style="height:340px;border-radius:var(--radius-lg);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span></div><span style="height:360px;border-radius:var(--radius-lg);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span></div></sc-if>
+      <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}"><div style="display:grid;grid-template-columns:{{ statCols }};gap:var(--space-3);align-items:stretch">
+        <section data-ui="Card" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;padding:{{ cardPad }};gap:var(--space-1-5)"><div style="display:flex;flex-direction:column;gap:var(--space-1-5);padding:var(--space-2);border-radius:var(--radius-md);background:var(--surface-muted)"><span style="display:flex;align-items:center;gap:var(--space-1-5)"><span style="flex:none;width:44px;height:44px;border-radius:var(--radius-md);background:var(--brand-50);color:var(--brand-700);display:flex;align-items:center;justify-content:center"><span style="width:20px;height:20px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shopping-bag.svg) center/contain no-repeat"></span></span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-0.025em;font-variant-numeric:tabular-nums">{{ totalOrders }}</span><span style="font-size:13.5px;color:var(--text-muted)">Total orders</span></span></span><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-top:var(--space-1-5);box-shadow:inset 0 1px 0 var(--border)"><sc-for list="{{ ordSubs }}" as="x" hint-placeholder-count="3"><span title="{{ x.tip }}" style="display:flex;flex-direction:column;line-height:1.25"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;color:{{ x.ink }};font-variant-numeric:tabular-nums">{{ x.v }}</span><span style="font-size:12px;color:var(--text-muted)">{{ x.label }}</span></span></sc-for></div></div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-1-5);padding:var(--space-2);border-radius:var(--radius-md);background:var(--brand-900);color:var(--neutral-0)"><span style="display:flex;align-items:center;gap:var(--space-1-5)"><span style="flex:none;width:44px;height:44px;border-radius:var(--radius-md);background:var(--on-dark-10);display:flex;align-items:center;justify-content:center"><span style="width:21px;height:21px;flex:none;background:var(--brand-200);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/banknote.svg) center/contain no-repeat"></span></span><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-0.025em;font-variant-numeric:tabular-nums">{{ totalAmount }}</span><span style="font-size:13.5px;color:var(--on-dark-70)">Total order amount</span></span></span><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding-top:var(--space-1-5);box-shadow:inset 0 1px 0 var(--on-dark-20)"><span title="Owed to sellers, not yet paid out" style="display:flex;flex-direction:column;line-height:1.25"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--accent-200);font-variant-numeric:tabular-nums">{{ dueAmount }}</span><span style="font-size:12px;color:var(--on-dark-70)">Due to sellers</span></span><span title="Paid out via Stripe Connect" style="display:flex;flex-direction:column;line-height:1.25"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--brand-200);font-variant-numeric:tabular-nums">{{ settledAmount }}</span><span style="font-size:12px;color:var(--on-dark-70)">Already settled</span></span></div></div></section>
+        <section data-ui="Card" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;padding:{{ cardPad }};gap:var(--space-2)"><div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-1);flex-wrap:wrap"><span style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;flex:none;border-radius:var(--radius-full);background:var(--brand-50);color:var(--brand-700);display:flex;align-items:center;justify-content:center"><span style="width:17px;height:17px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chart-column.svg) center/contain no-repeat"></span></span><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">Order statistics</span></span><span style="font-size:var(--fs-small);color:var(--text-muted)">{{ periodLabel }}</span></div><div style="display:flex;gap:var(--space-3);flex-wrap:wrap;row-gap:var(--space-1)"><sc-for list="{{ legend }}" as="l" hint-placeholder-count="3"><span style="display:flex;flex-direction:column;line-height:1.3"><span style="display:flex;align-items:center;gap:6px;font-size:var(--fs-small);color:var(--text-muted)"><span style="width:10px;height:10px;border-radius:3px;background:{{ l.color }}"></span>{{ l.label }}</span><span style="font-family:var(--font-display);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums">{{ l.value }}</span></span></sc-for></div><div data-ui="ChartContainer" style="position:relative;flex:1;min-height:260px"><canvas ref="{{ barRef }}" aria-label="Order statistics"></canvas><sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;pointer-events:none"><span style="width:44px;height:44px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);display:flex;align-items:center;justify-content:center"><span style="width:20px;height:20px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chart-line.svg) center/contain no-repeat"></span></span><span style="font-weight:600">No data for this period</span></div></sc-if></div></section>
+        <section data-ui="Card" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;padding:{{ cardPad }};gap:var(--space-2)"><span style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;flex:none;border-radius:var(--radius-full);background:var(--info-50);color:var(--info-700);display:flex;align-items:center;justify-content:center"><span style="width:17px;height:17px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/credit-card.svg) center/contain no-repeat"></span></span><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">Payment statistics</span></span><div data-ui="ChartContainer" style="position:relative;height:210px"><canvas ref="{{ donutRef }}" aria-label="Payments by method"></canvas><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center"><span style="font-family:var(--font-display);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15">{{ payTotal }}</span><span style="font-size:12.5px;color:var(--text-muted);max-width:110px">{{ payTotalLabel }}</span></div></div><div style="display:flex;flex-direction:column"><sc-for list="{{ payLegend }}" as="u" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;box-shadow:inset 0 -1px 0 var(--border);font-size:13.5px"><span style="width:10px;height:10px;border-radius:3px;background:{{ u.color }}"></span><span>{{ u.label }}</span><span style="font-weight:600;font-variant-numeric:tabular-nums">{{ u.value }}</span></div></sc-for></div><span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-subtle)"><span style="width:13px;height:13px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shield-check.svg) center/contain no-repeat"></span>All payments processed by Stripe</span></section>
+      </div></sc-if>
+      <section data-ui="Card" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0"><div style="display:flex;align-items:center;gap:var(--space-1-5);flex-wrap:wrap;padding:{{ cardPad }}"><span style="display:flex;align-items:center;gap:10px;margin-right:auto"><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">Orders</span><span data-ui="Badge" style="height:24px;padding:0 9px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);font-size:12px;font-weight:600;display:flex;align-items:center;font-variant-numeric:tabular-nums">{{ tableCount }}</span></span><label data-ui="InputGroup" style="flex:1 1 220px;max-width:320px;display:flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 16px;border-radius:var(--radius-full);background:var(--surface-sunken);cursor:text"><span style="width:16px;height:16px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search.svg) center/contain no-repeat"></span><input value="{{ q }}" onChange="{{ onQ }}" placeholder="Search by order ID" aria-label="Search by order ID" data-ui="Input" style="flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:14px"><sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ clearQ }}" aria-label="Clear search" style="width:32px;height:32px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:var(--surface);color:var(--text)"><span style="width:15px;height:15px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/x.svg) center/contain no-repeat"></span></button></sc-if></label><button type="button" onClick="{{ exportCsv }}" data-ui="Button variant=outline" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:var(--radius-full);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border-strong);color:var(--text);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted);box-shadow:inset 0 0 0 1px var(--neutral-300);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/download.svg) center/contain no-repeat"></span>Export</button></div><sc-if value="{{ showTable }}" hint-placeholder-val="{{ true }}"><div style="overflow-x:auto"><div data-ui="Table" role="table" style="min-width:1500px">
+          <div role="row" data-ui="TableHeader" style="display:grid;grid-template-columns:{{ grid }};gap:var(--space-2);align-items:center;min-height:44px;padding:6px {{ cardPad }};background:var(--surface-muted);box-shadow:inset 0 1px 0 var(--border),inset 0 -1px 0 var(--border);font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle);line-height:1.3"><sc-for list="{{ heads }}" as="h" hint-placeholder-count="6"><span style="text-align:{{ h.align }}">{{ h.label }}</span></sc-for></div>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8"><div role="row" data-ui="TableRow" style="display:grid;grid-template-columns:{{ grid }};gap:var(--space-2);align-items:center;padding:12px {{ cardPad }};background:{{ r.bg }};box-shadow:inset 0 -1px 0 var(--border);transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted)"><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="6"><span style="min-width:0;display:flex;flex-direction:column;align-items:{{ c.ai }};gap:2px;line-height:1.35"><span style="max-width:100%;font-size:{{ c.fs }};font-weight:{{ c.w }};color:{{ c.ink }};font-family:{{ c.ff }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums">{{ c.v }}</span><sc-if value="{{ c.sub }}" hint-placeholder-val="{{ false }}"><span style="max-width:100%;display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden"><span style="width:11px;height:11px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/store.svg) center/contain no-repeat"></span><span style="overflow:hidden;text-overflow:ellipsis">{{ c.sub }}</span></span></sc-if><sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><span data-ui="Badge" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--radius-full);background:{{ c.bt }};color:{{ c.bi }};font-size:12px;font-weight:600;white-space:nowrap"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:currentColor"></span>{{ c.badge }}</span></sc-if></span></sc-for></div></sc-for>
+        </div></div></sc-if>
+        <sc-if value="{{ showCards }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:var(--space-1);padding:0 {{ cardPad }}"><sc-for list="{{ rows }}" as="r" hint-placeholder-count="4"><div data-ui="Card" style="display:flex;flex-direction:column;gap:10px;padding:var(--space-2);border-radius:var(--radius-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border)"><span style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px"><span style="display:flex;flex-direction:column;min-width:0;line-height:1.3"><span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.title }}</span><sc-if value="{{ r.titleSub }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-muted)"><span style="width:11px;height:11px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/store.svg) center/contain no-repeat"></span>{{ r.titleSub }}</span></sc-if></span><sc-if value="{{ r.badge }}" hint-placeholder-val="{{ false }}"><span data-ui="Badge" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:var(--radius-full);background:{{ r.bt }};color:{{ r.bi }};font-size:11.5px;font-weight:600;white-space:nowrap">{{ r.badge }}</span></sc-if></span><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px var(--space-2)"><sc-for list="{{ r.pairs }}" as="p" hint-placeholder-count="4"><span style="display:flex;flex-direction:column;line-height:1.25"><span style="font-size:11.5px;color:var(--text-subtle)">{{ p.label }}</span><span style="font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums">{{ p.v }}</span></span></sc-for></div></div></sc-for></div></sc-if>
+        <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><div data-ui="Empty" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--space-6) var(--space-2);text-align:center;box-shadow:inset 0 1px 0 var(--border)"><span style="width:56px;height:56px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);display:flex;align-items:center;justify-content:center"><span style="width:25px;height:25px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shopping-bag.svg) center/contain no-repeat"></span></span><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">{{ emptyTitle }}</span><span style="font-size:var(--fs-small);color:var(--text-muted);max-width:380px;text-wrap:pretty">{{ emptyBody }}</span><sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ clearQ }}" style="margin-top:6px;height:38px;padding:0 16px;border:0;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);font-weight:600;cursor:pointer" style-hover="background:var(--brand-100)">Clear search</button></sc-if></div></sc-if>
+        <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--space-6) var(--space-2);text-align:center;box-shadow:inset 0 1px 0 var(--border)"><span style="width:52px;height:52px;border-radius:var(--radius-full);background:var(--error-50);color:var(--error-500);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/cloud-off.svg) center/contain no-repeat"></span></span><span style="font-weight:600">Couldn’t load this report</span><button onClick="{{ retry }}" style="margin-top:4px;height:38px;padding:0 16px;border:0;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);font-weight:600;cursor:pointer" style-hover="background:var(--brand-100)">Try again</button></div></sc-if>
+        <sc-if value="{{ showPager }}" hint-placeholder-val="{{ true }}"><div data-ui="Pagination" style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;padding:var(--space-2) {{ cardPad }}"><span style="font-size:var(--fs-small);color:var(--text-muted)">Showing <b style="font-weight:600;color:var(--text)">{{ pg.rangeText }}</b> of {{ pg.shown }} {{ pg.noun }}</span><span style="display:flex;align-items:center;gap:4px;flex-wrap:wrap"><button type="button" onClick="{{ pg.prev }}" disabled="{{ pg.prevDis }}" aria-label="Previous page" style="min-width:36px;height:36px;padding:0 6px;border:0;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:background var(--dur-fast) var(--ease);background:transparent;color:var(--text);opacity:{{ pg.prevOp }}" style-hover="background:var(--surface-sunken)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-left.svg) center/contain no-repeat"></span></button><sc-for list="{{ pg.pages }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.onClick }}" disabled="{{ p.gap }}" style="min-width:36px;height:36px;padding:0 6px;border:0;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:background var(--dur-fast) var(--ease);background:{{ p.bg }};color:{{ p.fg }}" style-hover="background:var(--surface-sunken)">{{ p.label }}</button></sc-for><button type="button" onClick="{{ pg.next }}" disabled="{{ pg.nextDis }}" aria-label="Next page" style="min-width:36px;height:36px;padding:0 6px;border:0;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:background var(--dur-fast) var(--ease);background:transparent;color:var(--text);opacity:{{ pg.nextOp }}" style-hover="background:var(--surface-sunken)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span></button></span></div></sc-if>
+        <sc-if value="{{ noPager }}" hint-placeholder-val="{{ false }}"><span style="height:var(--space-2)"></span></sc-if></section>
+      
+      <footer style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;padding-top:var(--space-2);font-size:var(--fs-small);color:var(--text-subtle)">
+        <span>© 2026 Stoa Marketplace · Admin console · Payments by Stripe</span>
+        <span style="display:flex;gap:var(--space-2)"><a href="#" style="color:var(--text-muted)" style-hover="color:var(--primary)">Marketplace policies</a><a href="#" style="color:var(--text-muted)" style-hover="color:var(--primary)">Fees</a><a href="#" style="color:var(--text-muted)" style-hover="color:var(--primary)">Help center</a></span>
+      </footer>
+    </main>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Default&quot;,&quot;Loading&quot;,&quot;Empty&quot;,&quot;Error&quot;],&quot;default&quot;:&quot;Default&quot;,&quot;tsType&quot;:&quot;'Default'|'Loading'|'Empty'|'Error'&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;frame&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Desktop&quot;,&quot;Mobile&quot;],&quot;default&quot;:&quot;Desktop&quot;,&quot;tsType&quot;:&quot;'Desktop'|'Mobile'&quot;,&quot;section&quot;:&quot;Preview&quot;}}">
+
+
+
+const IC = n => 'url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/' + n + '.svg) center/contain no-repeat';
+const num = n => n.toLocaleString('en-US');
+const TONE = {
+  warning: ['var(--warning-50)', 'var(--warning-700)'], info: ['var(--info-50)', 'var(--info-700)'],
+  brand: ['var(--primary-subtle)', 'var(--primary)'], success: ['var(--success-50)', 'var(--success-700)'],
+  neutral: ['var(--surface-sunken)', 'var(--neutral-700)'], error: ['var(--error-50)', 'var(--error-700)'],
+  accent: ['var(--accent-50)', 'var(--accent-700)']
+};
+const TONES = ['brand', 'info', 'accent', 'success', 'neutral', 'warning'];
+const initials = s => s.replace(/&/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase();
+const RAIL = [
+  ['home', 'house', 'Home', [['Overview', [['Dashboard', 'layout-dashboard', 'AdminDashboard.dc.html'], ['POS', 'monitor']]]]],
+  ['orders', 'shopping-bag', 'Orders', [['Orders', [['All orders', 'list', 'AdminAllOrder.dc.html'], ['Pending', 'clock'], ['Confirmed', 'circle-check'], ['Packaging', 'package'], ['Out for delivery', 'truck'], ['Delivered', 'package-check'], ['Returned', 'undo-2'], ['Failed to deliver', 'circle-x'], ['Canceled', 'ban']]], ['Refunds', [['Refund requests', 'receipt']]]]],
+  ['products', 'package', 'Catalog', [['In-house products', [['Product list', 'list', 'AdminProductList.dc.html'], ['Add new product', 'package-plus', 'AdminProductAdd.dc.html'], ['Limited stock', 'package-minus'], ['Restock requests', 'bell-ring'], ['Bulk import', 'upload']]], ['Vendor products', [['New product requests', 'clock', 'AdminVendorProductList.dc.html#new'], ['Update requests', 'refresh-cw', 'AdminVendorProductList.dc.html#update'], ['Approved products', 'badge-check', 'AdminVendorProductList.dc.html#approved'], ['Denied products', 'circle-x', 'AdminVendorProductList.dc.html#denied']]], ['Organization', [['Categories', 'layers'], ['Brands', 'tag'], ['Product attributes', 'sliders-horizontal'], ['Product gallery', 'images']]]]],
+  ['people', 'users', 'People', [['Customers', [['Customer list', 'users', 'AdminCustomerList.dc.html'], ['Customer reviews', 'star', 'AdminCustomerReview.dc.html'], ['Wallet', 'wallet'], ['Wallet bonus setup', 'gift'], ['Loyalty points', 'gem'], ['Subscribers', 'mail']]], ['Vendors', [['Add new vendor', 'user-plus', 'AdminAddVendor.dc.html'], ['Vendor list', 'store', 'AdminVendorList.dc.html'], ['Vendor withdraws', 'banknote']]], ['Delivery', [['Delivery partners', 'bike'], ['Add delivery partner', 'user-round-plus'], ['Partner withdraws', 'hand-coins'], ['Emergency contacts', 'phone']]], ['Team', [['Employees', 'id-card'], ['Roles & permissions', 'shield-check']]], ['Support', [['Support tickets', 'life-buoy'], ['AI support agent', 'bot'], ['Contact form', 'mail-question']]]]],
+  ['promo', 'megaphone', 'Marketing', [['Promotions', [['Banners', 'image'], ['Coupons', 'ticket-percent'], ['Flash deals', 'zap']]]]],
+  ['reports', 'chart-column', 'Reports', [['Finance', [['Earnings', 'trending-up', 'AdminEarningReports.dc.html'], ['Transactions', 'arrow-left-right']]], ['Operations', [['Product report', 'package', 'AdminProductReport.dc.html'], ['Product stock', 'warehouse', 'AdminProductStock.dc.html'], ['Order report', 'shopping-bag', 'AdminOrderReport.dc.html']]], ['Tax', [['Admin tax report', 'landmark'], ['Vendor VAT report', 'receipt']]]]],
+  ['settings', 'settings-2', 'Settings', [['System', [['Business setup', 'building-2'], ['Payments · Stripe', 'credit-card'], ['Roles & admins', 'shield-check'], ['Policies', 'file-text']]]]]
+];
+const NAV_COUNTS = { 'Product list': '194', 'New product requests': '36', 'Update requests': '0', 'Approved products': '172', 'Denied products': '0' };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = t => { const d = new Date(t); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); };
+const fmtTime = t => new Date(t).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const csv = (name, rows) => { const esc = s => '"' + String(s).split('"').join('""') + '"'; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(esc).join(',')).join('\n')], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+const pageNums = (cur, n) => { const out = []; for (let i = 1; i <= n; i++) { if (i === 1 || i === n || Math.abs(i - cur) <= 1) out.push(i); else if (out[out.length - 1] !== '…') out.push('…'); } return out; };
+const sw = on => ({ track: on ? 'var(--primary)' : 'var(--neutral-300)', knob: on ? '18px' : '0px' });
+
+
+
+const PERIODS = [['year', 'This year'], ['month', 'This month'], ['week', 'This week'], ['lastYear', 'Last year']];
+const PERIOD_LABEL = { year: 'Jan – Dec 2026', month: '1 – 10 Dec 2026', week: '4 – 10 Dec 2026', lastYear: 'Jan – Dec 2025' };
+const SELLERS = { 'Lumen Home Electronics': 0.24, 'Marlow & Finch': 0.16, 'Northfield Outdoor': 0.14, 'Atelier Verde': 0.11, 'Kiln & Co. Ceramics': 0.1, 'Sundial Books': 0.09, 'Little Fern Kids': 0.09, 'Cobalt Cycle Works': 0.07 };
+const SELLER_NAMES = Object.keys(SELLERS);
+const V_YEAR = [41200, 44800, 52300, 50100, 58700, 63400, 61900, 69800, 74200, 81500, 104300, 47100];
+const I_YEAR = [8200, 9100, 10400, 9800, 11900, 12600, 12100, 13800, 14900, 16200, 21400, 9650];
+const series = p => {
+  if (p === 'year') return { labels: MON.slice(), v: V_YEAR.slice(), i: I_YEAR.slice() };
+  if (p === 'lastYear') return { labels: MON.slice(), v: V_YEAR.map((x, k) => Math.round(x * (k === 11 ? 3.4 : 0.78))), i: I_YEAR.map((x, k) => Math.round(x * (k === 11 ? 3.4 : 0.78))) };
+  const r = rng(p === 'month' ? 10 : 7), n = p === 'month' ? 10 : 7, start = p === 'month' ? 1 : 4;
+  const labels = [], v = [], i = [];
+  for (let k = 0; k < n; k++) { const j = 0.75 + r() * 0.5; labels.push('Dec ' + (start + k)); v.push(Math.round(4710 * j)); i.push(Math.round(965 * j)); }
+  return { labels, v, i };
+};
+const fmtMoney = (v, axis) => axis ? '$' + (v >= 1000 ? (Math.round(v / 100) / 10) + 'k' : v) : money(v);
+const fmtNum = (v, axis) => axis ? (v >= 1000 ? (Math.round(v / 100) / 10) + 'k' : v) : num(v);
+const PAY = [['Card payments', '--brand-600', 0.71], ['Apple Pay & Google Pay', '--info-500', 0.22], ['Bank debits (ACH)', '--accent-500', 0.07]];
+const STATE_VALS = (self, v) => ({ isLoading: v === 'loading', notLoading: v !== 'loading', isError: v === 'error', isEmpty: v === 'empty', dataOk: v !== 'loading' && v !== 'error',
+  retry: () => { self.setState({ view: 'loading' }); clearTimeout(self.rt); self.rt = setTimeout(() => self.setState({ view: 'default' }), 1100); } });
+const cell = (v, o) => Object.assign({ v: v, sub: '', badge: '', ai: 'flex-start', w: 400, ink: 'var(--text)', ff: 'inherit', fs: '14px', bt: '', bi: '' }, o || {});
+const R = (v, o) => cell(v, Object.assign({ ai: 'flex-end' }, o || {}));
+const tabsFor = (active) => [['all', 'All products', 'package', 'AdminProductReport.dc.html'], ['stock', 'Product stock', 'warehouse', 'AdminProductStock.dc.html'], ['wish', 'Wishlisted products', 'heart', 'AdminProductReport.dc.html#wishlist']];
+const PROD_INH = [['Organic Cotton Bath Towel Set', 'Bath', 49], ['Linen Duvet Cover — Queen', 'Bedding', 139], ['Stoneware Mug, Set of 4', 'Kitchen', 36], ['Bamboo Storage Baskets', 'Storage', 42], ['Waffle-Knit Throw Blanket', 'Living', 68], ['Cast-Iron Skillet, 10 in', 'Kitchen', 52], ['Soy Candle — Cedar & Fig', 'Living', 24], ['Ceramic Table Lamp', 'Lighting', 89], ['Acacia Cutting Board', 'Kitchen', 38], ['Merino Wool Slippers', 'Living', 58]];
+const PROD_VEN = { 'Lumen Home Electronics': ['Electronics', [['Noise-Cancelling Headphones', 249], ['Smart LED Desk Lamp', 79], ['Wireless Charging Pad', 39], ['Portable Bluetooth Speaker', 129], ['4K Streaming Stick', 59]]],
+  'Marlow & Finch': ['Bags & leather', [['Heritage Leather Tote', 129], ['Saddle Crossbody Bag', 89], ['Leather Card Wallet', 39], ['Waxed Canvas Weekender', 159]]],
+  'Northfield Outdoor': ['Sports & outdoors', [['Ultralight 2P Tent', 329], ['Down Sleeping Bag, -5°C', 249], ['Insulated Water Bottle, 1L', 35], ['Packable Rain Jacket', 149]]],
+  'Atelier Verde': ['Women’s fashion', [['Wrap Midi Dress', 118], ['Linen Wide-Leg Trousers', 96], ['Silk Camisole', 64]]],
+  'Kiln & Co. Ceramics': ['Home & kitchen', [['Speckled Pour-Over Set', 64], ['Hand-Thrown Serving Bowl', 58], ['Ribbed Bud Vase', 32]]],
+  'Sundial Books': ['Books', [['The Salt Path (Paperback)', 14], ['Field Guide to British Birds', 28], ['Illustrated Atlas of Rivers', 42]]],
+  'Little Fern Kids': ['Kids & baby', [['Kids Stretch Denim Pants', 25], ['Organic Cotton Sleepsuit, 3-Pack', 34], ['Rainbow Knit Cardigan', 38]]],
+  'Cobalt Cycle Works': ['Cycling', [['Gravel Bike Saddle Bag', 59], ['Rechargeable Bike Light Set', 69], ['Merino Cycling Jersey', 98]]] };
+const PRODUCTS = (() => { const r = rng(395), out = [], pools = [];
+  PROD_INH.forEach(b => pools.push(['Stoa Essentials', b[1], b[0], b[2]]));
+  Object.keys(PROD_VEN).forEach(s => PROD_VEN[s][1].forEach(b => pools.push([s, PROD_VEN[s][0], b[0], b[1]])));
+  const VAR = ['', 'Navy', 'Sage', 'Charcoal', 'Sand', 'Large', 'Small', 'Twin Pack', 'Gift Edition', 'Rust', 'Ivory', 'Moss', 'Oat'];
+  for (let k = 0; k < 395; k++) { const p = pools[k % pools.length], vr = VAR[Math.floor(k / pools.length) % VAR.length];
+    const st = k % 57 === 3 ? 'Rejected' : (k % 11 === 7 ? 'Pending' : 'Active');
+    const stock = k % 13 === 4 ? 0 : (k % 9 === 2 ? 1 + Math.floor(r() * 10) : 12 + Math.floor(r() * 900));
+    out.push({ id: 1000 + k, name: p[2] + (vr ? ' — ' + vr : ''), seller: p[0], cat: p[1], price: p[3], stock: stock, status: st, sold: st === 'Active' ? Math.floor(r() * 320) : 0, disc: r() < 0.35 ? Math.round(p[3] * 10) / 100 : 0, wish: Math.floor(r() * r() * 480), month: Math.floor(r() * 12), upd: Date.parse('2026-12-10T09:00:00') - Math.floor(r() * 60 * 86400000) }); }
+  return out; })();
+const ALL_SELLERS = ['Stoa Essentials'].concat(SELLER_NAMES);
+const CATS = Array.from(new Set(PRODUCTS.map(p => p.cat))).sort();
+const fmtDT = t => fmtDate(t) + ', ' + fmtTime(t);
+
+const COUNT = { year: 4826, month: 454, week: 111, lastYear: 3760 };
+const WEIGHTS = [['Stoa Essentials', 0.16]].concat(SELLER_NAMES.map(n => [n, SELLERS[n] * 0.84]));
+class Component extends DCLogic {
+  state = { w: 1440, view: null, rail: 'reports', nav: 'Order report', drawer: false, collapsed: false, q: '', page: 1, toast: null, d: { period: 'year', seller: 'all' }, a: { period: 'year', seller: 'all' } };
+  rootRef = { current: null };
+  menuRef = React.createRef();
+  setRoot = el => { this.rootRef.current = el; if (el) { this.observe(); this.measure(); } };
+  measure = () => { const el = this.rootRef.current; if (!el) return; const w = Math.round(el.getBoundingClientRect().width); if (w && Math.abs(w - this.state.w) > 2) this.setState({ w }); };
+  view() { return (this.state.view || this.props.state || 'Default').toLowerCase(); }
+  onDocDown = e => { if (this.state.menu && this.menuRef.current && !this.menuRef.current.contains(e.target)) this.setState({ menu: false }); this.pageDocDown && this.pageDocDown(e); };
+  onKey = e => { if (e.key === 'Escape') this.setState({ menu: false, sortOpen: false }); };
+  componentDidMount() { this.observe(); this.measure(); window.addEventListener('resize', this.measure); document.addEventListener('mousedown', this.onDocDown); document.addEventListener('keydown', this.onKey); this.pageMount && this.pageMount(); }
+  componentDidUpdate(pp) { this.pageUpdate && setTimeout(() => this.pageUpdate(), 0); if (pp.state !== this.props.state && this.state.view) this.setState({ view: null }); this.observe(); }
+  componentWillUnmount() { window.removeEventListener('resize', this.measure); document.removeEventListener('mousedown', this.onDocDown); document.removeEventListener('keydown', this.onKey); this.ro && this.ro.disconnect(); clearTimeout(this.rt); clearTimeout(this.mt); this.pageUnmount && this.pageUnmount(); }
+  observe() {
+    const el = this.rootRef.current; if (!el || this.observed === el) return;
+    this.observed = el; this.ro && this.ro.disconnect();
+    this.ro = new ResizeObserver(e => { const w = Math.round(e[0].contentRect.width); if (Math.abs(w - this.state.w) > 2) this.setState({ w }); });
+    this.ro.observe(el);
+  }
+  shellVals() {
+    const { w, rail, nav, drawer, collapsed } = this.state;
+    const mobileFrame = (this.props.frame || 'Desktop') === 'Mobile';
+    const sideOverlay = w < 1024, mainW = w - (sideOverlay || collapsed ? 0 : 308);
+    const menuOpen = !!this.state.menu, isMobile = mainW < 640, isWide = mainW >= 1000;
+    const railItems = RAIL.map(([k, icon, label]) => ({ label, mask: IC(icon), bg: k === rail ? 'var(--brand-700)' : 'transparent', fg: k === rail ? 'var(--neutral-0)' : 'var(--neutral-400)', onClick: () => this.setState({ rail: k }) }));
+    const sec = RAIL.find(r => r[0] === rail);
+    const panelGroups = sec[3].map(([h, items]) => ({ h, items: items.map(([label, icon, href]) => {
+      const on = label === nav;
+      return { label, mask: IC(icon), bg: on ? 'var(--primary-subtle)' : 'transparent', fg: on ? 'var(--primary)' : 'var(--text-muted)', weight: on ? 600 : 500, count: Object.assign({}, NAV_COUNTS, this.navCounts || {})[label] || null, cTint: on ? 'var(--surface)' : 'var(--surface-sunken)', onClick: () => (href && label !== nav) ? (window.location.href = href) : this.setState({ nav: label, drawer: false }) };
+    }) }));
+    return {
+      mainW, isMobile, isWide,
+      rootRef: this.setRoot, menuRef: this.menuRef, showHeaderExtras: mainW >= 1000,
+      menuOpen, menuRot: menuOpen ? '180deg' : '0deg', menuBtnBg: menuOpen ? 'var(--surface-sunken)' : 'transparent',
+      toggleMenu: () => { clearTimeout(this.mt); this.setState({ menu: true }); },
+      openMenu: () => { clearTimeout(this.mt); this.setState({ menu: true }); },
+      closeMenuSoon: () => { clearTimeout(this.mt); this.mt = setTimeout(() => this.setState({ menu: false }), 180); },
+      sideDisplay: !sideOverlay && collapsed ? 'none' : 'flex',
+      outerBg: mobileFrame ? 'var(--neutral-200)' : 'var(--bg)', outerPad: mobileFrame ? 'var(--space-4) var(--space-2)' : '0',
+      frameW: mobileFrame ? '390px' : 'none', frameMinH: mobileFrame ? '844px' : '100vh',
+      frameRadius: mobileFrame ? 'var(--radius-xl)' : '0', frameShadow: mobileFrame ? 'var(--shadow-xl)' : 'none',
+      sidePos: sideOverlay ? 'absolute' : 'sticky', sideH: sideOverlay ? 'auto' : '100vh',
+      sideTransform: sideOverlay && !drawer ? 'translateX(-105%)' : 'none', sideShadow: sideOverlay && drawer ? 'var(--shadow-xl)' : 'none',
+      showScrim: sideOverlay && drawer, closeDrawer: () => this.setState({ drawer: false }),
+      panelShow: sideOverlay ? true : !collapsed,
+      sideBtnMask: IC(sideOverlay ? 'menu' : (collapsed ? 'panel-left-open' : 'panel-left-close')),
+      toggleSide: () => sideOverlay ? this.setState({ drawer: !drawer }) : this.setState({ collapsed: !collapsed }),
+      fullscreen: () => { const d = document; d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen && d.documentElement.requestFullscreen().catch(() => {}); },
+      railItems, panelTitle: sec[2], panelGroups,
+      contentPadX: isMobile ? 'var(--space-2)' : 'var(--space-4)', contentPadY: isMobile ? 'var(--space-3)' : 'var(--space-4)',
+      cardPad: isMobile ? 'var(--space-2)' : 'var(--space-3)'
+    };
+  }
+
+  toastMsg(m) { clearTimeout(this.tt); this.setState({ toast: m }); this.tt = setTimeout(() => this.setState({ toast: null }), 2600); }
+  pager(total, size, noun) {
+    const n = Math.max(1, Math.ceil(total / size)), cur = Math.min(this.state.page, n), from = (cur - 1) * size;
+    return { cur, from, size, pg: {
+      rangeText: total ? (from + 1) + '–' + Math.min(from + size, total) : '0', shown: num(total), noun,
+      prevDis: cur <= 1, nextDis: cur >= n, prevOp: cur <= 1 ? 0.4 : 1, nextOp: cur >= n ? 0.4 : 1,
+      prev: () => this.setState({ page: Math.max(1, cur - 1) }), next: () => this.setState({ page: Math.min(n, cur + 1) }),
+      pages: pageNums(cur, n).map(p => ({ label: p, gap: p === '…', bg: p === cur ? 'var(--primary)' : 'transparent', fg: p === cur ? 'var(--primary-fg)' : (p === '…' ? 'var(--text-subtle)' : 'var(--text)'), onClick: () => p !== '…' && this.setState({ page: p }) }))
+    } };
+  }
+
+
+
+  col(v, a) {
+    const raw = getComputedStyle(this.rootRef.current || document.documentElement).getPropertyValue(v).trim();
+    const cv = document.createElement('canvas'); cv.width = cv.height = 1; const x = cv.getContext('2d'); x.fillStyle = raw; x.fillRect(0, 0, 1, 1);
+    const d = x.getImageData(0, 0, 1, 1).data; return 'rgba(' + d[0] + ',' + d[1] + ',' + d[2] + ',' + (a === undefined ? 1 : a) + ')';
+  }
+  baseOpts(fmt) {
+    const grid = this.col('--neutral-150'), tick = this.col('--neutral-500'), tip = this.col('--neutral-900');
+    return { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: false }, tooltip: { backgroundColor: tip, padding: 12, cornerRadius: 10, boxPadding: 4, usePointStyle: true, callbacks: { label: x => ' ' + x.dataset.label + ': ' + fmt(x.parsed.y) } } },
+      scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: tick, font: { size: 12 }, maxRotation: 0, autoSkip: true } }, y: { beginAtZero: true, suggestedMax: 5, grid: { color: grid }, border: { display: false }, ticks: { color: tick, font: { size: 12 }, maxTicksLimit: 6, callback: v => fmt(v, true) } } } };
+  }
+  donut(ref, key, values, colors) { return [ref, key, () => { const e = values.every(n => !n), g = this.col('--neutral-150');
+    return { type: 'doughnut', data: { labels: this.payLabels, datasets: [{ data: e ? [1] : values, backgroundColor: e ? [g] : colors.map(c => this.col(c)), borderColor: this.col('--neutral-0'), borderWidth: 3, hoverOffset: 6 }] },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '74%', plugins: { legend: { display: false }, tooltip: e ? { enabled: false } : { backgroundColor: this.col('--neutral-900'), padding: 12, cornerRadius: 10, callbacks: { label: x => ' ' + x.label + ': ' + money(x.parsed) } } } } }; }]; }
+  syncCharts() {
+    if (!window.Chart) { clearTimeout(this.ct); this.ct = setTimeout(() => this.syncCharts(), 150); return; }
+    if (!this.rootRef.current) return;
+    window.Chart.defaults.font.family = getComputedStyle(this.rootRef.current).getPropertyValue('--font-body').trim() || 'sans-serif';
+    this.charts = this.charts || {};
+    const defs = this.chartDefs();
+    Object.keys(defs).forEach(k => { const d = defs[k], c = d[0].current, cur = this.charts[k];
+      if (!c) { if (cur) { cur.chart.destroy(); delete this.charts[k]; } return; }
+      if (cur && cur.canvas === c && cur.key === d[1]) return;
+      if (cur) cur.chart.destroy();
+      this.charts[k] = { canvas: c, key: d[1], chart: new window.Chart(c, d[2]()) }; });
+  }
+  pageMount() { this.syncCharts(); }
+  pageUpdate() { this.syncCharts(); }
+  pageUnmount() { clearTimeout(this.ct); Object.values(this.charts || {}).forEach(c => c.chart.destroy()); this.charts = {}; }
+
+  blankF() { return { period: 'year', seller: 'all' }; }
+  onF = Object.fromEntries(['period', 'seller'].map(k => [k, e => { const val = e.target.value; this.setState(s => ({ d: Object.assign({}, s.d, { [k]: val }) })); }]));
+  barRef = React.createRef(); donutRef = React.createRef();
+  payLabels = PAY.map(p => p[0]).concat('Refunded');
+  orders(period) {
+    this.cache = this.cache || {};
+    if (this.cache[period]) return this.cache[period];
+    const r = rng(COUNT[period]), n = COUNT[period], labels = series(period).labels, out = [];
+    for (let k = 0; k < n; k++) { let x = r(), s = WEIGHTS[0][0]; for (const w of WEIGHTS) { if (x < w[1]) { s = w[0]; break; } x -= w[1]; }
+      const total = Math.round((19 + r() * 420) * 100) / 100, q = r(), status = q < 0.04 ? 'Canceled' : q < 0.13 ? 'Ongoing' : 'Completed';
+      const settled = status === 'Completed' && r() < 0.86, inh = s === 'Stoa Essentials';
+      out.push({ id: 100195 - k, seller: s, total, status, settled, b: Math.min(labels.length - 1, Math.floor((1 - k / n) * labels.length)),
+        due: status === 'Canceled' || settled || inh ? 0 : Math.round(total * 0.88 * 100) / 100, ret: r() < 0.03 ? Math.round(total * 50) / 100 : 0,
+        pdisc: r() < 0.3 ? Math.round(total * 8) / 100 : 0, coupon: r() < 0.15 ? (r() < 0.5 ? 5 : 10) : 0, ship: Math.round((3 + r() * 6) * 100) / 100, tax: Math.round(total * 7) / 100, comm: inh ? 0 : Math.round(total * 12) / 100 }); }
+    this.cache[period] = out; return out;
+  }
+  base() { const { a } = this.state; if (this.view() === 'empty') return []; return this.orders(a.period).filter(o => a.seller === 'all' || o.seller === a.seller); }
+  chartDefs() {
+    const L = this.base(), labels = series(this.state.a.period).labels, key = JSON.stringify(this.state.a) + this.view(), o = this.baseOpts(fmtMoney);
+    const settled = labels.map(() => 0), due = labels.map(() => 0);
+    L.forEach(x => { if (x.settled) settled[x.b] += x.total; due[x.b] += x.due; });
+    const pays = L.filter(x => x.status === 'Completed').reduce((t, x) => t + x.total, 0), ref = L.reduce((t, x) => t + x.ret, 0);
+    return { bar: [this.barRef, key, () => ({ type: 'bar', data: { labels, datasets: [{ label: 'Settled', data: settled.map(n => Math.round(n)), backgroundColor: this.col('--brand-600'), borderRadius: 6, maxBarThickness: 22 }, { label: 'Due to sellers', data: due.map(n => Math.round(n)), backgroundColor: this.col('--accent-500'), borderRadius: 6, maxBarThickness: 22 }] }, options: o })],
+      donut: this.donut(this.donutRef, key, PAY.map(p => pays * p[2]).concat(ref), PAY.map(p => p[1]).concat('--error-500')) };
+  }
+  renderVals() {
+    const s = this.shellVals(), v = this.view(), ok = v !== 'loading' && v !== 'error', { a, q } = this.state;
+    const B = this.base(), sum = (L, k) => L.reduce((t, x) => t + x[k], 0), cnt = st => B.filter(x => x.status === st).length;
+    const ql = q.trim().replace('#', ''), list = ql ? B.filter(x => String(x.id).includes(ql)) : B, P = this.pager(list.length, 10, 'orders');
+    const heads = ['SL', 'Order ID', 'Seller', 'Total amount', 'Due amount', 'Return amount', 'Product discount', 'Coupon discount', 'Shipping', 'VAT / tax', 'Commission', 'Settlement'];
+    const rows = list.slice(P.from, P.from + P.size).map((x, i) => { const st = x.status === 'Canceled' ? ['Canceled', TONE.neutral] : x.settled ? ['Settled', TONE.success] : x.due ? ['Due', TONE.warning] : x.status === 'Ongoing' ? ['In progress', TONE.info] : ['In-house', TONE.brand];
+      const m = n => n ? money(n) : '—';
+      return { bg: 'transparent', title: '#' + x.id, titleSub: x.seller, badge: st[0], bt: st[1][0], bi: st[1][1],
+        cells: [cell(String(P.from + i + 1), { ff: 'var(--font-mono)', ink: 'var(--text-subtle)', fs: '12.5px' }), cell('#' + x.id, { ff: 'var(--font-mono)', w: 500 }), cell(x.seller, { w: 500 }), R(money(x.total), { w: 600 }), R(m(x.due)), R(m(x.ret)), R(m(x.pdisc)), R(m(x.coupon)), R(money(x.ship)), R(money(x.tax)), R(m(x.comm)), cell('', { badge: st[0], bt: st[1][0], bi: st[1][1] })],
+        pairs: [['Total', money(x.total)], ['Due', m(x.due)], ['Commission', m(x.comm)], ['Shipping', money(x.ship)]].map(([label, v]) => ({ label, v })) }; });
+    const pays = sum(B.filter(x => x.status === 'Completed'), 'total'), ref = sum(B, 'ret');
+    return Object.assign(s, STATE_VALS(this, v), {
+      toast: this.state.toast,
+      dirty: this.state.d.period !== this.state.a.period || this.state.d.seller !== this.state.a.seller,
+      applyF: () => this.setState({ a: Object.assign({}, this.state.d), page: 1 }), resetF: () => this.setState({ d: Object.assign({}, this.blankF()), a: Object.assign({}, this.blankF()), page: 1 }),
+      d: this.state.d, onF: this.onF,
+      periodOpts: PERIODS.map(([k, l]) => ({ v: k, label: l })), sellerOpts: [{ v: 'all', label: 'All sellers' }].concat(ALL_SELLERS.map(n => ({ v: n, label: n === 'Stoa Essentials' ? n + ' (in-house)' : n }))),
+      filterCols: s.isWide ? 'minmax(0,300px) minmax(0,300px) auto' : s.isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      statCols: s.mainW >= 1200 ? 'minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr)' : s.mainW >= 760 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
+      periodLabel: PERIOD_LABEL[a.period] + (a.seller === 'all' ? '' : ' · ' + a.seller),
+      totalOrders: num(B.length), ordSubs: [['Canceled', cnt('Canceled'), 'var(--error-700)', 'Canceled before shipping; refunded via Stripe'], ['Ongoing', cnt('Ongoing'), 'var(--info-700)', 'Confirmed, packaging or out for delivery'], ['Completed', cnt('Completed'), 'var(--success-700)', 'Delivered to the customer']].map(([label, n, ink, tip]) => ({ label, v: num(n), ink, tip })),
+      totalAmount: money(sum(B, 'total')), dueAmount: money(sum(B, 'due')), settledAmount: money(sum(B.filter(x => x.settled), 'total')),
+      legend: [['Settled', sum(B.filter(x => x.settled), 'total'), 'var(--brand-600)'], ['Due to sellers', sum(B, 'due'), 'var(--accent-500)']].map(([l, n, c]) => ({ label: l, value: money(n), color: c })),
+      barRef: this.barRef, donutRef: this.donutRef,
+      payTotal: money(pays), payTotalLabel: 'Completed payments',
+      payLegend: PAY.map(p => ({ label: p[0], value: money(pays * p[2]), color: 'var(' + p[1] + ')' })).concat({ label: 'Returned', value: money(ref), color: 'var(--error-500)' }),
+      tableCount: num(list.length), grid: '44px 96px minmax(170px,1.4fr) repeat(8,minmax(96px,1fr)) 120px', heads: heads.map((l, i) => ({ label: l, align: i < 3 || i === 11 ? 'left' : 'right' })), rows, pg: P.pg,
+      q: this.state.q, hasQ: !!this.state.q, onQ: e => this.setState({ q: e.target.value, page: 1 }), clearQ: () => this.setState({ q: '', page: 1 }),
+      emptyTitle: q ? 'No order matches #' + ql : 'No orders in this period', emptyBody: q ? 'Check the order ID, or clear the search.' : 'Try another seller or date range.',
+      showTable: ok && rows.length > 0 && !s.isMobile, showCards: ok && rows.length > 0 && s.isMobile, noRows: ok && rows.length === 0, showPager: ok && rows.length > 0, noPager: !(ok && rows.length > 0) && v !== 'loading',
+      exportCsv: () => csv('stoa-order-report.csv', [heads.slice(1)].concat(list.map(x => [x.id, x.seller, x.total, x.due, x.ret, x.pdisc, x.coupon, x.ship, x.tax, x.comm, x.settled ? 'Settled' : x.status])))
+    });
+  }
+}
+</script>
+</body>
+</html>

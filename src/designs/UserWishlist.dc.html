@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1f5a4c"/><text x="50" y="64" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="44" font-weight="700" fill="#fff">s<tspan fill="#e8b54a">.</tspan></text></svg></template>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="stoa-tokens.css" rel="stylesheet">
+<style>@keyframes stoa-spin{to{transform:rotate(360deg)}}</style>
+</helmet>
+<div style="min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:var(--fs-body);line-height:1.5;padding-bottom:{{ pagePadBottom }}">
+<sc-if value="{{ showPage }}" hint-placeholder-val="{{ true }}">
+  <!-- Utility bar -->
+  <div style="background:var(--neutral-950);color:var(--neutral-300);font-size:var(--fs-small)">
+    <div style="max-width:var(--container);margin:0 auto;padding:0 var(--gutter);height:38px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)">
+      <span style="display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="width:15px;height:15px;flex:none;background:var(--accent-500);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/truck.svg) center/contain no-repeat"></span>Free delivery over $50 from participating sellers</span>
+      <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:center;gap:var(--space-3)">
+          <a href="#" style="color:var(--neutral-300)" style-hover="color:var(--neutral-0)">Sell on Stoa</a>
+          <a href="#" style="color:var(--neutral-300)" style-hover="color:var(--neutral-0)">Track an order</a>
+          <a href="#" style="color:var(--neutral-300)" style-hover="color:var(--neutral-0)">Help center</a>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/phone.svg) center/contain no-repeat"></span>+1 (800) 555‑0142</span>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header style="position:sticky;top:0;z-index:40;background:var(--surface-glass);backdrop-filter:blur(18px);box-shadow:var(--shadow-xs)">
+    <div style="max-width:var(--container);margin:0 auto;padding:var(--space-2) var(--gutter);display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;row-gap:var(--space-1-5)">
+      <sc-if value="{{ isNarrow }}" hint-placeholder-val="{{ false }}">
+        <button aria-label="Menu" style="width:44px;height:44px;margin-right:-8px;border:0;background:transparent;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:22px;height:22px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/menu.svg) center/contain no-repeat"></span></button>
+      </sc-if>
+      <a href="Home.dc.html" style="display:flex;align-items:baseline;color:var(--text);font-family:var(--font-display);font-size:30px;font-weight:700;letter-spacing:-0.05em;line-height:1">stoa<span style="color:var(--accent-500)">.</span></a>
+
+      <div style="flex:{{ searchFlex }};order:{{ searchOrder }};position:relative;min-width:0">
+        <div style="display:flex;align-items:center;height:52px;border-radius:var(--radius-full);background:var(--surface-sunken);padding:4px 4px 4px 20px;gap:var(--space-1-5);box-shadow:{{ searchRing }};transition:box-shadow var(--dur) var(--ease)">
+          <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+            <div onMouseEnter="{{ openScope }}" onMouseLeave="{{ closeScopeSoon }}" style="position:relative;align-self:stretch;display:flex;align-items:center">
+            <button onClick="{{ toggleScope }}" aria-haspopup="listbox" aria-expanded="{{ scopeExpanded }}" style="display:flex;align-items:center;gap:6px;height:100%;padding:0;border:0;background:transparent;font-size:var(--fs-small);font-weight:{{ scopeWeight }};white-space:nowrap;color:{{ scopeFg }};cursor:pointer;transition:color var(--dur-fast) var(--ease)" style-hover="color:var(--text)">{{ scopeLabel }}<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat;transform:rotate({{ scopeRot }});transition:transform var(--dur) var(--ease)"></span></button>
+            <sc-if value="{{ scopeOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;top:100%;left:-20px;z-index:55;padding-top:8px">
+                <div style="display:flex;align-items:flex-start;gap:8px">
+                <div role="listbox" aria-label="Search in category" style="width:290px;max-height:min(480px,70vh);overflow-y:auto;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-xl);padding:var(--space-1);display:flex;flex-direction:column;gap:2px;animation:stoa-rise var(--dur) var(--ease)">
+                  <span style="padding:8px 10px 6px;font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">Search in</span>
+                  <sc-for list="{{ scopeOpts }}" as="o" hint-placeholder-count="11">
+                    <button role="option" aria-selected="{{ o.sel }}" onClick="{{ o.onPick }}" onMouseEnter="{{ o.onHover }}" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 10px;border:0;border-radius:var(--radius-sm);background:{{ o.bg }};color:{{ o.fg }};font-size:14px;font-weight:{{ o.weight }};cursor:pointer;text-align:left;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted)">
+                      <span style="flex:none;width:30px;height:30px;border-radius:var(--radius-full);background:{{ o.tint }};color:{{ o.ink }};display:flex;align-items:center;justify-content:center"><span style="width:15px;height:15px;background:currentColor;mask:{{ o.mask }}"></span></span>
+                      <span style="flex:1;min-width:0">{{ o.name }}</span>
+                      <span style="font-size:12px;color:var(--text-subtle);font-variant-numeric:tabular-nums">{{ o.count }}</span>
+                      <span style="width:15px;height:15px;flex:none;background:var(--primary);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/check.svg) center/contain no-repeat;opacity:{{ o.checkOp }}"></span>
+                      <span style="width:14px;height:14px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat;opacity:{{ o.chevOp }}"></span>
+                    </button>
+                  </sc-for>
+                </div>
+                  <sc-if value="{{ scopeHasFly }}" hint-placeholder-val="{{ false }}">
+                    <div style="width:min(620px,calc(100vw - 380px));max-height:min(480px,70vh);overflow-y:auto;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-xl);padding:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2);animation:stoa-rise var(--dur) var(--ease)">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)">
+                        <span style="display:flex;align-items:center;gap:10px"><span style="width:32px;height:32px;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);display:flex;align-items:center;justify-content:center"><span style="width:16px;height:16px;background:currentColor;mask:{{ scopeFly.mask }}"></span></span><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">{{ scopeFly.name }}</span></span>
+                        <button onClick="{{ scopeFly.onAll }}" style="display:flex;align-items:center;gap:4px;height:32px;padding:0 12px;border:0;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap" style-hover="background:var(--neutral-150)">Search all {{ scopeFly.count }}<span style="width:13px;height:13px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></button>
+                      </div>
+                      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3) var(--space-2)">
+                        <sc-for list="{{ scopeFly.groups }}" as="g" hint-placeholder-count="6">
+                          <div style="display:flex;flex-direction:column;gap:1px;min-width:0">
+                            <button onClick="{{ g.onPick }}" style="align-self:flex-start;padding:0 0 6px;border:0;background:transparent;font-size:14px;font-weight:600;color:var(--text);cursor:pointer;text-align:left" style-hover="color:var(--primary)">{{ g.name }}</button>
+                            <sc-for list="{{ g.items }}" as="s" hint-placeholder-count="4">
+                              <button onClick="{{ s.onPick }}" style="align-self:flex-start;padding:4px 0;border:0;background:transparent;font-size:13.5px;color:var(--text-muted);cursor:pointer;text-align:left;transition:color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)" style-hover="color:var(--primary);transform:translateX(2px)">{{ s.name }}</button>
+                            </sc-for>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+            <span style="width:1px;height:22px;background:var(--border-strong)"></span>
+          </sc-if>
+          <input value="{{ query }}" onChange="{{ onQuery }}" onFocus="{{ onSearchFocus }}" onBlur="{{ onSearchBlur }}" placeholder="{{ searchPh }}" style="flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font-size:15px">
+          <button aria-label="Search" style="flex:none;width:44px;height:44px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur) var(--ease)" style-hover="background:var(--primary-hover)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search.svg) center/contain no-repeat"></span></button>
+        </div>
+        <sc-if value="{{ searchOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:60px;left:0;right:0;z-index:50;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:var(--space-1);animation:stoa-rise var(--dur) var(--ease)">
+            <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+              <span style="display:block;padding:8px 12px;font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">Products</span>
+              <sc-for list="{{ results }}" as="r" hint-placeholder-count="4">
+                <div onMouseDown="{{ r.onPick }}" style="display:flex;align-items:center;gap:var(--space-1-5);padding:8px 12px;border-radius:var(--radius-sm);cursor:pointer" style-hover="background:var(--surface-muted)">
+                  <div style="flex:none;width:40px;height:40px;border-radius:var(--radius-xs);background:repeating-linear-gradient(135deg,var(--ph-a) 0 6px,var(--ph-b) 6px 12px)"></div>
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:12px;color:var(--text-muted)">by {{ r.seller }}</span></div>
+                  <span style="font-weight:600;font-variant-numeric:tabular-nums">{{ r.priceStr }}</span>
+                </div>
+              </sc-for>
+            </sc-if>
+            <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--space-4) var(--space-2);text-align:center">
+                <div style="width:48px;height:48px;border-radius:var(--radius-full);background:var(--surface-sunken);display:flex;align-items:center;justify-content:center;color:var(--text-muted)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search-x.svg) center/contain no-repeat"></span></div>
+                <span style="font-weight:600">No results for “{{ query }}”</span>
+                <span style="font-size:var(--fs-small);color:var(--text-muted);max-width:300px">Check the spelling, or try a broader term like “headphones” or a seller name.</span>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:var(--space-half);margin-left:auto;order:2">
+        <button aria-label="Wishlist" style="position:relative;width:44px;height:44px;border:0;background:transparent;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur) var(--ease)" style-hover="background:var(--surface-sunken)">
+          <span style="width:21px;height:21px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/heart.svg) center/contain no-repeat"></span>
+          <span style="position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--text-inverse);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">{{ wishCount }}</span>
+        </button>
+        <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+          <button style="display:flex;align-items:center;gap:10px;height:48px;padding:0 12px 0 8px;border:0;background:transparent;border-radius:var(--radius-full);cursor:pointer;text-align:left;transition:background var(--dur) var(--ease)" style-hover="background:var(--surface-sunken)">
+            <span style="width:36px;height:36px;border-radius:var(--radius-full);background:var(--surface-sunken);display:flex;align-items:center;justify-content:center"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/user.svg) center/contain no-repeat"></span></span>
+            <span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-size:12px;color:var(--text-muted)">Hello, {{ firstName }}</span><span style="font-size:14px;font-weight:600">My account</span></span>
+          </button>
+        </sc-if>
+        <div onMouseEnter="{{ openCart }}" onMouseLeave="{{ closeCartSoon }}" style="position:relative">
+        <button onClick="{{ toggleCart }}" aria-haspopup="dialog" style="position:relative;display:flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 12px;border:0;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--text-inverse);cursor:pointer;transition:background var(--dur) var(--ease)" style-hover="background:var(--neutral-800)">
+          <span style="position:relative;display:flex"><span style="width:21px;height:21px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shopping-bag.svg) center/contain no-repeat"></span><span style="position:absolute;top:-7px;right:-9px;min-width:18px;height:18px;padding:0 5px;border-radius:var(--radius-full);background:var(--accent-500);color:var(--accent-900);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;transform:scale({{ cartBump }});transition:transform var(--dur) var(--ease)">{{ cartCount }}</span></span>
+          <span style="display:flex;flex-direction:column;line-height:1.2;text-align:left;margin-left:4px"><span style="font-size:11px;opacity:0.7">Cart</span><span style="font-size:14px;font-weight:600;font-variant-numeric:tabular-nums">{{ cartTotal }}</span></span>
+        </button>
+        <sc-if value="{{ cartOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:100%;right:0;z-index:60;padding-top:12px;width:400px;max-width:calc(100vw - 24px)">
+            <div role="dialog" aria-label="Shopping cart" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-xl);overflow:hidden;animation:stoa-rise var(--dur) var(--ease)">
+              <div style="display:flex;align-items:center;gap:var(--space-1-5);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-3)">
+                <span style="flex:none;width:40px;height:40px;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);display:flex;align-items:center;justify-content:center"><span style="width:19px;height:19px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shopping-bag.svg) center/contain no-repeat"></span></span>
+                <span style="flex:1;display:flex;flex-direction:column;line-height:1.3"><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">Your cart</span><span style="font-size:12.5px;color:var(--text-muted)">{{ cartSub }}</span></span>
+                <button onClick="{{ closeCart }}" aria-label="Close cart" style="width:36px;height:36px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:var(--surface-sunken);color:var(--text)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/x.svg) center/contain no-repeat"></span></button>
+              </div>
+              <sc-if value="{{ cartHasItems }}" hint-placeholder-val="{{ true }}">
+                <div style="max-height:300px;overflow-y:auto;padding:0 var(--space-1-5);display:flex;flex-direction:column;gap:4px">
+                  <sc-for list="{{ cartLines }}" as="c" hint-placeholder-count="2">
+                    <div style="display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:var(--space-1-5);align-items:center;padding:var(--space-1-5);border-radius:var(--radius-md)" style-hover="background:var(--surface-muted)">
+                      <div style="width:64px;height:64px;border-radius:var(--radius-sm);background:repeating-linear-gradient(135deg,var(--ph-a) 0 6px,var(--ph-b) 6px 12px)"></div>
+                      <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                        <span style="display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--text-muted)"><span style="width:11px;height:11px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/store.svg) center/contain no-repeat"></span>{{ c.seller }}</span>
+                        <span style="font-size:14px;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.name }}</span>
+                        <span style="display:flex;align-items:baseline;gap:6px"><span style="font-family:var(--font-display);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums">{{ c.lineStr }}</span><span style="font-size:11.5px;color:var(--text-subtle)">{{ c.unitStr }}</span></span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:2px;height:34px;padding:0 3px;border-radius:var(--radius-full);background:var(--surface-sunken)">
+                        <button onClick="{{ c.onMinus }}" aria-label="Decrease quantity" style="width:28px;height:28px;border:0;border-radius:var(--radius-full);background:transparent;color:{{ c.minusColor }};display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:var(--surface)"><span style="width:14px;height:14px;background:currentColor;mask:{{ c.minusMask }}"></span></button>
+                        <span style="min-width:18px;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums">{{ c.qty }}</span>
+                        <button onClick="{{ c.onPlus }}" aria-label="Increase quantity" style="width:28px;height:28px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:var(--surface)"><span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/plus.svg) center/contain no-repeat"></span></button>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="margin:var(--space-1) var(--space-3) 0;padding:var(--space-1-5) var(--space-2);border-radius:var(--radius-md);background:var(--surface-muted);display:flex;flex-direction:column;gap:8px">
+                  <span style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted)"><span style="width:16px;height:16px;flex:none;background:var(--primary);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/truck.svg) center/contain no-repeat"></span><span><b style="color:var(--text);font-weight:600">{{ freeLead }}</b>{{ freeText }}</span></span>
+                  <div style="height:6px;border-radius:var(--radius-full);background:var(--surface-sunken);overflow:hidden"><div style="height:100%;width:{{ freePct }};border-radius:inherit;background:var(--primary);transition:width var(--dur-slow) var(--ease)"></div></div>
+                </div>
+                <div style="padding:var(--space-2) var(--space-3) var(--space-3);display:flex;flex-direction:column;gap:var(--space-2)">
+                  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-2)">
+                    <span style="display:flex;flex-direction:column;line-height:1.25"><span style="font-size:13px;color:var(--text-muted)">Subtotal</span><span style="font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">{{ cartTotal }}</span></span>
+                    <a href="Cart.dc.html" style="display:flex;align-items:center;gap:4px;height:36px;padding:0 14px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-size:13px;font-weight:600" style-hover="background:var(--neutral-150);color:var(--text)">Expand cart<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span></a>
+                  </div>
+                  <a href="Cart.dc.html" style="height:50px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-size:15px;font-weight:600;transition:background var(--dur) var(--ease)" style-hover="background:var(--primary-hover);color:var(--primary-fg)"><span style="width:16px;height:16px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/lock.svg) center/contain no-repeat"></span>Proceed to checkout</a>
+                  <span style="text-align:center;font-size:12px;color:var(--text-subtle)">One checkout for every seller · taxes calculated at checkout</span>
+                </div>
+              </sc-if>
+              <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--space-4) var(--space-3) var(--space-4);text-align:center">
+                  <div style="width:56px;height:56px;border-radius:var(--radius-full);background:var(--surface-sunken);display:flex;align-items:center;justify-content:center;color:var(--text-muted)"><span style="width:24px;height:24px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shopping-bag.svg) center/contain no-repeat"></span></div>
+                  <span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">Your cart is empty</span>
+                  <span style="font-size:var(--fs-small);color:var(--text-muted);max-width:260px">Items from any seller land here — you’ll check out once.</span>
+                  <button onClick="{{ closeCart }}" style="margin-top:6px;height:40px;padding:0 18px;border:0;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);font-weight:600;cursor:pointer">Continue shopping</button>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+      <div style="max-width:var(--container);margin:0 auto;padding:0 var(--gutter) var(--space-1-5);display:flex;align-items:center;gap:var(--space-4)">
+        <div onMouseEnter="{{ openMega }}" onMouseLeave="{{ closeMegaSoon }}" style="position:relative;z-index:45">
+        <button onClick="{{ toggleMega }}" style="display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:var(--radius-full);background:{{ megaBtnBg }};color:var(--primary);font-weight:600;font-size:14px;cursor:pointer;transition:background var(--dur) var(--ease)" style-hover="background:var(--brand-100)"><span style="width:17px;height:17px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/layout-grid.svg) center/contain no-repeat"></span>All categories<span style="width:15px;height:15px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat;transform:rotate({{ megaRot }});transition:transform var(--dur) var(--ease)"></span></button>
+        <sc-if value="{{ megaOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:100%;left:0;padding-top:10px;animation:stoa-rise var(--dur) var(--ease)">
+            <aside style="position:relative;z-index:20;width:272px;box-shadow:var(--shadow-lg);background:var(--surface);border-radius:var(--radius-lg);padding:var(--space-1);display:flex;flex-direction:column;gap:2px">
+        <sc-for list="{{ megaCats }}" as="c" hint-placeholder-count="10">
+          <div onMouseEnter="{{ c.onEnter }}" style="display:flex;align-items:center;gap:12px;padding:0 12px;height:41px;border-radius:var(--radius-sm);background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)">
+            <span style="width:18px;height:18px;flex:none;background:currentColor;mask:{{ c.mask }}"></span>
+            <span style="flex:1">{{ c.name }}</span>
+            <span style="width:14px;height:14px;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span>
+          </div>
+        </sc-for>
+        <sc-if value="{{ hasFlyout }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:0;bottom:0;left:100%;z-index:30;padding-left:var(--space-3);width:calc(min(100vw, var(--container)) - 2 * var(--gutter) - 272px)">
+            <div style="height:100%;min-height:452px;max-height:640px;overflow-y:auto;background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;animation:stoa-rise var(--dur) var(--ease)">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:var(--space-3) var(--space-4) 0">
+                <span style="display:flex;align-items:center;gap:var(--space-1-5)"><span style="width:36px;height:36px;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);display:flex;align-items:center;justify-content:center"><span style="width:18px;height:18px;background:currentColor;mask:{{ flyout.mask }}"></span></span><span style="font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600;letter-spacing:-0.015em">{{ flyout.name }}</span></span>
+                <a href="#" style="display:flex;align-items:center;gap:4px;font-size:var(--fs-small);font-weight:600">Shop all {{ flyout.count }} items<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+              </div>
+              <div style="flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:var(--space-4);padding:var(--space-3) var(--space-2) var(--space-4)">
+                <sc-for list="{{ flyout.groups }}" as="g" hint-placeholder-count="6">
+                  <div style="display:flex;flex-direction:column;gap:2px;padding:0 var(--space-2);box-shadow:{{ g.divider }}">
+                    <a href="#" style="padding-bottom:var(--space-1);color:var(--text);font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600;letter-spacing:-0.01em" style-hover="color:var(--primary)">{{ g.name }}</a>
+                    <sc-for list="{{ g.items }}" as="s" hint-placeholder-count="5">
+                      <a href="#" style="align-self:flex-start;padding:5px 0;color:var(--text-muted);font-size:14px;transition:color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)" style-hover="color:var(--primary);transform:translateX(2px)">{{ s }}</a>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;padding:var(--space-2) var(--space-4);background:var(--surface-muted)">
+                <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">Top sellers</span>
+                <sc-for list="{{ flyout.sellers }}" as="sv" hint-placeholder-count="3">
+                  <a href="#" style="display:flex;align-items:center;gap:8px;color:var(--text)" style-hover="color:var(--primary)"><span style="width:28px;height:28px;border-radius:var(--radius-full);background:var(--surface);box-shadow:var(--shadow-xs);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:11px;font-weight:700;color:var(--primary)">{{ sv.initials }}</span><span style="font-size:13.5px;font-weight:600">{{ sv.name }}</span><span style="font-size:12px;color:var(--text-muted)">★ {{ sv.rating }}</span></a>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </aside>
+          </div>
+        </sc-if>
+        </div>
+        <nav style="display:flex;align-items:center;gap:var(--space-3);font-size:14px;font-weight:500">
+          <a href="Home.dc.html" style="color:var(--text-muted)" style-hover="color:var(--text)">Home</a>
+          <a href="#" style="color:var(--text-muted)" style-hover="color:var(--text)">Brands</a>
+          <a href="#" style="color:var(--text-muted);display:flex;align-items:center;gap:6px" style-hover="color:var(--text)">Offers<span style="height:18px;padding:0 6px;border-radius:var(--radius-full);background:var(--accent-200);color:var(--accent-900);font-size:10.5px;font-weight:700;display:flex;align-items:center">−40%</span></a>
+          <a href="All%20Stores.dc.html" style="color:var(--text-muted)" style-hover="color:var(--text)">All sellers</a>
+          <a href="#" style="color:var(--text-muted);display:flex;align-items:center;gap:4px" style-hover="color:var(--text)">Seller zone<span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat"></span></a>
+        </nav>
+        <a href="#" style="margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600"><span style="width:16px;height:16px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/store.svg) center/contain no-repeat"></span>Become a seller</a>
+      </div>
+    </sc-if>
+  </header>
+
+  
+  
+  <main style="max-width:var(--container);margin:0 auto;padding:var(--space-3) var(--gutter) 0;display:flex;flex-direction:column;gap:var(--space-3)">
+    <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:6px;font-size:var(--fs-small);color:var(--text-muted);flex-wrap:wrap"><a href="Home.dc.html" style="color:var(--text-muted)" style-hover="color:var(--primary)">Home</a><span style="width:13px;height:13px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span><span style="color:var(--text-muted)">My account</span><span style="width:13px;height:13px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span><span style="color:var(--text)">{{ panelTitle }}</span></nav>
+    <div style="display:grid;grid-template-columns:{{ dashCols }};gap:var(--space-3);align-items:start">
+      <aside aria-label="Account navigation" style="position:{{ navPos }};top:150px;background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:{{ navPad }};display:flex;flex-direction:column;gap:var(--space-1);min-width:0">
+        <sc-if value="{{ navFull }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;align-items:center;gap:12px;padding:var(--space-1) var(--space-1) var(--space-2);box-shadow:inset 0 -1px 0 var(--border);margin-bottom:var(--space-1)">
+            <span style="position:relative;flex:none;width:48px;height:48px;border-radius:var(--radius-full);background:{{ avatarBg }};background-size:cover;background-position:center;color:var(--primary);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:17px;font-weight:700">{{ avatarInitials }}</span>
+            <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ fullName }}</span><span style="font-size:12.5px;color:var(--text-muted)">Member since March 2023</span></span>
+          </div>
+        </sc-if>
+        <nav style="display:flex;flex-direction:{{ navDir }};gap:2px;overflow-x:{{ navOverflow }};margin:{{ navMargin }};padding:{{ navScrollPad }}">
+          <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="12">
+            <button onClick="{{ n.onClick }}" aria-current="{{ n.current }}" style="flex:none;display:flex;align-items:center;gap:12px;height:{{ navItemH }};padding:0 12px;border:0;border-radius:{{ navItemRadius }};background:{{ n.bg }};color:{{ n.fg }};font-size:14px;font-weight:{{ n.weight }};cursor:pointer;text-align:left;white-space:nowrap;transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)" style-hover="background:{{ n.hover }}">
+              <span style="width:18px;height:18px;flex:none;background:currentColor;mask:{{ n.mask }}"></span>
+              <span style="flex:1">{{ n.label }}</span>
+              <sc-if value="{{ n.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="min-width:22px;height:22px;padding:0 7px;border-radius:var(--radius-full);background:{{ n.badgeBg }};color:{{ n.badgeFg }};font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums">{{ n.badge }}</span></sc-if>
+            </button>
+          </sc-for>
+        </nav>
+        <sc-if value="{{ navFull }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:var(--space-1);padding-top:var(--space-1-5);box-shadow:inset 0 1px 0 var(--border);display:flex;flex-direction:column;gap:var(--space-1)">
+            <button style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border:0;border-radius:var(--radius-sm);background:var(--neutral-900);color:var(--text-inverse);font-size:14px;font-weight:600;cursor:pointer;transition:background var(--dur) var(--ease)" style-hover="background:var(--neutral-800)"><span style="width:18px;height:18px;flex:none;background:var(--accent-500);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/bot.svg) center/contain no-repeat"></span>Ask Stoa Assist</button>
+            <a href="Home.dc.html" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:var(--radius-sm);color:var(--error-700);font-size:14px;font-weight:600" style-hover="background:var(--error-50);color:var(--error-700)"><span style="width:18px;height:18px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/log-out.svg) center/contain no-repeat"></span>Sign out</a>
+          </div>
+        </sc-if>
+      </aside>
+
+      <div style="display:flex;flex-direction:column;gap:var(--space-2);min-width:0">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-1-5);flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:10px"><h1 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600">Wishlist</h1><span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums">{{ wCount }}</span></div>
+          <div style="display:flex;gap:var(--space-1);flex-wrap:wrap">
+            <label style="position:relative;display:flex;align-items:center;gap:8px;height:44px;padding:0 40px 0 14px;border-radius:var(--radius-full);background:var(--surface);box-shadow:var(--shadow-xs);cursor:pointer"><span style="width:15px;height:15px;flex:none;background:var(--text-muted);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-up-down.svg) center/contain no-repeat"></span><span style="font-size:13px;color:var(--text-muted)">Sort by</span><select value="{{ wSort }}" onChange="{{ onWSort }}" style="appearance:none;-webkit-appearance:none;border:0;outline:none;background:transparent;font-size:14px;font-weight:600;cursor:pointer;color:var(--text)"><sc-for list="{{ wSortOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><span style="position:absolute;right:14px;width:15px;height:15px;pointer-events:none;background:var(--text-muted);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat"></span></label>
+            <button onClick="{{ addAll }}" style="height:44px;padding:0 18px;border:0;border-radius:var(--radius-full);font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease),color var(--dur) var(--ease);background:var(--primary);color:var(--primary-fg);font-size:14px" style-hover="background:var(--primary-hover)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shopping-bag.svg) center/contain no-repeat"></span>Add {{ inStockCount }} in stock to cart</button>
+          </div>
+        </div>
+        <sc-if value="{{ uLoading }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:var(--space-1) {{ panePad }}"><div style="display:flex;gap:var(--space-2);align-items:center;padding:var(--space-2) 0;box-shadow:inset 0 -1px 0 var(--border)"><div style="width:96px;height:96px;border-radius:var(--radius-md);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div style="width:30%;height:12px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div><div style="width:60%;height:16px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div><div style="width:20%;height:14px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div></div><div style="width:140px;height:44px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div></div><div style="display:flex;gap:var(--space-2);align-items:center;padding:var(--space-2) 0;box-shadow:inset 0 -1px 0 var(--border)"><div style="width:96px;height:96px;border-radius:var(--radius-md);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div style="width:30%;height:12px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div><div style="width:60%;height:16px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div><div style="width:20%;height:14px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div></div><div style="width:140px;height:44px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div></div><div style="display:flex;gap:var(--space-2);align-items:center;padding:var(--space-2) 0;box-shadow:inset 0 -1px 0 var(--border)"><div style="width:96px;height:96px;border-radius:var(--radius-md);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div style="width:30%;height:12px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div><div style="width:60%;height:16px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div><div style="width:20%;height:14px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div></div><div style="width:140px;height:44px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div></div><div style="display:flex;gap:var(--space-2);align-items:center;padding:var(--space-2) 0;box-shadow:inset 0 -1px 0 var(--border)"><div style="width:96px;height:96px;border-radius:var(--radius-md);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div style="width:30%;height:12px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div><div style="width:60%;height:16px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div><div style="width:20%;height:14px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div></div><div style="width:140px;height:44px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.6s var(--ease) infinite"></div></div></div>
+        </sc-if>
+        
+        <sc-if value="{{ uError }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);display:flex;flex-direction:column;align-items:center;gap:10px;padding:var(--space-10) var(--space-3);text-align:center">
+            <div style="width:64px;height:64px;border-radius:var(--radius-full);background:var(--error-50);display:flex;align-items:center;justify-content:center;color:var(--error-500)"><span style="width:26px;height:26px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/cloud-off.svg) center/contain no-repeat"></span></div>
+            <span style="font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600">We couldn’t load your wishlist</span>
+            <span style="font-size:var(--fs-body);color:var(--text-muted);max-width:420px;text-wrap:pretty">This is a connection problem on our side — nothing you saved is lost. Try again in a moment.</span>
+            <button onClick="{{ retry }}" style="margin-top:var(--space-1);height:44px;padding:0 20px;border:0;border-radius:var(--radius-full);font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease),color var(--dur) var(--ease);background:var(--primary);color:var(--primary-fg)" style-hover="background:var(--primary-hover)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/rotate-cw.svg) center/contain no-repeat"></span>Try again</button>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-subtle)">Error 503 · ref WSH‑1180</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ uEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);display:flex;flex-direction:column;align-items:center;gap:10px;padding:var(--space-10) var(--space-3);text-align:center">
+            <div style="width:72px;height:72px;border-radius:var(--radius-full);background:var(--surface-sunken);display:flex;align-items:center;justify-content:center;color:var(--text-muted)"><span style="width:28px;height:28px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/heart.svg) center/contain no-repeat"></span></div>
+            <span style="font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600">Your wishlist is empty</span>
+            <span style="font-size:var(--fs-body);color:var(--text-muted);max-width:440px;text-wrap:pretty">Tap the heart on any product, from any seller, to save it here. We’ll tell you when prices drop or sold-out items come back.</span>
+            <a href="Home.dc.html" style="margin-top:var(--space-1);height:44px;padding:0 20px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-weight:600" style-hover="background:var(--primary-hover);color:var(--primary-fg)">Discover products</a>
+          </div>
+        </sc-if>
+        <sc-if value="{{ uReady }}" hint-placeholder-val="{{ true }}">
+          <section aria-label="Saved products" style="background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xs);padding:var(--space-1) {{ panePad }}">
+            <sc-for list="{{ wItems }}" as="w" hint-placeholder-count="5">
+              <article style="display:grid;grid-template-columns:{{ wCols }};gap:var(--space-2);align-items:center;padding:var(--space-2) 0;box-shadow:{{ w.divider }}">
+                <a href="Product%20Detail.dc.html" style="position:relative;width:{{ wImg }};height:{{ wImg }};border-radius:var(--radius-md);background:repeating-linear-gradient(135deg,var(--ph-a) 0 8px,var(--ph-b) 8px 16px);opacity:{{ w.imgOp }}"><sc-if value="{{ w.hasDisc }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:6px;left:6px;height:20px;padding:0 7px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--accent-200);color:var(--accent-900);font-size:11px;font-weight:600">{{ w.disc }}</span></sc-if></a>
+                <div style="display:flex;flex-direction:column;gap:5px;min-width:0">
+                  <a href="#" style="align-self:flex-start;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-muted)" style-hover="color:var(--primary)"><span style="width:20px;height:20px;border-radius:var(--radius-xs);background:var(--brand-50);color:var(--primary);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:9px;font-weight:700">{{ w.initials }}</span>Sold by <b style="font-weight:600;color:var(--text)">{{ w.seller }}</b><span style="width:13px;height:13px;flex:none;background:var(--primary);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/badge-check.svg) center/contain no-repeat"></span></a>
+                  <a href="Product%20Detail.dc.html" style="font-size:15.5px;font-weight:600;line-height:1.35;color:var(--text)" style-hover="color:var(--primary)">{{ w.name }}</a>
+                  <span style="display:flex;align-items:center;gap:var(--space-1-5);flex-wrap:wrap;font-size:13px;color:var(--text-muted)"><span>Brand: <span style="color:var(--primary);font-weight:500">{{ w.brand }}</span></span><span style="display:flex;align-items:center;gap:4px"><span style="width:13px;height:13px;background:var(--accent-500);mask:{{ starMask }}"></span>{{ w.rating }} ({{ w.reviews }})</span><span style="height:22px;padding:0 8px;display:flex;align-items:center;gap:5px;border-radius:var(--radius-full);background:{{ w.stockBg }};color:{{ w.stockFg }};font-size:11.5px;font-weight:600"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:currentColor"></span>{{ w.stock }}</span></span>
+                  <sc-if value="{{ w.hasDrop }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--success-700)"><span style="width:14px;height:14px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/trending-down.svg) center/contain no-repeat"></span>{{ w.drop }}</span></sc-if>
+                  <sc-if value="{{ wMob }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:baseline;gap:8px"><b style="font-family:var(--font-display);font-size:17px;font-weight:600">{{ w.price }}</b><span style="font-size:12.5px;color:var(--text-subtle);text-decoration:line-through">{{ w.compare }}</span></span></sc-if>
+                </div>
+                <sc-if value="{{ wDesk }}" hint-placeholder-val="{{ true }}"><span style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.3"><b style="font-family:var(--font-display);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums">{{ w.price }}</b><span style="font-size:13px;color:var(--text-subtle);text-decoration:line-through;font-variant-numeric:tabular-nums">{{ w.compare }}</span></span></sc-if>
+                <div style="display:flex;align-items:center;gap:8px;grid-column:{{ wActCol }};justify-content:flex-end">
+                  <button onClick="{{ w.onMain }}" style="height:44px;padding:0 18px;border:0;border-radius:var(--radius-full);font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease),color var(--dur) var(--ease);background:{{ w.mainBg }};color:{{ w.mainFg }};font-size:14px;white-space:nowrap" style-hover="background:{{ w.mainHover }}"><span style="width:16px;height:16px;background:currentColor;mask:{{ w.mainMask }}"></span>{{ w.mainLabel }}</button>
+                  <button onClick="{{ w.onRemove }}" aria-label="Remove from wishlist" title="Remove from wishlist" style="flex:none;width:44px;height:44px;border:0;border-radius:var(--radius-full);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border-strong);color:var(--error-500);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur) var(--ease),transform var(--dur-fast) var(--ease)" style-hover="background:var(--error-50)" style-active="transform:scale(0.92)"><span style="width:19px;height:19px;background:currentColor;mask:{{ heartFill }}"></span></button>
+                </div>
+              </article>
+            </sc-for>
+          </section>
+        </sc-if>
+      </div>
+    </div>
+  </main>
+
+  <section style="max-width:var(--container);margin:var(--section-gap) auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--space-2)">
+    <sc-for list="{{ infoCards }}" as="t" hint-placeholder-count="4">
+      <a href="#" style="display:flex;flex-direction:column;align-items:center;gap:var(--space-1-5);padding:var(--space-4) var(--space-3);border-radius:var(--radius-xl);background:var(--surface);box-shadow:var(--shadow-xs);color:var(--text);text-align:center;transition:box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)" style-hover="box-shadow:var(--shadow-md);transform:translateY(-3px);color:var(--text)">
+        <span style="width:52px;height:52px;border-radius:var(--radius-md);background:var(--brand-50);color:var(--primary);display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;background:currentColor;mask:{{ t.mask }}"></span></span>
+        <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600;letter-spacing:-0.01em">{{ t.title }}</span><span style="font-size:var(--fs-small);color:var(--text-muted)">{{ t.body }}</span></span>
+      </a>
+    </sc-for>
+  </section>
+
+  <!-- Footer -->
+  <footer style="margin-top:var(--section-gap);background:var(--neutral-950);color:var(--neutral-300)">
+    <div style="max-width:var(--container);margin:0 auto;padding:var(--space-8) var(--gutter) var(--space-4);display:grid;grid-template-columns:{{ footerCols }};gap:var(--space-5)">
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <span style="font-family:var(--font-display);font-size:34px;font-weight:700;letter-spacing:-0.05em;line-height:1;color:var(--neutral-0)">stoa<span style="color:var(--accent-500)">.</span></span>
+        <p style="margin:0;font-size:var(--fs-small);max-width:32ch;line-height:1.6">One storefront for 12,400 independent sellers. One cart, one checkout, one delivery promise.</p>
+        <span style="margin-top:var(--space-1);font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--neutral-500)">Get the app</span>
+        <div style="display:flex;gap:var(--space-1);flex-wrap:wrap">
+          <a href="#" style="height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;border-radius:var(--radius-sm);background:var(--on-dark-10);color:var(--neutral-0);font-size:13px;font-weight:600" style-hover="background:var(--on-dark-20);color:var(--neutral-0)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/smartphone.svg) center/contain no-repeat"></span>App Store</a>
+          <a href="#" style="height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;border-radius:var(--radius-sm);background:var(--on-dark-10);color:var(--neutral-0);font-size:13px;font-weight:600" style-hover="background:var(--on-dark-20);color:var(--neutral-0)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/play.svg) center/contain no-repeat"></span>Google Play</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-1-5)">
+        <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--neutral-500)">Shop</span>
+        <sc-for list="{{ quickLinks }}" as="l" hint-placeholder-count="6"><a href="#" style="color:var(--neutral-300);font-size:14px" style-hover="color:var(--neutral-0)">{{ l }}</a></sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-1-5)">
+        <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--neutral-500)">Company &amp; policies</span>
+        <sc-for list="{{ policyLinks }}" as="l" hint-placeholder-count="6"><a href="#" style="color:var(--neutral-300);font-size:14px" style-hover="color:var(--neutral-0)">{{ l }}</a></sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+        <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--neutral-500)">Newsletter</span>
+        <span style="font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600;color:var(--neutral-0);line-height:1.25">The weekly drop — new sellers, early deals.</span>
+        <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:6px;padding:4px;border-radius:var(--radius-full);background:var(--on-dark-10)">
+            <input value="{{ email }}" onChange="{{ onEmail }}" placeholder="you@email.com" style="flex:1;min-width:0;height:40px;padding:0 14px;border:0;outline:none;background:transparent;color:var(--neutral-0);font-size:14px">
+            <button onClick="{{ subscribe }}" style="height:40px;padding:0 18px;border:0;border-radius:var(--radius-full);background:var(--accent-500);color:var(--accent-900);font-weight:700;font-size:14px;cursor:pointer">Subscribe</button>
+          </div>
+          <sc-if value="{{ emailError }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:var(--error-500)">Enter a valid email address.</span></sc-if>
+        </sc-if>
+        <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--radius-md);background:var(--on-dark-10);color:var(--neutral-0);font-size:14px;animation:stoa-rise var(--dur) var(--ease)"><span style="width:18px;height:18px;background:var(--success-500);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/circle-check.svg) center/contain no-repeat"></span>You’re in. First drop lands Friday.</div>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+          <span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/mail.svg) center/contain no-repeat"></span>support@stoa.market</span>
+          <span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/map-pin.svg) center/contain no-repeat"></span>88 Wythe Ave, Brooklyn, NY 11249</span>
+        </div>
+        <div style="display:flex;gap:var(--space-1)">
+          <sc-for list="{{ socials }}" as="s" hint-placeholder-count="5">
+            <a href="#" aria-label="Social" style="width:40px;height:40px;border-radius:var(--radius-full);background:var(--on-dark-10);display:flex;align-items:center;justify-content:center;color:var(--neutral-300)" style-hover="background:var(--on-dark-20);color:var(--neutral-0)"><span style="width:17px;height:17px;background:currentColor;mask:{{ s }}"></span></a>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:var(--container);margin:0 auto;padding:var(--space-3) var(--gutter);display:flex;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;font-size:12.5px;color:var(--neutral-500);border-top:1px solid var(--on-dark-10)">
+      <span>© 2026 Stoa Marketplace, Inc. All sellers are independently owned.</span>
+      <span>Visa · Mastercard · Amex · PayPal · Apple Pay · Klarna</span>
+    </div>
+  </footer>
+
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <nav style="position:fixed;left:0;right:0;bottom:0;z-index:45;height:68px;padding:0 var(--space-1) 6px;background:var(--surface-glass);backdrop-filter:blur(18px);box-shadow:0 -1px 0 var(--border);display:grid;grid-template-columns:repeat(5,1fr)">
+      <sc-for list="{{ tabbar }}" as="t" hint-placeholder-count="5">
+        <a href="#" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:{{ t.fg }}"><span style="position:relative;width:22px;height:22px;background:currentColor;mask:{{ t.mask }}"></span>{{ t.label }}</a>
+      </sc-for>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{ quickOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" aria-label="Quick view" style="position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:var(--space-2)">
+      <div onClick="{{ closeQuick }}" style="position:absolute;inset:0;background:var(--scrim);backdrop-filter:blur(4px)"></div>
+      <div style="position:relative;width:100%;max-width:1000px;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xl);display:grid;grid-template-columns:{{ qvCols }};gap:var(--space-4);padding:{{ qvPad }};animation:stoa-rise var(--dur) var(--ease)">
+        <button onClick="{{ closeQuick }}" aria-label="Close quick view" style="position:absolute;top:16px;right:16px;z-index:2;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:var(--neutral-150)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/x.svg) center/contain no-repeat"></span></button>
+        <div style="display:flex;flex-direction:column;gap:var(--space-1-5);min-width:0">
+          <div style="position:relative;aspect-ratio:1 / 1;border-radius:var(--radius-lg);background:repeating-linear-gradient(135deg,var(--ph-a) 0 12px,var(--ph-b) 12px 24px)">
+            <sc-if value="{{ qvHasDiscount }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:14px;left:14px;height:26px;padding:0 10px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--accent-200);color:var(--accent-900);font-size:12.5px;font-weight:600">{{ qv.discount }}</span></sc-if>
+            <span style="position:absolute;left:16px;bottom:14px;font-family:var(--font-mono);font-size:11px;color:var(--text-subtle)">{{ qvImgLabel }}</span>
+            <button onClick="{{ qvShare }}" aria-label="Copy product link" title="{{ qvShareTitle }}" style="position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:var(--radius-full);background:var(--surface-glass);backdrop-filter:blur(8px);box-shadow:var(--shadow-sm);color:{{ qvShareColor }};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color var(--dur) var(--ease)" style-hover="color:var(--primary)"><span style="width:18px;height:18px;background:currentColor;mask:{{ qvShareMask }}"></span></button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-1-5)">
+            <sc-for list="{{ qvThumbs }}" as="t" hint-placeholder-count="4">
+              <button onClick="{{ t.onClick }}" aria-label="Show image" style="aspect-ratio:1 / 1;border:0;padding:0;border-radius:var(--radius-md);background:repeating-linear-gradient(135deg,var(--ph-a) 0 8px,var(--ph-b) 8px 16px);box-shadow:{{ t.ring }};opacity:{{ t.opacity }};cursor:pointer;transition:opacity var(--dur) var(--ease),box-shadow var(--dur) var(--ease)"></button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-2);min-width:0;padding-top:var(--space-1)">
+          <div style="display:flex;align-items:center;gap:var(--space-1-5);padding-right:48px">
+            <span style="flex:none;width:40px;height:40px;border-radius:var(--radius-sm);background:var(--surface);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--primary)">{{ qvSeller.initials }}</span>
+            <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:600">{{ qvSeller.name }}<span style="width:14px;height:14px;flex:none;background:var(--primary);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/badge-check.svg) center/contain no-repeat"></span></span><span style="font-size:12.5px;color:var(--text-muted)">★ {{ qvSeller.rating }} seller rating · {{ qvSeller.products }} products</span></span>
+            <a href="#" style="margin-left:auto;flex:none;font-size:13px;font-weight:600">Visit store</a>
+          </div>
+          <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600;text-wrap:balance">{{ qv.name }}</h2>
+          <div style="display:flex;align-items:center;gap:var(--space-1-5);flex-wrap:wrap;font-size:13.5px;color:var(--text-muted)">
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:15px;height:15px;background:var(--accent-500);mask:{{ starMask }}"></span><b style="color:var(--text);font-weight:600">{{ qv.rating }}</b>({{ qv.reviewsStr }} reviews)</span>
+            <span><b style="color:var(--text);font-weight:600">{{ qvOrders }}</b> orders</span>
+            <span><b style="color:var(--text);font-weight:600">{{ qvWishCount }}</b> wishlisted</span>
+            <span style="height:24px;padding:0 9px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--success-50);color:var(--success-700);font-size:12px;font-weight:600">In stock</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+            <span style="font-family:var(--font-display);font-size:var(--fs-price-lg);font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:{{ qvPriceColor }}">{{ qv.priceStr }}</span>
+            <sc-if value="{{ qvHasDiscount }}" hint-placeholder-val="{{ false }}"><span style="color:var(--text-subtle);text-decoration:line-through;font-variant-numeric:tabular-nums">{{ qv.compareStr }}</span><span style="font-size:var(--fs-small);font-weight:600;color:var(--success-700)">{{ qvSave }}</span></sc-if>
+          </div>
+          <p style="margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--text-muted);text-wrap:pretty">{{ qvDesc }}</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-1)">
+            <div style="display:flex;align-items:center;gap:var(--space-1-5)">
+              <span style="font-size:14px;color:var(--text-muted)">Quantity</span>
+              <div style="display:flex;align-items:center;gap:2px;height:46px;padding:0 4px;border-radius:var(--radius-full);background:var(--surface-sunken)">
+                <button onClick="{{ qvMinus }}" aria-label="Decrease quantity" style="width:38px;height:38px;border:0;border-radius:var(--radius-full);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text)" style-hover="background:var(--surface)"><span style="width:16px;height:16px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/minus.svg) center/contain no-repeat"></span></button>
+                <span style="min-width:28px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums">{{ qvQty }}</span>
+                <button onClick="{{ qvPlus }}" aria-label="Increase quantity" style="width:38px;height:38px;border:0;border-radius:var(--radius-full);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text)" style-hover="background:var(--surface)"><span style="width:16px;height:16px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/plus.svg) center/contain no-repeat"></span></button>
+              </div>
+            </div>
+            <span style="display:flex;align-items:baseline;gap:8px"><span style="font-size:14px;color:var(--text-muted)">Total</span><span style="font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600;color:var(--primary);font-variant-numeric:tabular-nums">{{ qvLineTotal }}</span></span>
+          </div>
+          <div style="display:flex;gap:var(--space-1);align-items:center;flex-wrap:wrap">
+            <button onClick="{{ qvBuy }}" style="flex:1;min-width:130px;height:52px;border:0;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--text-inverse);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background var(--dur) var(--ease)" style-hover="background:var(--neutral-800)"><span style="width:17px;height:17px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/zap.svg) center/contain no-repeat"></span>Buy now</button>
+            <button onClick="{{ qvAdd }}" style="flex:1;min-width:130px;height:52px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background var(--dur) var(--ease)" style-hover="background:var(--primary-hover)"><span style="width:17px;height:17px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shopping-bag.svg) center/contain no-repeat"></span>Add to cart</button>
+            <button onClick="{{ qvWish }}" aria-label="Wishlist" style="flex:none;height:52px;padding:0 16px;border:0;border-radius:var(--radius-full);background:var(--surface-sunken);color:{{ qvWishColor }};display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:600;font-variant-numeric:tabular-nums" style-hover="background:var(--neutral-150)"><span style="width:19px;height:19px;background:currentColor;mask:{{ qvWishMask }}"></span><span style="color:var(--text)">{{ qvWishCount }}</span></button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--space-1-5);padding:var(--space-2);border-radius:var(--radius-md);background:var(--surface-muted);font-size:13.5px">
+            <sc-for list="{{ qvPerks }}" as="k" hint-placeholder-count="3">
+              <span style="display:flex;align-items:center;gap:10px"><span style="width:17px;height:17px;flex:none;background:var(--primary);mask:{{ k.mask }}"></span><span><b style="font-weight:600">{{ k.title }}</b> <span style="color:var(--text-muted)">{{ k.body }}</span></span></span>
+            </sc-for>
+          </div>
+          <a href="Product%20Detail.dc.html" style="display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600">View full product details<span style="width:15px;height:15px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-right.svg) center/contain no-repeat"></span></a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;right:{{ toastRight }};bottom:{{ toastBottom }};z-index:60;display:flex;align-items:center;gap:var(--space-1-5);padding:12px 12px 12px 16px;border-radius:var(--radius-md);background:var(--neutral-900);color:var(--text-inverse);box-shadow:var(--shadow-xl);max-width:calc(100vw - 32px);animation:stoa-rise var(--dur) var(--ease)">
+      <span style="width:20px;height:20px;flex:none;background:var(--success-500);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/circle-check.svg) center/contain no-repeat"></span>
+      <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="font-size:14px;font-weight:600">Added to cart</span><span style="font-size:12.5px;color:var(--neutral-400);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ toast }}</span></span>
+      <a href="#" style="margin-left:var(--space-1);height:34px;padding:0 14px;display:flex;align-items:center;border-radius:var(--radius-full);background:var(--on-dark-10);color:var(--neutral-0);font-size:13px;font-weight:600;white-space:nowrap" style-hover="color:var(--neutral-0)">View cart</a>
+    </div>
+  </sc-if>
+
+</sc-if>
+
+<sc-if value="{{ showMobile }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height:100vh;padding:var(--space-6) var(--gutter) 140px;display:flex;justify-content:center;align-items:flex-start;gap:var(--space-8);flex-wrap:wrap">
+    <div style="flex:none;width:414px;height:868px;padding:12px;border-radius:56px;background:var(--neutral-950);box-shadow:var(--shadow-xl)">
+      <iframe src="UserWishlist.dc.html?view=page&amp;state={{ curState }}" title="Mobile preview" style="width:390px;height:844px;border:0;border-radius:44px;background:var(--bg);display:block"></iframe>
+    </div>
+    <div style="max-width:380px;display:flex;flex-direction:column;gap:var(--space-2);padding-top:var(--space-4)">
+      <span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary)">Mobile · 390px</span>
+      <h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h1);letter-spacing:var(--tr-h1);line-height:var(--lh-h1);font-weight:600">Saved, seller by seller.</h2>
+      <sc-for list="{{ mobileNotes }}" as="n" hint-placeholder-count="4">
+        <div style="display:flex;gap:var(--space-1-5);font-size:14.5px;color:var(--text-muted)"><span style="flex:none;width:6px;height:6px;margin-top:9px;border-radius:var(--radius-full);background:var(--primary)"></span>{{ n }}</div>
+      </sc-for>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ showStateBar }}" hint-placeholder-val="{{ true }}">
+  <div role="radiogroup" aria-label="Preview state" style="position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 16px;border-radius:var(--radius-full);background:var(--surface);box-shadow:var(--shadow-xl);max-width:calc(100vw - 24px);overflow-x:auto">
+    <span style="flex:none;margin-right:6px;font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle);white-space:nowrap">Preview state</span>
+    <sc-for list="{{ stateOpts }}" as="s" hint-placeholder-count="4">
+      <button role="radio" aria-checked="{{ s.on }}" onClick="{{ s.onClick }}" style="flex:none;height:34px;padding:0 14px;border:0;border-radius:var(--radius-full);background:{{ s.bg }};color:{{ s.fg }};font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)" style-hover="color:var(--text)"><span style="width:8px;height:8px;border-radius:var(--radius-full);background:{{ s.dot }}"></span>{{ s.label }}</button>
+    </sc-for>
+  </div>
+</sc-if>
+<sc-if value="{{ showSwitcher }}" hint-placeholder-val="{{ true }}">
+  <div style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;display:flex;gap:4px;padding:5px;border-radius:var(--radius-full);background:var(--neutral-950);box-shadow:var(--shadow-xl)">
+    <sc-for list="{{ views }}" as="v" hint-placeholder-count="4">
+      <button onClick="{{ v.onClick }}" style="height:38px;padding:0 16px;border:0;border-radius:var(--radius-full);background:{{ v.bg }};color:{{ v.fg }};font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease)">{{ v.label }}</button>
+    </sc-for>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;pageState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;live&quot;,&quot;loading&quot;,&quot;empty&quot;,&quot;error&quot;],&quot;default&quot;:&quot;live&quot;,&quot;tsType&quot;:&quot;'live'|'loading'|'empty'|'error'&quot;}}">
+const LU = n => `url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/${n}.svg) center/contain no-repeat`;
+const STAR = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z'/></svg>")}") center/contain no-repeat`;
+const money = (n, cents) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
+const kfmt = n => n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : String(n);
+
+// [name, seller, price, compare, rating, reviews, image label]
+const RAW = [
+  ['Linen Wrap Midi Dress','Maison Lune',89,120,4.7,312,'dress'],
+  ['Leather Crossbody Saddle Bag','Atelier Nomad',145,0,4.8,208,'leather bag'],
+  ['Cashmere Crewneck Sweater','Maison Lune',128,160,4.6,541,'knitwear'],
+  ['Pointed Suede Ballet Flats','Urban Thread',72,0,4.5,96,'flats'],
+  ['Gold Vermeil Hoop Earrings','Atelier Nomad',48,0,4.9,1204,'earrings'],
+  ['Wide-Leg Pleated Trousers','Urban Thread',79,99,4.4,187,'trousers'],
+  ['iPhone 15 Pro, 256 GB','Pixel Harbor',1099,0,4.8,2381,'smartphone'],
+  ['Samsung Galaxy S24 Ultra','Pixel Harbor',1199,1299,4.7,1652,'smartphone'],
+  ['Google Pixel 8a, 128 GB','Volt Supply',449,499,4.6,874,'smartphone'],
+  ['Anker 737 Power Bank, 24,000 mAh','Volt Supply',89,110,4.7,3120,'power bank'],
+  ['AirPods Pro (2nd generation)','Northwind Audio',199,249,4.8,5402,'earbuds'],
+  ['MagSafe Leather Wallet','Atelier Nomad',59,0,4.3,142,'wallet'],
+  ['CeraVe Hydrating Facial Cleanser, 16 oz','Verde Botanics',17,0,4.8,8920,'cleanser'],
+  ['The Ordinary Niacinamide 10% + Zinc 1%','Verde Botanics',12,0,4.6,6410,'serum bottle'],
+  ['La Roche-Posay Anthelios SPF 50 Fluid','Verde Botanics',36,0,4.7,2210,'sunscreen'],
+  ['Dyson Supersonic Hair Dryer','Volt Supply',429,0,4.8,1830,'hair dryer'],
+  ['Vitamin C Brightening Serum, 30 ml','Verde Botanics',34,42,4.5,640,'serum'],
+  ['Mulberry Silk Pillowcase, 22 Momme','Kettle & Co.',69,0,4.7,455,'pillowcase'],
+  ['MacBook Air 13″ M3, 256 GB','Pixel Harbor',1099,1199,4.9,1104,'laptop'],
+  ['Sony WH-1000XM5 Wireless Headphones','Northwind Audio',348,399,4.8,4310,'headphones'],
+  ['Kindle Paperwhite, 16 GB','Pixel Harbor',149,0,4.7,9120,'e-reader'],
+  ['LG 27″ UltraFine 4K Monitor','Volt Supply',399,449,4.6,512,'monitor'],
+  ['Logitech MX Master 3S Mouse','Volt Supply',99,0,4.8,3870,'mouse'],
+  ['Nintendo Switch OLED','Pixel Harbor',349,0,4.9,6650,'console'],
+  ['Le Creuset 5.5 qt Dutch Oven','Kettle & Co.',420,0,4.9,2140,'dutch oven'],
+  ['Breville Barista Express Espresso Machine','Kettle & Co.',699,749,4.7,1388,'espresso machine'],
+  ['Stonewashed Linen Duvet Set, Queen','Copperline Home',189,0,4.6,402,'bedding'],
+  ['Solid Oak Floating Wall Shelf','Copperline Home',64,0,4.5,218,'shelf'],
+  ['Ninja Air Fryer Max XL, 5.5 qt','Kettle & Co.',119,159,4.7,7210,'air fryer'],
+  ['Stoneware Dinner Set, 16 pc','Copperline Home',98,0,4.6,330,'dinnerware'],
+  ['Oxford Cotton Button-Down Shirt','Urban Thread',68,0,4.5,610,'shirt'],
+  ['Selvedge Slim-Fit Denim','Urban Thread',118,0,4.7,288,'jeans'],
+  ['Merino Wool Quarter-Zip','Urban Thread',95,120,4.6,174,'knitwear'],
+  ['Leather Chelsea Boots','Atelier Nomad',210,0,4.8,520,'boots'],
+  ['Seiko 5 Sports Automatic Watch','Hour & Hand',295,325,4.7,760,'watch'],
+  ['Waxed Canvas Weekender Bag','Atelier Nomad',165,0,4.8,233,'duffel bag'],
+  ['Organic Cotton Romper Set','Little Sprout',28,0,4.8,412,'romper'],
+  ['Kids’ Puffer Jacket, Ages 4–8','Little Sprout',54,68,4.6,198,'jacket'],
+  ['Light-Up Canvas Sneakers','Little Sprout',39,0,4.4,305,'sneakers'],
+  ['Rainbow Knit Cardigan','Little Sprout',36,0,4.7,121,'cardigan'],
+  ['Dino Print Pajama Set','Little Sprout',24,0,4.8,640,'pajamas'],
+  ['Water-Resistant Rain Boots','Little Sprout',32,40,4.5,156,'rain boots'],
+  ['Dyson V15 Detect Cordless Vacuum','Volt Supply',649,749,4.8,2904,'vacuum'],
+];
+RAW.push(
+  ['Garmin Venu 3 Smartwatch','Pixel Harbor',399,449,4.7,1320,'smartwatch'],
+  ['Linen Short-Sleeve Camp Shirt','Urban Thread',48,0,4.5,214,'shirt'],
+  ['Burnished Leather Penny Loafers','Atelier Nomad',165,0,4.6,402,'loafers'],
+  ['Full-Grain Leather Dress Belt','Hour & Hand',42,0,4.7,688,'belt'],
+  ['Casio G-Shock GA-2100','Hour & Hand',99,110,4.8,5210,'watch'],
+  ['Nike Pegasus 41 Running Shoes','Stride Supply',130,145,4.7,3140,'running shoes'],
+  ['Ray-Ban Wayfarer Classic Sunglasses','Hour & Hand',161,0,4.8,2780,'sunglasses'],
+  ['Heavyweight Cotton Hoodie','Urban Thread',72,90,4.6,530,'hoodie'],
+);
+RAW.push(
+  ['Quilted Leather Mini Backpack','Atelier Nomad',165,0,4.6,88,'backpack'],
+  ['Gold Initial Heart Pendant','Atelier Nomad',48,0,4.8,312,'pendant'],
+  ['Sterling Initial Heart Pendant','Atelier Nomad',42,0,4.7,190,'pendant'],
+  ['Canvas & Leather Tote Bag','Atelier Nomad',95,0,4.5,141,'tote bag'],
+  ['Pavé Zircon Stacking Ring','Atelier Nomad',64,80,4.6,226,'ring'],
+  ['Rose Gold Bypass Ring','Atelier Nomad',240,290,4.9,74,'ring'],
+  ['Butterfly Nose Stud, 14k Rose Gold','Atelier Nomad',38,45,4.4,63,'nose stud'],
+  ['Black Titanium Nose Ring','Atelier Nomad',22,28,4.5,118,'nose ring'],
+  ['Crystal Tennis Bracelet','Atelier Nomad',120,160,4.7,205,'bracelet'],
+  ['Moissanite Solitaire Pendant','Atelier Nomad',360,400,4.9,97,'pendant'],
+  ['Turquoise Drop Necklace','Atelier Nomad',128,160,4.6,54,'necklace'],
+  ['Pavé Huggie Hoop Earrings','Atelier Nomad',70,0,4.8,402,'earrings'],
+  ['U-Shaped Crystal Earrings','Atelier Nomad',45,50,4.5,131,'earrings'],
+  ['Velvet Travel Jewelry Case','Atelier Nomad',54,64,4.7,288,'jewelry case'],
+  ['Walnut Jewelry Box, 3 Drawer','Atelier Nomad',90,100,4.8,176,'jewelry box'],
+  ['Knot Moissanite Pendant','Atelier Nomad',129,0,4.7,41,'pendant'],
+);
+const PRODUCTS = RAW.map(([name, seller, price, compare, rating, reviews, img], id) => ({
+  id, name, seller, price, compare, reviewsN: reviews, imgLabel: 'product shot · ' + img,
+  priceStr: money(price), compareStr: compare ? money(compare) : '',
+  discount: compare ? '−' + Math.round((1 - price / compare) * 100) + '%' : '',
+  rating: rating.toFixed(1), reviewsStr: kfmt(reviews),
+}));
+const FLASH = [[7,'72%'],[19,'58%'],[28,'81%'],[2,'44%'],[8,'63%']];
+const FEATURED = [10,24,4,18,1,15,20,26,12,35], FDEALS = [25,21,32,37], LATEST = [23,26,13,33,29,39,22,17];
+const ARRIVALS = [0,35,27,16], BEST = [12,10,28,20,9,40], TOP = [18,24,4,23,33,36];
+const RAILS = [["Women's Fashion",'From 340 boutiques',0],['Phones & Gadgets','Authorized resellers',6],['Health & Beauty','Clean & clinical',12],['Electronics','Free 2-day delivery',18],['Home & Kitchen','Makers & studios',24],["Men's Fashion",'Everyday essentials',30],["Kid's Fashion",'Organic & durable',36]];
+
+const SELLERS = [
+  { name: 'Northwind Audio', initials: 'NA', about: 'Headphones & hi-fi · Portland, OR', rating: '4.9', reviews: '2.1k', products: 186, hue: 'var(--brand-100)' },
+  { name: 'Maison Lune', initials: 'ML', about: 'Womenswear · Brooklyn, NY', rating: '4.8', reviews: '1.4k', products: 312, hue: 'var(--accent-100)' },
+  { name: 'Kettle & Co.', initials: 'K&', about: 'Cookware & coffee · Austin, TX', rating: '4.9', reviews: '3.3k', products: 428, hue: 'var(--neutral-150)' },
+  { name: 'Little Sprout', initials: 'LS', about: 'Organic kidswear · Denver, CO', rating: '4.8', reviews: '980', products: 154, hue: 'var(--info-50)' },
+];
+const CATS = [
+  ["Women's Fashion",'shirt','18.2k',['Dresses','Tops & blouses','Knitwear','Trousers','Bags','Jewelry','Shoes','Outerwear']],
+  ["Men's Fashion",'shirt','12.7k',['Shirts','Denim','Knitwear','Outerwear','Boots','Watches','Bags','Accessories']],
+  ["Kid's Fashion",'baby','6.4k',['Baby 0–24m','Girls 2–12','Boys 2–12','Sleepwear','Outerwear','Shoes','School','Toys']],
+  ['Health & Beauty','sparkles','9.1k',['Skincare','Sun care','Haircare','Hair tools','Fragrance','Makeup','Wellness','Bath & body']],
+  ['Phones & Gadgets','smartphone','4.3k',['Smartphones','Cases','Chargers','Power banks','Earbuds','Smartwatches','Tablets','Refurbished']],
+  ['Electronics','laptop','7.8k',['Laptops','Monitors','Headphones','Speakers','Cameras','Gaming','E-readers','Accessories']],
+  ['Home & Kitchen','sofa','15.6k',['Cookware','Coffee & tea','Small appliances','Bedding','Tableware','Storage','Decor','Lighting']],
+  ['Books & Stationery','book-open','22.0k',['Fiction','Non-fiction','Kids’ books','Notebooks','Pens','Planners','Art supplies','Desk']],
+  ['Sports & Outdoors','dumbbell','5.2k',['Fitness','Running','Cycling','Camping','Yoga','Team sports','Swim','Recovery']],
+  ['Toys & Games','puzzle','3.9k',['Building sets','Board games','Puzzles','Plush','Outdoor play','Arts & crafts','STEM','Baby toys']],
+];
+const TINTS = [['var(--accent-100)','var(--accent-700)'],['var(--brand-50)','var(--brand-700)'],['var(--info-50)','var(--info-700)'],['var(--error-50)','var(--error-700)'],['var(--neutral-100)','var(--neutral-700)']];
+
+const NESTED = {
+  "Women's Fashion": ["Women's Clothing|Dresses,Tops & Blouses,T-Shirts,Knitwear,Jeans,Trousers,Skirts,Jumpsuits", "Women's Outerwear|Coats,Trench Coats,Puffer Jackets,Blazers,Leather Jackets", "Women's Footwear|Flats,Heels,Boots,Sneakers,Sandals,Slippers", "Women's Bags|Crossbody Bags,Totes,Shoulder Bags,Clutches,Backpacks", "Women's Jewelry|Earrings,Necklaces,Rings,Bracelets,Anklets", "Lingerie & Loungewear|Bras,Underwear,Sleepwear,Robes,Loungewear Sets"],
+  "Men's Fashion": ["Men's Watches|Fashion Watches,Sports Watches,Business Watches,Smart Watches", "Men's Clothing|Shirts,T-Shirts,Polo Shirts,Hoodies,Sweaters,Jeans,Pants,Socks & Hosiery", "Men's Footwear|Shoes,Boots,Sneakers,Loafers & Slip-Ons,Outdoor Shoes,Sandals,Slippers", "Men's Eyewear|Eyeglasses,Sunglasses,Fashion Glasses", "Men's Bags & Wallets|Fashion Backpacks,Business Bags,Wallets,Cardholders,Weekenders", "Men's Jewelry|Bracelets,Necklaces,Rings,Cufflinks"],
+  "Kid's Fashion": ["Baby 0–24 Months|Rompers,Bodysuits,Sleep Sacks,Baby Shoes,Bibs", "Girls' Clothing|Dresses,Leggings,Cardigans,Tops,Jackets,Skirts", "Boys' Clothing|T-Shirts,Joggers,Hoodies,Shirts,Jackets,Shorts", "Kids' Sleepwear|Pajama Sets,Nightgowns,Robes,Onesies", "Kids' Footwear|Sneakers,Rain Boots,Sandals,School Shoes,Slippers", "Kids' Accessories|Hats,Mittens,Backpacks,Hair Clips,Sunglasses"],
+  'Health & Beauty': ['Skincare|Cleansers,Serums,Moisturizers,Face Masks,Eye Care,Toners', 'Sun Care|Face SPF,Body SPF,After-Sun,Self-Tanners', 'Haircare|Shampoo,Conditioner,Hair Treatments,Styling Products,Hair Color', 'Hair Tools|Hair Dryers,Straighteners,Curling Irons,Brushes & Combs', 'Fragrance|Eau de Parfum,Eau de Toilette,Body Mists,Gift Sets', 'Wellness|Vitamins,Supplements,Sleep Aids,Massage Tools,Oral Care'],
+  'Phones & Gadgets': ['Smartphones|iPhone,Samsung Galaxy,Google Pixel,OnePlus,Refurbished Phones', 'Cases & Protection|Phone Cases,Screen Protectors,MagSafe Accessories,Phone Wallets', 'Chargers & Power|Wall Chargers,Power Banks,Cables,Wireless Chargers,Car Chargers', 'Mobile Audio|Wireless Earbuds,Headphones,Bluetooth Speakers', 'Wearables|Smartwatches,Fitness Trackers,Smart Rings,Watch Bands', 'Tablets|iPad,Android Tablets,Styluses,Tablet Keyboards'],
+  'Electronics': ['Computers|Laptops,Desktops,Monitors,Docking Stations,Mini PCs', 'Computer Accessories|Mice,Keyboards,Webcams,External Storage,USB Hubs', 'Audio|Headphones,Speakers,Turntables,Soundbars,Microphones', 'Gaming|Consoles,Controllers,Video Games,Gaming Headsets,Gaming Chairs', 'Cameras|Mirrorless Cameras,Lenses,Action Cameras,Drones,Tripods', 'Home Tech|E-Readers,Smart Home,Streaming Devices,Projectors'],
+  'Home & Kitchen': ['Cookware|Dutch Ovens,Skillets,Saucepans,Bakeware,Knife Sets', 'Coffee & Tea|Espresso Machines,Coffee Grinders,Kettles,Pour-Over,Tea Sets', 'Small Appliances|Air Fryers,Blenders,Vacuums,Toasters,Stand Mixers', 'Bedding|Duvet Sets,Sheets,Pillows,Throws,Mattress Toppers', 'Tableware|Dinner Sets,Glassware,Cutlery,Serveware,Mugs', 'Home Decor|Shelving,Lighting,Vases,Mirrors,Candles'],
+  'Books & Stationery': ['Fiction|Literary Fiction,Mystery & Thriller,Sci-Fi & Fantasy,Romance', 'Non-Fiction|Biography,History,Business,Cookbooks,Self-Help', 'Kids’ Books|Picture Books,Early Readers,Middle Grade,Young Adult', 'Notebooks|Dotted,Lined,Sketchbooks,Journals', 'Writing|Fountain Pens,Gel Pens,Pencils,Inks', 'Desk|Planners,Organizers,Desk Pads,Desk Lamps'],
+  'Sports & Outdoors': ['Fitness|Dumbbells,Kettlebells,Resistance Bands,Benches,Exercise Bikes', 'Running|Running Shoes,Apparel,GPS Watches,Hydration', 'Cycling|Helmets,Bike Lights,Bike Tools,Cycling Apparel', 'Camping|Tents,Sleeping Bags,Camp Stoves,Lanterns,Backpacks', 'Yoga|Yoga Mats,Blocks,Straps,Yoga Apparel', 'Recovery|Foam Rollers,Massage Guns,Compression Wear'],
+  'Toys & Games': ['Building Sets|LEGO,Magnetic Tiles,Wooden Blocks,Marble Runs', 'Board Games|Family Games,Strategy Games,Party Games,Cooperative Games', 'Puzzles|Jigsaw Puzzles,3D Puzzles,Brain Teasers', 'Plush Toys|Teddy Bears,Stuffed Animals,Character Plush', 'Outdoor Play|Scooters,Swings,Water Toys,Sports Sets', 'STEM Toys|Coding Kits,Science Kits,Robotics,Microscopes'],
+};
+const sellerMeta = name => {
+  const s = SELLERS.find(x => x.name === name); if (s) return s;
+  const h = [...name].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return { name, initials: name.split(/\s+/).filter(w => /[A-Za-z]/.test(w[0])).map(w => w[0]).join('').slice(0, 2).toUpperCase(), rating: (4.6 + (h % 4) / 10).toFixed(1), products: 80 + h % 400 };
+};
+
+function Countdown({ end, tone }) {
+  const [now, setNow] = React.useState(Date.now());
+  React.useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
+  const s = Math.max(0, Math.floor((end - now) / 1000));
+  const parts = [['Hrs', Math.floor(s / 3600)], ['Min', Math.floor(s % 3600 / 60)], ['Sec', s % 60]];
+  const dark = tone === 'dark', h = React.createElement;
+  return h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 } }, parts.map(([l, v]) =>
+    h('div', { key: l, style: { padding: '12px 0 10px', borderRadius: 'var(--radius-sm)', background: dark ? 'var(--on-dark-10)' : 'var(--surface-sunken)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 } },
+      h('span', { style: { fontFamily: 'var(--font-display)', fontSize: dark ? 30 : 24, fontWeight: 600, fontVariantNumeric: 'tabular-nums', lineHeight: 1, letterSpacing: '-0.02em' } }, String(v).padStart(2, '0')),
+      h('span', { style: { fontSize: 10.5, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', opacity: 0.65 } }, l))));
+}
+
+const TW = `// tailwind.config.js — every value points at a CSS variable
+theme: { extend: {
+  colors: {
+    brand:   { 50:'var(--brand-50)', /* … */ 950:'var(--brand-950)' },
+    accent:  { 100:'var(--accent-100)', 500:'var(--accent-500)', 900:'var(--accent-900)' },
+    neutral: { 0:'var(--neutral-0)', /* … */ 950:'var(--neutral-950)' },
+    success: 'var(--success-500)', warning: 'var(--warning-500)',
+    error:   'var(--error-500)',   info:    'var(--info-500)',
+    background:'var(--bg)', card:'var(--surface)', muted:'var(--surface-muted)',
+    foreground:'var(--text)', primary:{ DEFAULT:'var(--primary)', foreground:'var(--primary-fg)' },
+    ring:'var(--ring)', border:'var(--border)',
+  },
+  fontFamily: { display:['var(--font-display)'], sans:['var(--font-body)'], mono:['var(--font-mono)'] },
+  borderRadius: { sm:'var(--radius-sm)', md:'var(--radius-md)', lg:'var(--radius-lg)', xl:'var(--radius-xl)' },
+  boxShadow: { xs:'var(--shadow-xs)', sm:'var(--shadow-sm)', md:'var(--shadow-md)', lg:'var(--shadow-lg)' },
+  spacing: { 1:'8px', 1.5:'12px', 2:'16px', 3:'24px', 4:'32px', 6:'48px', 8:'64px' },
+}}`;
+
+
+const MEN_META = {
+  'Quilted Leather Mini Backpack': ['Bags', 'Atelier Nomad', 'Backpacks'],
+  'Gold Initial Heart Pendant': ['Jewelry', 'Luna Rae', 'Necklaces'],
+  'Sterling Initial Heart Pendant': ['Jewelry', 'Luna Rae', 'Necklaces'],
+  'Canvas & Leather Tote Bag': ['Bags', 'Atelier Nomad', 'Totes'],
+  'Pavé Zircon Stacking Ring': ['Jewelry', 'Solstice Fine', 'Rings'],
+  'Rose Gold Bypass Ring': ['Jewelry', 'Solstice Fine', 'Rings'],
+  'Butterfly Nose Stud, 14k Rose Gold': ['Jewelry', 'Fable & Flint', 'Body jewelry'],
+  'Black Titanium Nose Ring': ['Jewelry', 'Fable & Flint', 'Body jewelry'],
+  'Crystal Tennis Bracelet': ['Jewelry', 'Solstice Fine', 'Bracelets'],
+  'Moissanite Solitaire Pendant': ['Jewelry', 'Solstice Fine', 'Necklaces'],
+  'Turquoise Drop Necklace': ['Jewelry', 'Luna Rae', 'Necklaces'],
+  'Pavé Huggie Hoop Earrings': ['Jewelry', 'Luna Rae', 'Earrings'],
+  'U-Shaped Crystal Earrings': ['Jewelry', 'Fable & Flint', 'Earrings'],
+  'Velvet Travel Jewelry Case': ['Accessories', 'Atelier Nomad', 'Jewelry storage'],
+  'Walnut Jewelry Box, 3 Drawer': ['Accessories', 'Atelier Nomad', 'Jewelry storage'],
+  'Knot Moissanite Pendant': ['Jewelry', 'Solstice Fine', 'Necklaces'],
+  'Gold Vermeil Hoop Earrings': ['Jewelry', 'Luna Rae', 'Earrings'],
+  'Leather Crossbody Saddle Bag': ['Bags', 'Cordova Leather', 'Crossbody'],
+  'Waxed Canvas Weekender Bag': ['Bags', 'Atelier Nomad', 'Travel'],
+  'MagSafe Leather Wallet': ['Accessories', 'Cordova Leather', 'Wallets'],
+  'Leather Chelsea Boots': ['Footwear', 'Cordova Leather', 'Boots'],
+  'Burnished Leather Penny Loafers': ['Footwear', 'Cordova Leather', 'Loafers'],
+};
+const RANK = Object.keys(MEN_META);
+const MEN = PRODUCTS.filter(p => MEN_META[p.name]).map(p => ({ ...p, type: MEN_META[p.name][0], brand: MEN_META[p.name][1], sub: MEN_META[p.name][2], rank: RANK.indexOf(p.name), reviewsNum: p.reviewsN }));
+const TYPES = ['Jewelry', 'Bags', 'Accessories', 'Footwear'];
+const STORE_ICONS = { Jewelry: 'gem', Bags: 'shopping-bag', Accessories: 'key-round', Footwear: 'footprints' };
+const PMAX = 500;
+const SORTS = [['rec', 'Recommended'], ['new', 'Newest'], ['low', 'Price: low to high'], ['high', 'Price: high to low'], ['rating', 'Top rated'], ['reviews', 'Most reviewed']];
+const QUICK = [['all', 'All products'], ['sale', 'On sale'], ['top', 'Rated 4.7★ +'], ['under', 'Under $100']];
+const CAT_TINTS = [['var(--accent-100)','var(--accent-700)'],['var(--brand-50)','var(--brand-700)'],['var(--info-50)','var(--info-700)'],['var(--error-50)','var(--error-700)'],['var(--neutral-100)','var(--neutral-700)']];
+const uniq = a => Array.from(new Set(a));
+
+const STORES = [
+  ['Atelier Nomad', 'AN', 'Beauty of exquisite craftsmanship', 'Santa Fe, NM', [0, 1], 4.8, 2140, 312, true, 'accent', ['Luna Rae', 'Solstice Fine', 'Cordova Leather', 'Fable & Flint'], 2019, 'Vendor%20Store.dc.html'],
+  ['Pixel Harbor', 'PH', 'The newest phones, authorized and warrantied', 'San Jose, CA', [4, 5], 4.8, 2400, 186, true, 'info', ['Apple', 'Samsung', 'Google', 'Garmin'], 2021],
+  ['Northwind Audio', 'NA', 'Hear every detail', 'Portland, OR', [5, 4], 4.9, 2100, 186, true, 'brand', ['Sony', 'Apple', 'Bose'], 2018],
+  ['Maison Lune', 'ML', 'Slow fashion, made to last', 'Brooklyn, NY', [0], 4.8, 1400, 312, true, 'error', ['Maison Lune', 'Vince'], 2020],
+  ['Kettle & Co.', 'K&', 'Cookware for the everyday cook', 'Austin, TX', [6], 4.9, 3300, 428, true, 'accent', ['Le Creuset', 'Breville', 'Ninja'], 2017],
+  ['Little Sprout', 'LS', 'Organic cotton for little ones', 'Denver, CO', [2, 9], 4.8, 980, 154, false, 'success', ['Little Sprout', 'Hanna Andersson'], 2022],
+  ['Verde Botanics', 'VB', 'Clinical skincare, clean formulas', 'Portland, OR', [3], 4.7, 3810, 211, true, 'success', ['CeraVe', 'The Ordinary', 'La Roche-Posay'], 2019],
+  ['Urban Thread', 'UT', 'Everyday essentials, better made', 'Chicago, IL', [1, 0], 4.6, 1720, 268, true, 'neutral', ['J.Crew', 'Levi’s', 'Uniqlo'], 2020],
+  ['Hour & Hand', 'H&', 'Watches and accessories, curated', 'Boston, MA', [1], 4.8, 2950, 94, false, 'neutral', ['Seiko', 'Casio', 'Ray-Ban', 'Allen Edmonds'], 2021],
+  ['Volt Supply', 'VS', 'Power, chargers and smart home', 'Seattle, WA', [5, 4, 6], 4.7, 4120, 362, true, 'info', ['Anker', 'Logitech', 'Dyson', 'LG'], 2018],
+  ['Copperline Home', 'CH', 'Linen, oak and stoneware', 'Asheville, NC', [6], 4.6, 760, 143, true, 'brand', ['Copperline', 'Parachute'], 2023],
+  ['Stride Supply', 'SS', 'Step into your next run', 'Boulder, CO', [8, 1], 4.7, 1980, 205, true, 'error', ['Nike', 'Hoka', 'Garmin'], 2022],
+].map(([name, initials, tagline, city, cats, rating, reviews, products, open, tone, brands, since, href], i) => ({ i, name, initials, tagline, city, cats, rating, reviews, products, open, tone, brands, since, href: href || '#' }));
+const TONES = { accent: ['var(--accent-50)', 'var(--accent-100)', 'var(--accent-900)'], info: ['var(--info-50)', 'var(--neutral-50)', 'var(--info-700)'], brand: ['var(--brand-50)', 'var(--brand-100)', 'var(--brand-800)'], error: ['var(--error-50)', 'var(--neutral-50)', 'var(--error-700)'], success: ['var(--success-50)', 'var(--neutral-50)', 'var(--success-700)'], neutral: ['var(--neutral-100)', 'var(--neutral-50)', 'var(--neutral-800)'] };
+
+const NAV = [['profile', 'Profile info', 'user-round'], ['orders', 'My orders', 'package'], ['restock', 'Restock requests', 'bell-ring'], ['wishlist', 'Wishlist', 'heart'], ['wallet', 'My wallet', 'wallet'], ['loyalty', 'Loyalty points', 'award'], ['inbox', 'Inbox', 'inbox'], ['address', 'My addresses', 'map-pin'], ['support', 'Support tickets', 'life-buoy'], ['refer', 'Refer & earn', 'gift'], ['coupons', 'Coupons', 'ticket-percent'], ['track', 'Track order', 'truck']];
+const SUBS = { profile: 'Your name, contact details and password', orders: 'Every order is split by seller — track each package on its own', address: 'Where sellers ship your orders', track: 'Follow a package from any seller' };
+const GENERIC = {
+  restock: ['bell-ring', 'No restock requests', 'Tap “Notify me” on any sold-out product and we’ll email you the moment the seller restocks it.', 'Browse products', 'Category%20Page.dc.html'],
+  wishlist: ['heart', 'Your wishlist is empty', 'Save products from any seller with the heart icon — we’ll let you know when they go on sale.', 'Discover products', 'Home.dc.html'],
+  wallet: ['wallet', 'Wallet balance: $0.00', 'Refunds and store credit land here and are applied automatically at checkout, across every seller.', 'View order history', '#'],
+  loyalty: ['award', 'You have 1,240 points', 'Earn 1 point for every $1 you spend with any seller. 1,000 points = $10 off your next order.', 'Start shopping', 'Home.dc.html'],
+  inbox: ['inbox', 'No conversations yet', 'Answers from Stoa Assist and delivery updates from your sellers will show up here.', 'Ask Stoa Assist', '#'],
+  support: ['life-buoy', 'No open tickets', 'Most questions are answered instantly by Stoa Assist. If it can’t help, it opens a ticket for you.', 'Ask Stoa Assist', '#'],
+  refer: ['gift', 'Give $10, get $10', 'Share your invite link. When a friend places their first order with any seller, you both get $10 in Stoa credit.', 'Copy invite link', '#'],
+  coupons: ['ticket-percent', 'No coupons right now', 'Seller and Stoa-wide coupons you collect appear here and apply automatically at checkout.', 'See today’s deals', 'Home.dc.html'],
+};
+const ORDERS = [
+  { id: '#100196', date: 'Dec 9, 2026', total: '$591.20', pay: 'Visa •••• 4242', subs: [['Little Sprout', 'Organic Cotton Romper Set, Dino Print Pajama Set ×2', '$76.00', 'Processing'], ['Pixel Harbor', 'Garmin Venu 3 Smartwatch', '$399.00', 'Confirmed'], ['Verde Botanics', 'CeraVe Hydrating Facial Cleanser', '$21.99', 'Confirmed']] },
+  { id: '#100142', date: 'Nov 24, 2026', total: '$375.84', pay: 'Apple Pay', subs: [['Northwind Audio', 'Sony WH-1000XM5 Wireless Headphones', '$348.00', 'Shipped']] },
+  { id: '#100118', date: 'Nov 11, 2026', total: '$232.50', pay: 'Visa •••• 4242', subs: [['Atelier Nomad', 'Pavé Huggie Hoop Earrings, Crystal Tennis Bracelet', '$190.00', 'Delivered'], ['Urban Thread', 'Linen Short-Sleeve Camp Shirt', '$52.99', 'Delivered']] },
+  { id: '#100087', date: 'Oct 30, 2026', total: '$96.12', pay: 'Klarna', subs: [['Maison Lune', 'Linen Wrap Midi Dress', '$89.00', 'Cancelled']] },
+  { id: '#100051', date: 'Oct 2, 2026', total: '$128.52', pay: 'Google Pay', subs: [['Kettle & Co.', 'Ninja Air Fryer Max XL, 5.5 qt', '$119.00', 'Refunded']] },
+];
+const OSTAT = { Processing: ['var(--info-50)', 'var(--info-700)', 'Track', 'package-search'], Confirmed: ['var(--primary-subtle)', 'var(--primary)', 'Track', 'package-search'], Shipped: ['var(--warning-50)', 'var(--warning-700)', 'Track', 'truck'], Delivered: ['var(--success-50)', 'var(--success-700)', 'Review', 'star'], Cancelled: ['var(--error-50)', 'var(--error-700)', 'Buy again', 'rotate-ccw'], Refunded: ['var(--neutral-100)', 'var(--neutral-700)', 'Buy again', 'rotate-ccw'] };
+const OGROUP = { active: ['Processing', 'Confirmed', 'Shipped'], delivered: ['Delivered'], closed: ['Cancelled', 'Refunded'] };
+
+const WISH_META = { 'Garmin Venu 3 Smartwatch': ['Garmin', 'In stock', 0], 'Pavé Huggie Hoop Earrings': ['Luna Rae', 'Only 3 left', 0], 'Sony WH-1000XM5 Wireless Headphones': ['Sony', 'In stock', 51], 'Le Creuset 5.5 qt Dutch Oven': ['Le Creuset', 'Out of stock', 0], 'Leather Chelsea Boots': ['Blundstone', 'In stock', 0], 'Mulberry Silk Pillowcase, 22 Momme': ['Slip', 'In stock', 12] };
+const WISH_IDS = Object.keys(WISH_META).map(n => PRODUCTS.findIndex(p => p.name === n)).filter(i => i >= 0);
+const HEART_FILL = 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/></svg>") + '") center/contain no-repeat';
+const wishInit = () => { try { const w = JSON.parse(localStorage.getItem('stoa-wish-v1') || 'null'); if (w && typeof w === 'object') return w; } catch (e) {} const o = {}; WISH_IDS.forEach((id, i) => { o[id] = Date.now() - i * 864e5; }); return o; };
+
+class Component extends DCLogic {
+  state = {
+    view: 'page', w: typeof window !== 'undefined' ? window.innerWidth : 1440,
+    wish: wishInit(), cartItems: [{ id: 36, qty: 1 }, { id: 40, qty: 2 }, { id: 43, qty: 1 }, { id: 12, qty: 1 }], cartOpen: false, bump: false, toast: null,
+    quick: null, quickImg: 0, quickQty: 1, copied: false,
+    query: '', focused: false, scope: null, scopeOpen: false, hoverScope: null, email: '', subscribed: false, emailError: false,
+    inQuery: '', inFocused: false, hoverCat: null, megaOpen: false, sort: 'rec', quickF: 'all', type: 'all', pmin: 0, pmax: PMAX, dmin: '0', dmax: String(PMAX),
+    brands: {}, sellers: {}, brandQ: '', sellerQ: '', sq: '', sqFocus: false, panel: 'wishlist', wSort: 'recent', notify: {}, oTab: 'all', menu: false, showPw: false, saving: false, savedAt: 0, ftried: false, avatarUrl: '', trackId: '', prof: { first: 'Maya', last: 'Chen', code: '+1', phone: '(718) 555-0136', email: 'maya.chen@fastmail.com', pw: '', pw2: '' }, profSaved: { first: 'Maya', last: 'Chen', code: '+1', phone: '(718) 555-0136', email: 'maya.chen@fastmail.com', pw: '', pw2: '' }, sSort: 'rec', sShow: 'all', sCat: null, sBrands: {}, sBrandQ: '', openCat: 0, sub: null, following: false, storeCopied: false, filtersOpen: false, override: null,
+  };
+  embedded = typeof location !== 'undefined' && new URLSearchParams(location.search).get('view') === 'page';
+  trackRef = React.createRef();
+
+  componentDidMount() {
+    try { const pp = new URLSearchParams(location.search).get('panel'); if (pp && NAV.some(n => n[0] === pp)) this.setState({ panel: pp }); } catch (e) {}
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this.onResize);
+    this.onKey = e => { if (e.key === 'Escape') this.setState({ quick: null, cartOpen: false, scopeOpen: false, filtersOpen: false, megaOpen: false, hoverCat: null }); };
+    window.addEventListener('keydown', this.onKey);
+    try { const c = JSON.parse(localStorage.getItem('stoa-cart-v1') || 'null'); if (Array.isArray(c)) this.setState({ cartItems: c }); } catch (e) {}
+    try { const v = localStorage.getItem('stoa-wishlist-view'); if (v && !this.embedded) this.setState({ view: v }); } catch (e) {}
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); this.endDrag && this.endDrag(); clearTimeout(this.ct); clearTimeout(this.tt); clearTimeout(this.bt); clearTimeout(this.rt); clearTimeout(this.cpt); clearTimeout(this.mt); }
+
+  componentDidUpdate(pp, ps) { if (ps.wish !== this.state.wish) { try { localStorage.setItem('stoa-wish-v1', JSON.stringify(this.state.wish)); } catch (e) {} } if (ps.cartItems !== this.state.cartItems) { try { localStorage.setItem('stoa-cart-v1', JSON.stringify(this.state.cartItems)); } catch (e) {} } }
+
+  setQty(id, d) {
+    this.setState(s => ({ cartItems: s.cartItems.map(x => x.id === id ? { ...x, qty: x.qty + d } : x).filter(x => x.qty > 0) }));
+  }
+  addCart(p, qty = 1) {
+    this.setState(s => {
+      const ex = s.cartItems.find(x => x.id === p.id);
+      return { cartItems: ex ? s.cartItems.map(x => x.id === p.id ? { ...x, qty: x.qty + qty } : x) : [...s.cartItems, { id: p.id, qty }], bump: true, toast: p.name };
+    });
+    clearTimeout(this.tt); clearTimeout(this.bt);
+    this.bt = setTimeout(() => this.setState({ bump: false }), 250);
+    this.tt = setTimeout(() => this.setState({ toast: null }), 2600);
+  }
+
+  setPrice(a, b) { this.setState({ pmin: a, pmax: b, dmin: String(a), dmax: String(b) }); }
+  trackDown(e) {
+    const el = this.trackRef.current; if (!el) return;
+    const val = x => { const r = el.getBoundingClientRect(); return Math.round(Math.min(1, Math.max(0, (x - r.left) / r.width)) * PMAX / 5) * 5; };
+    const v0 = val(e.clientX), { pmin, pmax } = this.state;
+    const which = Math.abs(v0 - pmin) <= Math.abs(v0 - pmax) && !(v0 > pmax) ? 'min' : 'max';
+    const upd = v => { const s = this.state; if (which === 'min') this.setPrice(Math.min(v, s.pmax - 5), s.pmax); else this.setPrice(s.pmin, Math.max(v, s.pmin + 5)); };
+    upd(v0);
+    const move = ev => upd(val(ev.clientX));
+    const up = () => this.endDrag();
+    this.endDrag = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); this.endDrag = null; };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+  }
+  applyPrice() {
+    let a = parseInt(this.state.dmin, 10), b = parseInt(this.state.dmax, 10);
+    if (isNaN(a)) a = 0; if (isNaN(b)) b = PMAX;
+    a = Math.max(0, Math.min(a, PMAX)); b = Math.max(0, Math.min(b, PMAX)); if (a > b) { const t = a; a = b; b = t; }
+    this.setPrice(a, b);
+  }
+  clearAll() { this.setState({ sub: null, type: 'all', quickF: 'all', brands: {}, sellers: {}, inQuery: '', pmin: 0, pmax: PMAX, dmin: '0', dmax: String(PMAX) }); }
+
+  renderVals() {
+    const st = this.state, { w } = st;
+    const urlState = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('state') : null;
+    const pageState = st.override || urlState || (this.props.pageState ?? 'live');
+    const ratio = '4 / 5';
+    const loading = pageState === 'loading';
+    const isMobile = w < 768, isNarrow = w < 1100, isWide = w >= 860;
+    const view = this.embedded ? 'page' : st.view;
+    const q = st.query.trim().toLowerCase();
+    const results = q ? PRODUCTS.filter(p => (p.name + ' ' + p.seller).toLowerCase().includes(q)).slice(0, 5) : [];
+    const cItems = st.cartItems.map(it => ({ ...it, p: PRODUCTS[it.id] }));
+    const subtotal = cItems.reduce((a, x) => a + x.p.price * x.qty, 0);
+    const cCount = cItems.reduce((a, x) => a + x.qty, 0);
+    const nSellers = new Set(cItems.map(x => x.p.seller)).size;
+    const FREE = 50, remaining = Math.max(0, FREE - subtotal);
+    const qp = st.quick != null ? PRODUCTS[st.quick] : null;
+    const VIEWS = ['front', 'side', 'detail', 'in use'];
+    const eta = new Date(Date.now() + 3 * 864e5).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+
+    const hc = st.hoverCat != null ? CATS[st.hoverCat] : null;
+    const iq = st.inQuery.trim().toLowerCase();
+    const selB = Object.keys(st.brands).filter(k => st.brands[k]);
+    const selS = Object.keys(st.sellers).filter(k => st.sellers[k]);
+    let list = MEN.filter(p =>
+      (st.type === 'all' || p.type === st.type) && (!st.sub || p.sub === st.sub) && p.price >= st.pmin && p.price <= st.pmax &&
+      (!selB.length || selB.includes(p.brand)) && (!selS.length || selS.includes(p.seller)) &&
+      (!iq || (p.name + ' ' + p.seller + ' ' + p.brand).toLowerCase().includes(iq)) &&
+      (st.quickF === 'all' || (st.quickF === 'sale' && p.compare) || (st.quickF === 'top' && parseFloat(p.rating) >= 4.7) || (st.quickF === 'under' && p.price < 100)));
+    const cmp = { rec: (a, b) => a.rank - b.rank, new: (a, b) => b.id - a.id, low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price, rating: (a, b) => b.rating - a.rating || b.reviewsNum - a.reviewsNum, reviews: (a, b) => b.reviewsNum - a.reviewsNum }[st.sort];
+    list = list.slice().sort(cmp);
+    if (pageState === 'empty') list = [];
+    const nSel = new Set(list.map(p => p.seller)).size;
+
+    const chips = [];
+    if (st.type !== 'all') chips.push({ label: st.type, onRemove: () => this.setState({ type: 'all', sub: null }) });
+    if (st.sub) chips.push({ label: st.sub, onRemove: () => this.setState({ sub: null }) });
+    if (st.pmin > 0 || st.pmax < PMAX) chips.push({ label: '$' + st.pmin + ' – $' + st.pmax, onRemove: () => this.setPrice(0, PMAX) });
+    if (st.quickF !== 'all') chips.push({ label: QUICK.find(x => x[0] === st.quickF)[1], onRemove: () => this.setState({ quickF: 'all' }) });
+    selB.forEach(b => chips.push({ label: b, onRemove: () => this.setState(s => ({ brands: { ...s.brands, [b]: false } })) }));
+    selS.forEach(s0 => chips.push({ label: 'Sold by ' + s0, onRemove: () => this.setState(s => ({ sellers: { ...s.sellers, [s0]: false } })) }));
+    if (iq) chips.push({ label: '“' + st.inQuery.trim() + '”', onRemove: () => this.setState({ inQuery: '' }) });
+
+    const card = p => ({ ...p, ratio, loading: false, wished: !!st.wish[p.id],
+      onWish: () => this.setState(s => ({ wish: { ...s.wish, [p.id]: !s.wish[p.id] } })),
+      onAdd: () => this.addCart(p),
+      onQuick: () => this.setState({ quick: p.id, quickImg: 0, quickQty: 1, cartOpen: false }) });
+    const items = loading ? Array.from({ length: 8 }, (_, i) => ({ id: 'sk' + i, ratio, loading: true })) : list.map(card);
+    const chk = on => ({ on: on ? 'true' : 'false', boxBg: on ? 'var(--primary)' : 'var(--surface)', boxRing: on ? 'var(--primary)' : 'var(--neutral-300)', checkOp: on ? 1 : 0, weight: on ? 600 : 400 });
+    const bq = st.brandQ.trim().toLowerCase(), sq = st.sellerQ.trim().toLowerCase();
+    const brandList = uniq(MEN.map(p => p.brand)).sort().filter(b => !bq || b.toLowerCase().includes(bq)).map(b => ({ name: b, count: MEN.filter(p => p.brand === b).length, ...chk(!!st.brands[b]), onClick: () => this.setState(s => ({ brands: { ...s.brands, [b]: !s.brands[b] } })) }));
+    const sellerList = uniq(MEN.map(p => p.seller)).filter(s => !sq || s.toLowerCase().includes(sq)).map(s => ({ ...sellerMeta(s), name: s, count: MEN.filter(p => p.seller === s).length, ...chk(!!st.sellers[s]), onClick: () => this.setState(x => ({ sellers: { ...x.sellers, [s]: !x.sellers[s] } })) })).sort((a, b) => b.count - a.count);
+
+    const cats = TYPES.map((t, i) => {
+      const open = st.openCat === i, on = st.type === t;
+      const subs = uniq(MEN.filter(p => p.type === t).map(p => p.sub)).map(sb => ({ name: sb, count: MEN.filter(p => p.sub === sb).length,
+        bg: st.sub === sb ? 'var(--primary-subtle)' : 'transparent', fg: st.sub === sb ? 'var(--primary)' : 'var(--text-muted)', weight: st.sub === sb ? 600 : 400,
+        onClick: () => this.setState(s0 => s0.sub === sb ? { sub: null } : { sub: sb, type: t }) }));
+      return { name: t, mask: LU(STORE_ICONS[t]), tint: CAT_TINTS[i % 5][0], ink: CAT_TINTS[i % 5][1], open, subs, rot: open ? '90deg' : '0deg',
+        bg: on ? 'var(--primary-subtle)' : 'transparent', fg: on ? 'var(--primary)' : 'var(--text)', weight: on ? 600 : 500,
+        onToggle: () => this.setState(s0 => ({ openCat: s0.openCat === i ? null : i })) };
+    });
+    const side = isNarrow
+      ? { sidePos: 'fixed', sideZ: 60, sideW: 'min(380px, 92vw)', sideMaxH: '100vh', sideDisplay: st.filtersOpen ? 'flex' : 'none', sideRadius: '0 var(--radius-xl) var(--radius-xl) 0', sideShadow: 'var(--shadow-xl)', sideAnim: 'stoa-rise var(--dur) var(--ease)' }
+      : { sidePos: 'relative', sideZ: 1, sideW: 'auto', sideMaxH: 'none', sideDisplay: 'flex', sideRadius: 'var(--radius-xl)', sideShadow: 'var(--shadow-xs)', sideAnim: 'none' };
+    const emptyByFilter = pageState !== 'empty';
+
+    return {
+      isMobile, isNarrow, isWide, starMask: STAR,
+      showPage: view === 'page', showMobile: view === 'mobile', showSwitcher: !this.embedded,
+      views: [['home', 'Home page'], ['cat', 'Category page'], ['page', 'Wishlist'], ['mobile', 'Mobile'], ['system', 'Design system']].map(([k, l]) => ({ label: l,
+        bg: view === k ? 'var(--neutral-0)' : 'transparent', fg: view === k ? 'var(--text)' : 'var(--neutral-300)',
+        onClick: () => { if (k === 'home') { location.href = 'Home.dc.html'; return; } if (k === 'cat') { location.href = 'Category%20Page.dc.html'; return; } if (k === 'system') { location.href = 'Design%20System.dc.html'; return; } this.setState({ view: k }); try { localStorage.setItem('stoa-wishlist-view', k); } catch (e) {} window.scrollTo(0, 0); } })),
+      pagePadBottom: isMobile && view === 'page' ? '68px' : '0',
+      scopeHasFly: st.scopeOpen && st.hoverScope != null,
+      scopeFly: st.hoverScope != null ? (() => { const c = CATS[st.hoverScope], idx = st.hoverScope;
+        const pick = term => { this.setState({ scope: idx, scopeOpen: false, hoverScope: null, query: term || '', focused: !!term }); };
+        return { name: c[0], mask: LU(c[1]), count: c[2], onAll: () => pick(''),
+          groups: NESTED[c[0]].map(g => { const [name, rest] = g.split('|'); return { name, onPick: () => pick(name), items: rest.split(',').map(s => ({ name: s, onPick: () => pick(s) })) }; }) }; })() : { groups: [] },
+      scopeOpen: st.scopeOpen, scopeExpanded: st.scopeOpen ? 'true' : 'false', scopeRot: st.scopeOpen ? '180deg' : '0deg',
+      scopeLabel: st.scope == null ? 'All categories' : CATS[st.scope][0], scopeFg: st.scope == null ? 'var(--text-muted)' : 'var(--primary)', scopeWeight: st.scope == null ? 500 : 600,
+      searchPh: st.scope == null ? 'Search 2.4M products from 12,400 sellers' : 'Search in ' + CATS[st.scope][0],
+      openScope: () => { clearTimeout(this.sct); this.setState({ scopeOpen: true }); },
+      closeScopeSoon: () => { clearTimeout(this.sct); this.sct = setTimeout(() => this.setState({ scopeOpen: false, hoverScope: null }), 200); },
+      toggleScope: () => this.setState(s => ({ scopeOpen: !s.scopeOpen })),
+      scopeOpts: [['All categories', 'layout-grid', '2.4M', null]].concat(CATS.map((c, i) => [c[0], c[1], c[2], i])).map(([name, icon, count, idx], k) => {
+        const sel = st.scope === idx, T = [['var(--neutral-100)','var(--neutral-700)'],['var(--accent-100)','var(--accent-700)'],['var(--brand-50)','var(--brand-700)'],['var(--info-50)','var(--info-700)'],['var(--error-50)','var(--error-700)']][k % 5];
+        return { name, count, mask: LU(icon), tint: T[0], ink: T[1], sel: sel ? 'true' : 'false', checkOp: sel ? 1 : 0,
+          bg: sel || (idx != null && st.hoverScope === idx) ? 'var(--primary-subtle)' : 'transparent', fg: sel || (idx != null && st.hoverScope === idx) ? 'var(--primary)' : 'var(--text)', weight: sel ? 600 : 500,
+          chevOp: idx == null ? 0 : 1, onHover: () => this.setState({ hoverScope: idx }),
+          onPick: () => this.setState({ scope: idx, scopeOpen: false, hoverScope: null }) };
+      }),
+      searchFlex: isMobile ? '1 1 100%' : '1 1 360px', searchOrder: isMobile ? 3 : 1,
+      searchRing: st.focused ? '0 0 0 2px var(--ring)' : 'none',
+      query: st.query, onQuery: e => this.setState({ query: e.target.value }),
+      onSearchFocus: () => this.setState({ focused: true }), onSearchBlur: () => setTimeout(() => this.setState({ focused: false }), 120),
+      searchOpen: st.focused && !!q, hasResults: results.length > 0, noResults: !!q && results.length === 0,
+      results: results.map(p => ({ ...p, onPick: () => this.setState({ query: p.name, focused: false }) })),
+      wishCount: Object.values(st.wish).filter(Boolean).length,
+      cartCount: cCount, cartTotal: money(subtotal, true), cartBump: st.bump ? 1.3 : 1,
+      cartOpen: st.cartOpen, cartHasItems: cItems.length > 0, cartEmpty: cItems.length === 0,
+      cartSub: `${cCount} item${cCount === 1 ? '' : 's'} from ${nSellers} seller${nSellers === 1 ? '' : 's'}`,
+      cartLines: cItems.map(x => ({ name: x.p.name, seller: x.p.seller, qty: x.qty,
+        lineStr: money(x.p.price * x.qty, true), unitStr: x.qty > 1 ? money(x.p.price, true) + ' each' : '',
+        minusMask: LU(x.qty > 1 ? 'minus' : 'trash-2'), minusColor: x.qty > 1 ? 'var(--text)' : 'var(--error-500)',
+        onMinus: () => this.setQty(x.id, -1), onPlus: () => this.setQty(x.id, 1) })),
+      freeLead: remaining > 0 ? money(remaining, true) : 'Free delivery', freeText: remaining > 0 ? ' away from free delivery' : ' unlocked on this order',
+      freePct: Math.min(100, subtotal / FREE * 100) + '%',
+      openCart: () => { if (isMobile) return; clearTimeout(this.ct); this.setState({ cartOpen: true }); },
+      closeCartSoon: () => { if (isMobile) return; clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ cartOpen: false }), 180); },
+      toggleCart: () => this.setState(s => ({ cartOpen: !s.cartOpen })), closeCart: () => this.setState({ cartOpen: false }),
+      quickOpen: !!qp, qv: qp || {}, qvHasDiscount: !!(qp && qp.compare), qvPriceColor: qp && qp.compare ? 'var(--primary)' : 'var(--text)',
+      qvSave: qp && qp.compare ? 'You save ' + money(qp.compare - qp.price) : '',
+      qvSeller: qp ? sellerMeta(qp.seller) : {},
+      qvDesc: qp ? `Sold and shipped by ${qp.seller}, a Stoa-verified seller. Brand-new and covered by the manufacturer’s warranty — packed with care and dispatched within one business day.` : '',
+      qvImgLabel: qp ? `${qp.imgLabel} · ${VIEWS[st.quickImg]}` : '',
+      qvThumbs: VIEWS.map((v, i) => ({ ring: i === st.quickImg ? '0 0 0 2px var(--primary)' : 'none', opacity: i === st.quickImg ? 1 : 0.7, onClick: () => this.setState({ quickImg: i }) })),
+      qvCols: isMobile ? 'minmax(0,1fr)' : 'minmax(0,1.05fr) minmax(0,1fr)', qvPad: isMobile ? 'var(--space-2)' : 'var(--space-4)',
+      qvQty: st.quickQty, qvLineTotal: qp ? money(qp.price * st.quickQty) : '',
+      qvMinus: () => this.setState(s => ({ quickQty: Math.max(1, s.quickQty - 1) })), qvPlus: () => this.setState(s => ({ quickQty: s.quickQty + 1 })),
+      qvAdd: () => { this.addCart(qp, st.quickQty); this.setState({ quick: null }); },
+      qvWish: () => this.setState(s => ({ wish: { ...s.wish, [s.quick]: !s.wish[s.quick] } })),
+      qvWishColor: qp && st.wish[st.quick] ? 'var(--error-500)' : 'var(--text)',
+      qvPerks: [['truck', 'Free delivery', `by ${eta} on orders over $50`], ['rotate-ccw', '30-day returns', 'handled by Stoa, not the seller'], ['shield-check', 'Buyer protection', 'on every order']].map(([ic, title, body]) => ({ mask: LU(ic), title, body })),
+      closeQuick: () => this.setState({ quick: null }),
+      toggleMega: () => this.setState(s => ({ megaOpen: !s.megaOpen, hoverCat: null })),
+      openMega: () => { if (!isWide) return; clearTimeout(this.mt); this.setState({ megaOpen: true }); },
+      closeMegaSoon: () => { clearTimeout(this.mt); this.mt = setTimeout(() => this.setState({ megaOpen: false, hoverCat: null }), 160); },
+      megaOpen: st.megaOpen, megaRot: st.megaOpen ? '180deg' : '0deg', megaBtnBg: st.megaOpen ? 'var(--brand-100)' : 'var(--primary-subtle)',
+      megaCats: CATS.map((c, i) => ({ name: c[0], mask: LU(c[1]), bg: st.hoverCat === i ? 'var(--primary-subtle)' : 'transparent', fg: st.hoverCat === i ? 'var(--primary)' : 'var(--text)', onEnter: () => this.setState({ hoverCat: i }) })),
+      clearCat: () => this.setState({ hoverCat: null }),
+      hasFlyout: !!hc, flyout: hc ? { name: hc[0], mask: LU(hc[1]), count: hc[2], sellers: SELLERS.slice(0, 3), groups: NESTED[hc[0]].map((g, gi) => { const [name, rest] = g.split('|'); return { name, items: rest.split(','), divider: gi % 4 === 0 ? 'none' : 'inset 1px 0 0 var(--border)' }; }) } : { groups: [], sellers: [] },
+
+      qvOrders: qp ? kfmt(qp.reviewsN * 3 + 41) : '', qvWishCount: qp ? Math.round(qp.reviewsN * 0.18) + (st.wish[st.quick] ? 1 : 0) : 0,
+      qvWishMask: `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z' " + (qp && st.wish[st.quick] ? "" : "fill='none' stroke='black' stroke-width='2'") + "/></svg>")}") center/contain no-repeat`,
+      qvShare: () => { try { navigator.clipboard && navigator.clipboard.writeText(location.href.split('?')[0] + '#product-' + st.quick); } catch (e) {} this.setState({ copied: true }); clearTimeout(this.cpt); this.cpt = setTimeout(() => this.setState({ copied: false }), 1600); },
+      qvShareMask: LU(st.copied ? 'check' : 'share-2'), qvShareColor: st.copied ? 'var(--success-700)' : 'var(--text)', qvShareTitle: st.copied ? 'Link copied' : 'Copy link',
+      qvBuy: () => { this.addCart(qp, st.quickQty); this.setState({ quick: null, cartOpen: true }); },
+
+      footerCols: isMobile ? '1fr' : isNarrow ? '1fr 1fr' : '1.3fr 0.8fr 0.9fr 1.4fr',
+      quickLinks: ['Flash deals', 'Featured products', 'Latest products', 'Best selling', 'Top rated', 'Track an order'],
+      policyLinks: ['About Stoa', 'Sell on Stoa', 'Terms & conditions', 'Privacy policy', 'Refund policy', 'Shipping policy'],
+      socials: ['instagram', 'facebook', 'youtube', 'twitter', 'linkedin'].map(LU),
+      email: st.email, onEmail: e => this.setState({ email: e.target.value, emailError: false }),
+      subscribe: () => /^\S+@\S+\.\S+$/.test(st.email) ? this.setState({ subscribed: true }) : this.setState({ emailError: true }),
+      notSubscribed: !st.subscribed, subscribed: st.subscribed, emailError: st.emailError,
+      tabbar: [['house', 'Home'], ['layout-grid', 'Categories', true], ['heart', 'Wishlist'], ['shopping-bag', 'Cart'], ['user', 'Account']].map(([ic, label, on]) => ({ mask: LU(ic), label, fg: on ? 'var(--primary)' : 'var(--text-muted)' })),
+      hasToast: !!st.toast, toast: st.toast, toastRight: isMobile ? '16px' : '24px', toastBottom: isMobile ? '84px' : '24px',
+
+      infoCards: [['building-2', 'About us', 'Who we are and how Stoa works'], ['bot', 'Ask Stoa Assist', 'AI support, 24/7 — orders, returns, sellers'], ['circle-help', 'FAQ', 'Answers on payments, delivery and refunds'], ['newspaper', 'Journal', 'Seller stories and buying guides']].map(([i2, title, body]) => ({ mask: LU(i2), title, body })),
+      // page
+      cardPad: isMobile ? 'var(--space-2)' : 'var(--space-3) var(--space-4)',
+      ctrlFlex: isMobile ? '1 1 100%' : '0 1 auto', searchMax: isMobile ? '100%' : '340px',
+      inQuery: st.inQuery, onInQuery: e => this.setState({ inQuery: e.target.value }),
+      onInFocus: () => this.setState({ inFocused: true }), onInBlur: () => this.setState({ inFocused: false }),
+      inRing: st.inFocused ? '0 0 0 2px var(--ring)' : 'none',
+      hasType: st.type !== 'all', typeLabel: st.type, clearType: e => { e.preventDefault(); this.setState({ type: 'all' }); },
+      crumbCatColor: st.type !== 'all' ? 'var(--text-muted)' : 'var(--text)',
+      pageTitle: st.type !== 'all' ? 'Men’s ' + st.type : 'Men’s Fashion',
+      countLabel: loading ? 'Loading products…' : pageState === 'error' ? 'Products unavailable' : list.length + (list.length === 1 ? ' item' : ' items') + ' from ' + nSel + (nSel === 1 ? ' seller' : ' sellers'),
+      sort: st.sort, onSort: e => this.setState({ sort: e.target.value }), sortOpts: SORTS.map(([v, l]) => ({ v, l })),
+      quick: st.quickF, onQuickF: e => this.setState({ quickF: e.target.value }), quickOpts: QUICK.map(([v, l]) => ({ v, l })),
+      type: st.type, onType: e => this.setState({ type: e.target.value, sub: null }), typeOpts: [{ v: 'all', l: 'All types' }].concat(TYPES.map(t => ({ v: t, l: t }))),
+      priceLabel: '$' + st.pmin + ' – $' + st.pmax + (st.pmax === PMAX ? '+' : ''),
+      dmin: st.dmin, dmax: st.dmax,
+      onDmin: e => this.setState({ dmin: e.target.value.replace(/[^0-9]/g, '') }), onDmax: e => this.setState({ dmax: e.target.value.replace(/[^0-9]/g, '') }),
+      onPriceKey: e => { if (e.key === 'Enter') this.applyPrice(); }, applyPrice: () => this.applyPrice(),
+      trackRef: this.trackRef, onTrackDown: e => this.trackDown(e),
+      fillL: (st.pmin / PMAX * 100) + '%', fillW: ((st.pmax - st.pmin) / PMAX * 100) + '%', thumbR: (st.pmax / PMAX * 100) + '%',
+      cats, brandQ: st.brandQ, onBrandQ: e => this.setState({ brandQ: e.target.value }), brandList, noBrands: brandList.length === 0,
+      sellerQ: st.sellerQ, onSellerQ: e => this.setState({ sellerQ: e.target.value }), sellerList, noSellers: sellerList.length === 0,
+      chips, hasChips: chips.length > 0, chipCount: chips.length, clearAll: () => this.clearAll(),
+      bodyCols: isNarrow ? 'minmax(0,1fr)' : '300px minmax(0,1fr)', ...side,
+      sideScrim: isNarrow && st.filtersOpen, openFilters: () => this.setState({ filtersOpen: true }), closeFilters: () => this.setState({ filtersOpen: false }),
+      resultCount: list.length,
+      showGrid: pageState !== 'error' && (loading || list.length > 0), showEmpty: !loading && pageState !== 'error' && list.length === 0, showError: pageState === 'error',
+      items, gridCols: isMobile ? 'repeat(2,minmax(0,1fr))' : 'repeat(auto-fill,minmax(212px,1fr))', gridGap: isMobile ? 'var(--space-1)' : 'var(--space-2)',
+      emptyTitle: emptyByFilter ? 'No products match these filters' : 'Atelier Nomad hasn’t listed anything yet',
+      emptyBody: emptyByFilter ? 'Try widening the price range, removing a brand, or searching this store for something broader.' : 'Follow the store to hear when new pieces drop, or browse similar sellers in the meantime.',
+      retry: () => { this.setState({ override: 'loading' }); clearTimeout(this.rt); this.rt = setTimeout(() => this.setState({ override: 'live' }), 1200); },
+      bannerH: isMobile ? '200px' : '300px', bannerFs: isMobile ? '32px' : 'var(--fs-display)', bannerJustify: isMobile ? 'flex-start' : 'center', bannerPadX: isMobile ? 'var(--space-2)' : 'var(--space-8)', bannerPadB: isMobile ? 'var(--space-5)' : 'var(--space-4)',
+      heroPadX: isMobile ? 'var(--space-2)' : 'var(--space-4)', logoSize: isMobile ? '84px' : '116px', logoFs: isMobile ? '28px' : '38px', logoPull: isMobile ? '-42px' : '-58px',
+      storeStars: [1, 2, 3, 4, 5].map(i => ({ c: i <= 5 ? 'var(--accent-500)' : 'var(--neutral-200)' })),
+      followers: (8412 + (st.following ? 1 : 0)).toLocaleString('en-US'), storeCount: loading ? '…' : MEN.length,
+      toggleFollow: () => this.setState(s0 => ({ following: !s0.following })), followLabel: st.following ? 'Following' : 'Follow store', followMask: LU(st.following ? 'check' : 'plus'),
+      followBg: st.following ? 'var(--primary-subtle)' : 'var(--primary)', followFg: st.following ? 'var(--primary)' : 'var(--primary-fg)',
+      shareStore: () => { try { navigator.clipboard && navigator.clipboard.writeText(location.href.split('?')[0]); } catch (e) {} this.setState({ storeCopied: true }); clearTimeout(this.sct2); this.sct2 = setTimeout(() => this.setState({ storeCopied: false }), 1600); },
+      shareMask: LU(st.storeCopied ? 'check' : 'share-2'), shareColor: st.storeCopied ? 'var(--success-700)' : 'var(--text)', shareTitle: st.storeCopied ? 'Link copied' : 'Copy store link',
+      curState: pageState, showStateBar: !this.embedded && (view === 'page' || view === 'mobile'),
+      stateOpts: [['live', 'Default', 'var(--success-500)'], ['loading', 'Loading', 'var(--info-500)'], ['empty', 'Empty', 'var(--warning-500)'], ['error', 'Error', 'var(--error-500)']].map(([k, label, dot]) => ({ label, dot, on: pageState === k ? 'true' : 'false',
+        bg: pageState === k ? 'var(--neutral-900)' : 'transparent', fg: pageState === k ? 'var(--text-inverse)' : 'var(--text-muted)', onClick: () => { clearTimeout(this.rt); this.setState({ override: k }); } })),
+      mobileNotes: [
+        'The banner shortens to 200px and the store logo overlaps it, with Follow and Ask Stoa Assist below.',
+        'Search-in-store goes full width; Filters, Sort and Show wrap onto the next row.',
+        'Store categories, price and brand filters move into the slide-in sheet.',
+        'Products sit two per row — every card still names Atelier Nomad as the seller.',
+      ],
+      ...this.storesVals(st, { isMobile, loading, pageState }),
+      ...this.dashVals(st, { isMobile, isNarrow, loading, pageState }),
+      ...this.pageVals(st, { isMobile, isNarrow, loading, pageState }),
+    };
+  }
+
+  storesVals(st, x) {
+    const { isMobile, loading, pageState } = x;
+    const q = st.sq.trim().toLowerCase(), bq = st.sBrandQ.trim().toLowerCase();
+    const selB = Object.keys(st.sBrands).filter(k => st.sBrands[k]);
+    const base = STORES.filter(s => (!q || (s.name + ' ' + s.city + ' ' + s.tagline).toLowerCase().includes(q)) && (st.sShow === 'all' || (st.sShow === 'open' && s.open) || (st.sShow === 'top' && s.rating >= 4.8) || (st.sShow === 'new' && s.since >= 2022)));
+    let list = base.filter(s => (st.sCat == null || s.cats.includes(st.sCat)) && (!selB.length || selB.some(b => s.brands.includes(b))));
+    const cmp = { rec: (a, b) => a.i - b.i, rating: (a, b) => b.rating - a.rating || b.reviews - a.reviews, products: (a, b) => b.products - a.products, new: (a, b) => b.since - a.since, az: (a, b) => a.name.localeCompare(b.name) }[st.sSort];
+    list = list.slice().sort(cmp);
+    if (pageState === 'empty') list = [];
+    const err = pageState === 'error';
+    const chips = [];
+    if (q) chips.push({ label: '“' + st.sq.trim() + '”', onRemove: () => this.setState({ sq: '' }) });
+    if (st.sShow !== 'all') chips.push({ label: { open: 'Open now', top: 'Top rated', new: 'New on Stoa' }[st.sShow], onRemove: () => this.setState({ sShow: 'all' }) });
+    if (st.sCat != null) chips.push({ label: CATS[st.sCat][0], onRemove: () => this.setState({ sCat: null }) });
+    selB.forEach(b => chips.push({ label: b, onRemove: () => this.setState(s0 => ({ sBrands: { ...s0.sBrands, [b]: false } })) }));
+    const allBrands = Array.from(new Set(STORES.flatMap(s => s.brands))).sort();
+    const brandRows = allBrands.filter(b => !bq || b.toLowerCase().includes(bq)).map(b => { const on = !!st.sBrands[b]; return { name: b, count: STORES.filter(s => s.brands.includes(b)).length, on: on ? 'true' : 'false', boxBg: on ? 'var(--primary)' : 'var(--surface)', boxRing: on ? 'var(--primary)' : 'var(--neutral-300)', checkOp: on ? 1 : 0, weight: on ? 600 : 400, onClick: () => this.setState(s0 => ({ sBrands: { ...s0.sBrands, [b]: !s0.sBrands[b] } })) }; });
+    const clear = () => this.setState({ sq: '', sShow: 'all', sCat: null, sBrands: {}, sBrandQ: '' });
+    return {
+      heroPad: isMobile ? 'var(--space-3) var(--space-2)' : 'var(--space-5) var(--space-5)',
+      sq: st.sq, onSq: e => this.setState({ sq: e.target.value }), onSqFocus: () => this.setState({ sqFocus: true }), onSqBlur: () => this.setState({ sqFocus: false }), sqRing: st.sqFocus ? '0 0 0 2px var(--ring)' : 'var(--shadow-sm)',
+      sSort: st.sSort, onSSort: e => this.setState({ sSort: e.target.value }), sSortOpts: [['rec', 'Recommended'], ['rating', 'Top rated'], ['products', 'Most products'], ['new', 'Newest stores'], ['az', 'Name A–Z']].map(([v, l]) => ({ v, l })),
+      sShow: st.sShow, onSShow: e => this.setState({ sShow: e.target.value }), sShowOpts: [['all', 'All stores'], ['open', 'Open now'], ['top', 'Top rated 4.8★+'], ['new', 'New on Stoa']].map(([v, l]) => ({ v, l })),
+      sCats: CATS.map((c, i) => { const on = st.sCat === i; return { name: c[0], mask: LU(c[1]), tint: CAT_TINTS[i % 5][0], ink: CAT_TINTS[i % 5][1], count: base.filter(s => s.cats.includes(i)).length, on: on ? 'true' : 'false',
+        bg: on ? 'var(--primary-subtle)' : 'transparent', fg: on ? 'var(--primary)' : 'var(--text)', weight: on ? 600 : 500, onClick: () => this.setState(s0 => ({ sCat: s0.sCat === i ? null : i })) }; }),
+      sBrandQ: st.sBrandQ, onSBrandQ: e => this.setState({ sBrandQ: e.target.value }), sBrands: brandRows, sNoBrands: brandRows.length === 0,
+      sChips: chips, sHasChips: chips.length > 0, sChipCount: chips.length, sClear: clear, sCount: list.length,
+      sCountLabel: loading ? 'Loading stores…' : err ? 'Stores unavailable' : 'Showing ' + list.length + ' of ' + STORES.length + ' featured stores',
+      sLoading: loading && !err, sErr: err, sGrid: !loading && !err && list.length > 0, sEmpty: !loading && !err && list.length === 0,
+      sEmptyTitle: pageState === 'empty' ? 'No stores here yet' : 'No stores match these filters',
+      sEmptyBody: pageState === 'empty' ? 'Sellers are onboarding every week. Check back soon — or open your own store on Stoa.' : 'Try another category, clear a brand, or search by city instead of name.',
+      sGridCols: isMobile ? 'minmax(0,1fr)' : 'repeat(auto-fill,minmax(min(100%,288px),1fr))',
+      stores: list.map(s => { const T = TONES[s.tone]; return { name: s.name, href: s.href, tagline: s.tagline, city: s.city, cats: s.cats.map(c => CATS[c][0]).slice(0, 2).join(', '),
+        rating: s.rating.toFixed(1), reviews: kfmt(s.reviews), products: s.products, tintA: T[0], tintB: T[1], ink: T[2],
+        logoText: s.open ? s.initials : 'Closed', logoSub: s.open ? '' : 'opens 9 AM', logoFs: s.open ? '24px' : '14px',
+        logoBg: s.open ? 'var(--surface)' : 'var(--neutral-900)', logoFg: s.open ? 'var(--primary)' : 'var(--text-inverse)' }; }),
+      mobileNotes: ['The header search stays; store search sits full-width inside the hero band.', 'Filters move into a slide-in sheet with a sticky “Show N stores” button.', 'Store cards go one per row — banner, logo, rating and product count stay intact.', 'Closed stores swap their logo for a dark “Closed · opens 9 AM” tile.'],
+    };
+  }
+
+  dashVals(st, x) {
+    const { isMobile, isNarrow, loading, pageState } = x;
+    const err = pageState === 'error', empty = pageState === 'empty', ready = !loading && !err;
+    const P = empty ? { first: '', last: '', code: '+1', phone: '', email: st.prof.email, pw: '', pw2: '' } : st.prof;
+    const fe = {};
+    if (st.ftried) {
+      if (!P.first.trim()) fe.first = 'Enter your first name';
+      if (P.phone.replace(/\D/g, '').length < 7) fe.phone = 'Enter a valid phone number';
+      if (!/^\S+@\S+\.\S+$/.test(P.email)) fe.email = 'Enter a valid email address';
+      if (P.pw && P.pw.length < 8) fe.pw = 'Use at least 8 characters';
+      if (P.pw !== P.pw2) fe.pw2 = 'Passwords don’t match';
+    }
+    const fld = k => ({ value: P[k], onChange: e => { const v = e.target.value; this.setState(s0 => ({ prof: { ...s0.prof, [k]: v }, override: s0.override === 'empty' ? 'live' : s0.override })); }, ring: fe[k] ? '0 0 0 1.5px var(--error-500)' : 'none', hasErr: !!fe[k], err: fe[k] || '' });
+    const dirty = JSON.stringify(st.prof) !== JSON.stringify(st.profSaved);
+    const name = ((P.first || '') + ' ' + (P.last || '')).trim();
+    const save = () => {
+      if (!dirty || st.saving) return;
+      const p = st.prof, bad = !p.first.trim() || p.phone.replace(/\D/g, '').length < 7 || !/^\S+@\S+\.\S+$/.test(p.email) || (p.pw && p.pw.length < 8) || p.pw !== p.pw2;
+      if (bad) { this.setState({ ftried: true }); return; }
+      this.setState({ saving: true });
+      clearTimeout(this.svt); this.svt = setTimeout(() => this.setState(s0 => ({ saving: false, ftried: false, prof: { ...s0.prof, pw: '', pw2: '' }, profSaved: { ...s0.prof, pw: '', pw2: '' }, savedAt: Date.now(), toast: 'Profile updated' })), 900);
+      clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 3500);
+    };
+    const panel = st.panel;
+    const counts = { all: ORDERS.length, active: 0, delivered: 0, closed: 0 };
+    ORDERS.forEach(o => Object.keys(OGROUP).forEach(k => { if (o.subs.some(s0 => OGROUP[k].includes(s0[3]))) counts[k]++; }));
+    const oList = empty ? [] : ORDERS.filter(o => st.oTab === 'all' || o.subs.some(s0 => OGROUP[st.oTab].includes(s0[3])));
+    const G = GENERIC[panel] || GENERIC.restock;
+    const isP = k => ready && panel === k;
+    return {
+      firstName: P.first || 'there', fullName: name || 'New Stoa member',
+      avatarInitials: st.avatarUrl ? '' : (((P.first || '')[0] || '') + ((P.last || '')[0] || '')).toUpperCase() || '?',
+      avatarBg: st.avatarUrl ? 'url(' + st.avatarUrl + ')' : 'var(--brand-100)',
+      onAvatar: e => { const f = e.target.files && e.target.files[0]; if (f) { if (st.avatarUrl) URL.revokeObjectURL(st.avatarUrl); this.setState({ avatarUrl: URL.createObjectURL(f) }); } },
+      dashCols: isNarrow ? 'minmax(0,1fr)' : '300px minmax(0,1fr)', navPos: isNarrow ? 'static' : 'sticky', navPad: isNarrow ? '6px' : 'var(--space-2)',
+      navFull: !isNarrow, navDir: isNarrow ? 'row' : 'column', navOverflow: isNarrow ? 'auto' : 'visible', navMargin: '0', navScrollPad: '0',
+      navItemH: isNarrow ? '40px' : '44px', navItemRadius: isNarrow ? 'var(--radius-full)' : 'var(--radius-sm)',
+      panePad: isMobile ? 'var(--space-2)' : 'var(--space-4)', formCols: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      subCols: isMobile ? 'minmax(0,1fr) auto' : 'minmax(0,1fr) 110px 130px auto',
+      navItems: NAV.map(([k, label, icon]) => { const on = panel === k; const badge = k === 'orders' ? (empty ? 0 : counts.active) : k === 'inbox' ? 2 : 0; return { label, mask: LU(icon), current: on ? 'page' : 'false',
+        bg: on ? 'var(--primary-subtle)' : 'transparent', fg: on ? 'var(--primary)' : 'var(--text-muted)', weight: on ? 600 : 500, hover: on ? 'var(--primary-subtle)' : 'var(--surface-muted)',
+        hasBadge: badge > 0, badge, badgeBg: k === 'orders' ? 'var(--primary)' : 'var(--accent-500)', badgeFg: k === 'orders' ? 'var(--primary-fg)' : 'var(--accent-900)',
+        onClick: () => { const PG = { orders: 'UserOrder.dc.html', wishlist: 'UserWishlist.dc.html', inbox: 'UserChat.dc.html', address: 'UserAddress.dc.html', support: 'SupportTickit.dc.html', track: 'UserTrackOrder.dc.html' }; const f = PG[k] || 'User%20Dashboard.dc.html?panel=' + k; location.href = f + (this.embedded ? (f.indexOf('?') >= 0 ? '&' : '?') + 'view=page' : ''); } }; }),
+      panelTitle: (NAV.find(n => n[0] === panel) || NAV[0])[1], panelSub: SUBS[panel] || '',
+      showKebab: panel === 'profile' && ready, menuOpen: st.menu, menuExpanded: st.menu ? 'true' : 'false', toggleMenu: () => this.setState(s0 => ({ menu: !s0.menu })), closeMenu: () => this.setState({ menu: false }),
+      dLoading: loading && !err, dError: err,
+      pProfile: isP('profile'), profileEmpty: empty,
+      f: { first: fld('first'), last: fld('last'), code: fld('code'), phone: fld('phone'), email: fld('email'), pw: fld('pw'), pw2: fld('pw2') },
+      pwType: st.showPw ? 'text' : 'password', pwMask: LU(st.showPw ? 'eye' : 'eye-off'), pwToggleLabel: st.showPw ? 'Hide password' : 'Show password', togglePw: () => this.setState(s0 => ({ showPw: !s0.showPw })),
+      saveHint: st.saving ? 'Saving…' : dirty ? 'You have unsaved changes' : st.savedAt ? 'All changes saved' : 'Leave password blank to keep your current one',
+      saveLabel: st.saving ? 'Saving…' : 'Update profile', saveMask: LU(st.saving ? 'loader-circle' : 'check'), saveAnim: st.saving ? 'stoa-spin 0.9s linear infinite' : 'none',
+      saveBg: dirty ? 'var(--primary)' : 'var(--neutral-300)', saveCursor: dirty ? 'pointer' : 'not-allowed', saveDisabled: dirty ? 'false' : 'true', saveProfile: save,
+      resetOp: dirty ? 1 : 0.5, resetForm: () => this.setState(s0 => ({ prof: { ...s0.profSaved }, ftried: false })),
+      pOrders: isP('orders'), oHas: oList.length > 0,
+      oTabs: [['all', 'All'], ['active', 'In progress'], ['delivered', 'Delivered'], ['closed', 'Cancelled & refunded']].map(([k, label]) => { const on = st.oTab === k; return { label, count: empty ? 0 : counts[k], on: on ? 'true' : 'false', bg: on ? 'var(--surface)' : 'transparent', fg: on ? 'var(--text)' : 'var(--text-muted)', shadow: on ? 'var(--shadow-sm)' : 'none', onClick: () => this.setState({ oTab: k }) }; }),
+      orders: oList.map(o => ({ ...o, href: 'UserOrderDetails.dc.html?id=' + o.id.slice(1), subs: o.subs.map(([seller, items, amount, status], i) => { const S = OSTAT[status]; return { seller, initials: sellerMeta(seller).initials, items: o.id + '-' + (i + 1) + ' · ' + items, amount, status, bg: S[0], fg: S[1], action: S[2], actMask: LU(S[3]), href: S[2] === 'Track' ? 'Order%20Success.dc.html' : S[2] === 'Review' ? 'Product%20Detail.dc.html' : 'Category%20Page.dc.html' }; }) })),
+      pAddress: isP('address'), pTrack: isP('track'), trackId: st.trackId, onTrackId: e => this.setState({ trackId: e.target.value }),
+      pGeneric: (ready && !!GENERIC[panel]) || (ready && panel === 'orders' && oList.length === 0),
+      g: panel === 'orders' ? { mask: LU('package'), title: empty ? 'No orders yet' : 'No orders here', body: empty ? 'When you buy from any seller, each package shows up here with its own status and tracking.' : 'Nothing in this tab right now — try another filter.', cta: 'Start shopping', href: 'Home.dc.html' } : { mask: LU(G[0]), title: G[1], body: G[2], cta: G[3], href: G[4] },
+      mobileNotes: ['The account sidebar becomes a horizontally scrolling pill bar above the content.', 'Profile fields stack to one column; the avatar stays centered with a camera button for upload.', 'Orders keep one row per seller — seller, amount and status, with the action button on the right.', 'Update and Discard stay together at the bottom of the form.'],
+    };
+  }
+
+  pageVals(st, x) {
+    const { isMobile, loading, pageState } = x;
+    const err = pageState === 'error', ready = !loading && !err;
+    let ids = pageState === 'empty' ? [] : Object.keys(st.wish).filter(k => st.wish[k]).map(Number).filter(id => PRODUCTS[id]);
+    const at = id => (typeof st.wish[id] === 'number' ? st.wish[id] : 0);
+    ids.sort({ recent: (a, b) => at(b) - at(a), low: (a, b) => PRODUCTS[a].price - PRODUCTS[b].price, high: (a, b) => PRODUCTS[b].price - PRODUCTS[a].price, seller: (a, b) => PRODUCTS[a].seller.localeCompare(PRODUCTS[b].seller) }[st.wSort]);
+    const meta = p => WISH_META[p.name] || ['—', 'In stock', 0];
+    const inStock = ids.filter(id => meta(PRODUCTS[id])[1] !== 'Out of stock');
+    const remove = id => this.setState(s0 => { const w = { ...s0.wish }; delete w[id]; return { wish: w, toast: 'Removed from wishlist' }; });
+    return {
+      panelTitle: 'Wishlist', uLoading: loading && !err, uError: err, uReady: ready && ids.length > 0, uEmpty: ready && ids.length === 0,
+      wCount: loading ? '…' : ids.length, inStockCount: inStock.length, heartFill: HEART_FILL,
+      addAll: () => { if (!inStock.length) return; this.setState(s0 => { let c = s0.cartItems.slice(); inStock.forEach(id => { const ex = c.find(i => i.id === id); c = ex ? c : c.concat([{ id, qty: 1 }]); }); return { cartItems: c, toast: inStock.length + ' items added to cart', bump: true }; }); clearTimeout(this.bt); this.bt = setTimeout(() => this.setState({ bump: false }), 250); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 2600); },
+      wSort: st.wSort, onWSort: e => this.setState({ wSort: e.target.value }), wSortOpts: [['recent', 'Recently saved'], ['low', 'Price: low to high'], ['high', 'Price: high to low'], ['seller', 'Seller A–Z']].map(([v, l]) => ({ v, l })),
+      wCols: isMobile ? '84px minmax(0,1fr)' : '112px minmax(0,1fr) 120px auto', wImg: isMobile ? '84px' : '112px', wDesk: !isMobile, wMob: isMobile, wActCol: isMobile ? '1 / -1' : 'auto',
+      wItems: ids.map((id, i) => { const p = PRODUCTS[id], [brand, stock, drop] = meta(p), oos = stock === 'Out of stock', inCart = st.cartItems.some(c => c.id === id); return {
+        name: p.name, seller: p.seller, initials: sellerMeta(p.seller).initials, brand, rating: p.rating, reviews: p.reviewsStr, price: money(p.price, true), compare: p.compare ? money(p.compare, true) : '', hasDisc: !!p.compare, disc: p.discount,
+        stock, stockBg: oos ? 'var(--error-50)' : stock === 'In stock' ? 'var(--success-50)' : 'var(--warning-50)', stockFg: oos ? 'var(--error-700)' : stock === 'In stock' ? 'var(--success-700)' : 'var(--warning-700)', imgOp: oos ? 0.55 : 1,
+        hasDrop: drop > 0, drop: 'Price dropped ' + money(drop) + ' since you saved it',
+        divider: i < ids.length - 1 ? 'inset 0 -1px 0 var(--border)' : 'none',
+        mainLabel: oos ? (st.notify[id] ? 'We’ll email you' : 'Notify me') : inCart ? 'In cart' : 'Add to cart', mainMask: LU(oos ? (st.notify[id] ? 'check' : 'bell') : inCart ? 'check' : 'shopping-bag'),
+        mainBg: oos ? 'var(--surface-sunken)' : inCart ? 'var(--success-50)' : 'var(--primary)', mainFg: oos ? 'var(--text)' : inCart ? 'var(--success-700)' : 'var(--primary-fg)', mainHover: oos ? 'var(--neutral-150)' : inCart ? 'var(--success-50)' : 'var(--primary-hover)',
+        onMain: () => { if (oos) { this.setState(s0 => ({ notify: { ...s0.notify, [id]: !s0.notify[id] } })); return; } if (!inCart) this.addCart(p); }, onRemove: () => remove(id) }; }),
+      mobileNotes: ['Each saved item keeps its seller, brand, rating and stock badge above the price.', 'Add to cart and the remove-heart drop to a full-width row under each item.', 'Out-of-stock items switch to “Notify me” instead of Add to cart.', 'Sort and “Add all in stock” wrap above the list.'],
+    };
+  }
+
+}
+</script>
+</body>
+</html>

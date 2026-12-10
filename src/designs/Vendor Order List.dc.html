@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="stoa-tokens.css" rel="stylesheet">
+<style>@keyframes stoa-spin{to{transform:rotate(360deg)}}</style>
+</helmet>
+<div style="min-height:100vh;background:{{ outerBg }};padding:{{ outerPad }};font-family:var(--font-body);font-size:var(--fs-body);color:var(--text);line-height:1.5">
+<div ref="{{ rootRef }}" data-ui="SidebarProvider" style="position:relative;max-width:{{ frameW }};min-height:{{ frameMinH }};margin:0 auto;background:var(--bg);display:flex;border-radius:{{ frameRadius }};box-shadow:{{ frameShadow }};overflow:clip">
+
+  <sc-if value="{{ showScrim }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeDrawer }}" style="position:absolute;inset:0;z-index:70;background:var(--scrim)"></div>
+  </sc-if>
+
+  <!-- Sidebar: icon rail + section panel -->
+  <div data-ui="Sidebar" style="display:{{ sideDisplay }};position:{{ sidePos }};top:0;left:0;bottom:0;z-index:80;height:{{ sideH }};flex:none;transform:{{ sideTransform }};transition:transform var(--dur) var(--ease);box-shadow:{{ sideShadow }}">
+    <nav aria-label="Seller sections" style="width:72px;flex:none;background:var(--neutral-950);display:flex;flex-direction:column;align-items:center;gap:6px;padding:var(--space-2) 0">
+      <a href="Vendor Dashboard.dc.html" aria-label="Stoa Seller Hub" style="width:44px;height:44px;margin-bottom:var(--space-1-5);border-radius:var(--radius-sm);background:var(--brand-700);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-0.05em;color:var(--neutral-0);line-height:1">s<span style="color:var(--accent-500)">.</span></a>
+      <sc-for list="{{ railItems }}" as="r" hint-placeholder-count="8">
+        <button onClick="{{ r.onClick }}" title="{{ r.label }}" aria-label="{{ r.label }}" style="width:44px;height:44px;border:0;border-radius:var(--radius-sm);background:{{ r.bg }};color:{{ r.fg }};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)" style-hover="background:var(--on-dark-10);color:var(--neutral-0)"><span style="width:20px;height:20px;background:currentColor;mask:{{ r.mask }}"></span></button>
+      </sc-for>
+      <span style="flex:1"></span>
+      <button title="Ask Stoa AI support" aria-label="Ask Stoa AI support" style="width:44px;height:44px;border:0;border-radius:var(--radius-sm);background:var(--on-dark-6);color:var(--brand-300);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--on-dark-10)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/bot.svg) center/contain no-repeat"></span></button>
+    </nav>
+    <sc-if value="{{ panelShow }}" hint-placeholder-val="{{ true }}">
+      <div style="width:236px;flex:none;background:var(--surface);box-shadow:inset -1px 0 0 var(--border);display:flex;flex-direction:column;padding:var(--space-3) var(--space-2) var(--space-2)">
+        <div style="display:flex;align-items:center;gap:10px;padding:0 var(--space-1) var(--space-2)">
+          <span style="flex:none;width:36px;height:36px;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:13px;font-weight:700">MF</span>
+          <span style="display:flex;flex-direction:column;line-height:1.25;min-width:0"><span style="font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Marlow &amp; Finch</span><span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--success-700)"><span style="width:12px;height:12px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/badge-check.svg) center/contain no-repeat"></span>Verified seller</span></span>
+        </div>
+        <span style="height:1px;background:var(--border);margin:0 var(--space-1) var(--space-2)"></span>
+        <span style="padding:0 var(--space-1);font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600;letter-spacing:-0.015em">{{ panelTitle }}</span>
+        <sc-for list="{{ panelGroups }}" as="g" hint-placeholder-count="1">
+          <div style="display:flex;flex-direction:column;gap:2px;margin-top:var(--space-2)">
+            <span style="padding:0 var(--space-1) 6px;font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">{{ g.h }}</span>
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+              <button onClick="{{ it.onClick }}" style="position:relative;display:flex;align-items:center;gap:10px;height:40px;padding:0 var(--space-1-5);border:0;border-radius:var(--radius-sm);background:{{ it.bg }};color:{{ it.fg }};font-size:14px;font-weight:{{ it.weight }};text-align:left;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:{{ it.mask }}"></span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.label }}</span><sc-if value="{{ it.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:24px;height:20px;padding:0 7px;border-radius:var(--radius-full);background:{{ it.cBg }};color:{{ it.cFg }};font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center">{{ it.count }}</span></sc-if></button>
+            </sc-for>
+          </div>
+        </sc-for>
+        <span style="flex:1;min-height:var(--space-4)"></span>
+        <a href="#" data-ui="Card" style="display:flex;flex-direction:column;gap:10px;padding:var(--space-2);border-radius:var(--radius-md);background:var(--brand-900);color:var(--neutral-0);transition:transform var(--dur) var(--ease)" style-hover="transform:translateY(-2px);color:var(--neutral-0)">
+          <span style="display:flex;align-items:center;gap:10px">
+            <span style="flex:none;width:34px;height:34px;border-radius:var(--radius-sm);background:var(--on-dark-10);display:flex;align-items:center;justify-content:center"><span style="width:17px;height:17px;background:var(--brand-200);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/list-checks.svg) center/contain no-repeat"></span></span>
+            <span style="flex:1;display:flex;flex-direction:column;line-height:1.25"><span style="font-weight:600;font-size:14px">Setup guide</span><span style="font-size:12px;color:var(--on-dark-70)">1 of 5 steps complete</span></span>
+            <span style="width:16px;height:16px;background:var(--on-dark-70);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span>
+          </span>
+          <span data-ui="Progress" style="height:6px;border-radius:var(--radius-full);background:var(--on-dark-20);overflow:hidden"><span style="display:block;width:20%;height:100%;border-radius:inherit;background:var(--accent-500)"></span></span>
+        </a>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- Main column -->
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <header style="position:sticky;top:0;z-index:40;height:64px;flex:none;display:flex;align-items:center;gap:var(--space-1-5);padding:0 {{ contentPadX }};background:var(--surface-glass);backdrop-filter:blur(18px);box-shadow:var(--shadow-xs)">
+      <button onClick="{{ toggleSide }}" aria-label="Toggle sidebar" style="flex:none;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken);color:var(--text)"><span style="width:20px;height:20px;background:currentColor;mask:{{ sideBtnMask }}"></span></button>
+      <nav data-ui="Breadcrumb" aria-label="Breadcrumb" style="display:flex;align-items:center;gap:6px;font-size:var(--fs-small);min-width:0;overflow:hidden;white-space:nowrap">
+        <a href="Vendor Dashboard.dc.html" style="color:var(--text-muted)" style-hover="color:var(--primary)">Home</a>
+        <span style="width:13px;height:13px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span>
+        <a href="Vendor Order List.dc.html" style="color:var(--text-muted)" style-hover="color:var(--primary)">Orders</a>
+        <span style="width:13px;height:13px;flex:none;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat"></span>
+        <span style="font-weight:600;color:var(--text)">{{ crumb }}</span>
+      </nav>
+      <span style="flex:1"></span>
+      <div style="display:flex;align-items:center;gap:var(--space-half)">
+        <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+          <a href="Home.dc.html" title="View your storefront" style="display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;margin-right:var(--space-1);border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--neutral-150);color:var(--text)"><span style="width:15px;height:15px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/store.svg) center/contain no-repeat"></span>View store</a>
+        </sc-if>
+        <button aria-label="Notifications" style="position:relative;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/bell.svg) center/contain no-repeat"></span><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:var(--radius-full);background:var(--error-500);color:var(--neutral-0);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">2</span></button>
+        <button aria-label="New orders" style="position:relative;width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)"><span style="width:20px;height:20px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/shopping-bag.svg) center/contain no-repeat"></span><span style="position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--neutral-0);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">3</span></button>
+        <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ fullscreen }}" aria-label="Full screen" style="width:40px;height:40px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken);color:var(--text)"><span style="width:18px;height:18px;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/maximize.svg) center/contain no-repeat"></span></button>
+        </sc-if>
+        <div ref="{{ menuRef }}" onMouseEnter="{{ openMenu }}" onMouseLeave="{{ closeMenuSoon }}" data-ui="DropdownMenu" style="position:relative">
+        <button onClick="{{ toggleMenu }}" aria-haspopup="menu" aria-expanded="{{ menuOpen }}" data-ui="DropdownMenuTrigger" style="display:flex;align-items:center;gap:10px;height:46px;padding:0 10px 0 4px;margin-left:var(--space-half);border:0;border-radius:var(--radius-full);background:{{ menuBtnBg }};cursor:pointer;text-align:left;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)">
+          <span data-ui="Avatar" style="position:relative;width:38px;height:38px;border-radius:var(--radius-full);background:var(--brand-100);color:var(--brand-800);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:14px;font-weight:700">JD<span style="position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:var(--radius-full);background:var(--success-500);box-shadow:0 0 0 2px var(--surface)"></span></span>
+          <sc-if value="{{ showHeaderExtras }}" hint-placeholder-val="{{ true }}">
+            <span style="display:flex;flex-direction:column;line-height:1.2;white-space:nowrap"><span style="font-size:14px;font-weight:600">James</span><span style="font-size:12px;color:var(--text-muted)">j****@g**il.com</span></span>
+            <span style="width:15px;height:15px;background:var(--text-subtle);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-down.svg) center/contain no-repeat;transform:rotate({{ menuRot }});transition:transform var(--dur) var(--ease)"></span>
+          </sc-if>
+        </button>
+        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:100%;right:0;z-index:60;padding-top:8px">
+          <div role="menu" data-ui="DropdownMenuContent" style="width:240px;padding:var(--space-1);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-xl);display:flex;flex-direction:column;gap:2px;animation:stoa-rise var(--dur) var(--ease)">
+            <div style="display:flex;flex-direction:column;padding:8px 10px 10px;line-height:1.3"><span style="font-size:14px;font-weight:600">James Dawson</span><span style="font-size:12px;color:var(--text-muted)">j****@g**il.com</span></div>
+            <span style="height:1px;background:var(--border);margin:0 4px 4px"></span>
+            <a href="Vendor Profile.dc.html" role="menuitem" data-ui="DropdownMenuItem" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--radius-sm);color:var(--text);font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:var(--text-muted);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/user-cog.svg) center/contain no-repeat"></span>Profile settings</a>
+            <a href="Vendor Change Password.dc.html" role="menuitem" data-ui="DropdownMenuItem" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--radius-sm);color:var(--text);font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:var(--text-muted);mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/key-round.svg) center/contain no-repeat"></span>Change password</a>
+            <span style="height:1px;background:var(--border);margin:4px"></span>
+            <a href="Login.dc.html" role="menuitem" data-ui="DropdownMenuItem" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:var(--radius-sm);color:var(--error-700);font-size:14px;font-weight:500;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--error-50);color:var(--error-700)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/log-out.svg) center/contain no-repeat"></span>Logout</a>
+          </div>
+          </div>
+        </sc-if>
+        </div>
+      </div>
+    </header>
+
+    <main style="flex:1;display:flex;flex-direction:column;gap:var(--space-3);padding:{{ contentPadY }} {{ contentPadX }} var(--space-5)">
+
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:var(--space-1-5);min-width:0">
+          <span style="flex:none;width:44px;height:44px;border-radius:var(--radius-full);background:var(--primary-subtle);color:var(--primary);display:flex;align-items:center;justify-content:center"><span style="width:21px;height:21px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/receipt.svg) center/contain no-repeat"></span></span>
+          <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+            <h1 style="margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--font-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--tr-h2);font-weight:600">{{ listTitle }}<span data-ui="Badge" style="display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:0">{{ listCount }}</span></h1>
+            <span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--text-muted);font-size:14px;text-wrap:pretty">Orders placed with your store only — other sellers’ items are never shown.<span style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:var(--radius-full);background:var(--brand-50);color:var(--brand-800);font-size:12.5px;font-weight:600"><span style="width:13px;height:13px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/store.svg) center/contain no-repeat"></span>Marlow &amp; Finch</span></span>
+          </div>
+        </div>
+        
+      </div>
+      <section data-ui="Card" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:var(--space-3) {{ cardPadX }};display:flex;flex-direction:column;gap:var(--space-2)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap"><h2 style="margin:0;font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">Current order summary</h2><span style="font-size:13px;color:var(--text-muted)">Tap a status to filter the list</span></div>
+        <div style="display:grid;grid-template-columns:{{ statCols }};gap:12px">
+          <sc-for list="{{ stats }}" as="t" hint-placeholder-count="8">
+            <button type="button" onClick="{{ t.onClick }}" aria-pressed="{{ t.on }}" data-ui="Card (stat)" style="display:flex;align-items:center;gap:12px;min-height:72px;padding:14px 16px;border:0;border-radius:var(--radius-md);background:{{ t.bg }};box-shadow:{{ t.sh }};text-align:left;cursor:pointer;font:inherit;color:var(--text);transition:background var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken)">
+              <span style="flex:none;width:40px;height:40px;border-radius:var(--radius-full);background:{{ t.iBg }};color:{{ t.iFg }};display:flex;align-items:center;justify-content:center"><span style="width:19px;height:19px;background:currentColor;mask:{{ t.mask }}"></span></span>
+              <span style="flex:1;min-width:0;font-weight:600;font-size:14.5px;line-height:1.25">{{ t.label }}</span>
+              <span style="font-family:var(--font-display);font-size:24px;font-weight:600;color:{{ t.iFg }};font-variant-numeric:tabular-nums">{{ t.count }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+      <section data-ui="Card" style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden">
+        <div style="display:flex;align-items:center;gap:var(--space-1-5);flex-wrap:wrap;padding:var(--space-2) {{ cardPadX }}">
+          <form onSubmit="{{ doSearch }}" role="search" data-ui="Input + Button" style="display:flex;align-items:center;gap:8px;flex:1 1 300px;max-width:460px;height:46px;padding:4px 4px 4px 16px;border-radius:var(--radius-full);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border-strong)">
+            <span style="display:flex;color:var(--text-subtle)"><span style="width:17px;height:17px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/search.svg) center/contain no-repeat;"></span></span>
+            <input value="{{ q }}" onChange="{{ onQ }}" placeholder="Search by order ID or customer" aria-label="Search by order ID or customer" style="flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:14px;color:var(--text)">
+            <sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ clearQ }}" aria-label="Clear search" style="width:28px;height:28px;flex:none;border:0;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:14px;height:14px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/x.svg) center/contain no-repeat;"></span></button></sc-if>
+            <button type="submit" style="height:38px;padding:0 18px;border:0;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;transition:background var(--dur) var(--ease)" style-hover="background:var(--primary-hover)">Search</button>
+          </form>
+          <span style="flex:1"></span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button onClick="{{ toggleFilters }}" aria-expanded="{{ filtersOpen }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:var(--radius-full);font:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease);background:{{ filterBg }};color:{{ filterFg }};box-shadow:inset 0 0 0 1px var(--border-strong)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/sliders-horizontal.svg) center/contain no-repeat"></span>Filter<sc-if value="{{ filterCountShow }}" hint-placeholder-val="{{ false }}"><span style="min-width:20px;height:20px;padding:0 6px;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-fg);font-size:11.5px;display:flex;align-items:center;justify-content:center">{{ filterCount }}</span></sc-if></button>
+            <button onClick="{{ exportCsv }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:var(--radius-full);font:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease);background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px var(--border-strong)" style-hover="background:var(--surface-muted);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/download.svg) center/contain no-repeat"></span>Export</button>
+          </div>
+        </div>
+        <sc-if value="{{ filtersOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;padding:0 {{ cardPadX }} var(--space-2)">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">Payment</span><div role="group" data-ui="ToggleGroup" style="display:flex;gap:2px;padding:3px;border-radius:var(--radius-full);background:var(--surface-sunken)"><sc-for list="{{ payOpts }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.onClick }}" aria-pressed="{{ o.on }}" style="height:32px;padding:0 14px;border:0;border-radius:var(--radius-full);background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:color var(--dur-fast) var(--ease)">{{ o.l }}</button></sc-for></div></div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">Placed</span><div role="group" data-ui="ToggleGroup" style="display:flex;gap:2px;padding:3px;border-radius:var(--radius-full);background:var(--surface-sunken)"><sc-for list="{{ dateOpts }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.onClick }}" aria-pressed="{{ o.on }}" style="height:32px;padding:0 14px;border:0;border-radius:var(--radius-full);background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:color var(--dur-fast) var(--ease)">{{ o.l }}</button></sc-for></div></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+          <div aria-busy="true" data-ui="Skeleton" style="display:flex;flex-direction:column;box-shadow:inset 0 1px 0 var(--border)">
+            <sc-for list="{{ skel }}" as="k" hint-placeholder-count="6">
+              <div style="display:flex;align-items:center;gap:var(--space-3);padding:18px {{ cardPadX }};box-shadow:inset 0 -1px 0 var(--border)"><span style="display:block;width:70px;height:14px;border-radius:var(--radius-xs);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span><div style="display:flex;flex-direction:column;gap:6px"><span style="display:block;width:100px;height:13px;border-radius:var(--radius-xs);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span><span style="display:block;width:60px;height:11px;border-radius:var(--radius-xs);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><span style="display:block;width:40%;height:13px;border-radius:var(--radius-xs);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span><span style="display:block;width:25%;height:11px;border-radius:var(--radius-xs);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span></div><span style="display:block;width:80px;height:24px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span><span style="display:block;width:80px;height:36px;border-radius:var(--radius-full);background:var(--surface-sunken);animation:stoa-pulse 1.4s ease-in-out infinite"></span></div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" data-ui="Alert variant=destructive" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:var(--space-6) var(--space-3)">
+            <span style="width:56px;height:56px;border-radius:var(--radius-full);background:var(--error-50);color:var(--error-700);display:flex;align-items:center;justify-content:center"><span style="width:26px;height:26px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/cloud-off.svg) center/contain no-repeat;"></span></span>
+            <span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">We couldn’t load your orders</span>
+            <span style="max-width:380px;color:var(--text-muted);font-size:14px;text-wrap:pretty">The connection to Seller Hub timed out. Nothing was changed — try again in a moment.</span>
+            <button onClick="{{ retry }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:var(--radius-full);font:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease);background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px var(--border-strong)" style-hover="background:var(--surface-muted);color:var(--text)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/rotate-cw.svg) center/contain no-repeat;"></span>Try again</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+          <div data-ui="Empty" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:var(--space-6) var(--space-3)">
+            <span style="width:56px;height:56px;border-radius:var(--radius-full);background:var(--surface-sunken);color:var(--text-muted);display:flex;align-items:center;justify-content:center"><span style="width:26px;height:26px;background:currentColor;mask:{{ emptyMask }}"></span></span>
+            <span style="font-family:var(--font-display);font-size:var(--fs-h4);font-weight:600">{{ emptyTitle }}</span>
+            <span style="max-width:400px;color:var(--text-muted);font-size:14px;text-wrap:pretty">{{ emptyText }}</span>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+              <sc-if value="{{ emptyCanClear }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearAll }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:var(--radius-full);font:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease);background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px var(--border-strong)" style-hover="background:var(--surface-muted);color:var(--text)">Clear search &amp; filters</button></sc-if>
+              <sc-if value="{{ emptyCta }}" hint-placeholder-val="{{ false }}"><a href="{{ emptyHref }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:var(--radius-full);font:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease);background:var(--primary);color:var(--primary-fg)" style-hover="background:var(--primary-hover);color:var(--primary-fg)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/plus.svg) center/contain no-repeat;"></span>{{ emptyCtaLbl }}</a></sc-if>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ showWide }}" hint-placeholder-val="{{ true }}">
+          <div style="overflow-x:auto">
+            <div role="table" data-ui="Table" style="min-width:1000px">
+              <div role="row" data-ui="TableHeader" style="display:grid;grid-template-columns:44px 110px 150px minmax(190px,1.4fr) 70px 150px 150px 96px;gap:var(--space-2);align-items:center;padding:12px {{ cardPadX }};background:var(--surface-muted);box-shadow:inset 0 1px 0 var(--border),inset 0 -1px 0 var(--border);font-size:var(--fs-caption);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-subtle)">
+                <span>SL</span><span>Order ID</span><span>Order date</span><span>Customer</span><span>Items</span><span style="text-align:right">Total</span><span>Status</span><span>Actions</span>
+              </div>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+                <div role="row" data-ui="TableRow" style="display:grid;grid-template-columns:44px 110px 150px minmax(190px,1.4fr) 70px 150px 150px 96px;gap:var(--space-2);align-items:center;padding:14px {{ cardPadX }};box-shadow:inset 0 -1px 0 var(--border);transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-muted)">
+                  <span style="font-size:14px;color:var(--text-muted)">{{ r.sl }}</span>
+                  <a href="Vendor Order Details.dc.html" style="font-family:var(--font-mono);font-size:13.5px;font-weight:500;color:var(--text)" style-hover="color:var(--primary)">#{{ r.id }}</a>
+                  <span style="display:flex;flex-direction:column;line-height:1.35"><span style="font-size:14px">{{ r.date }}</span><span style="font-size:12.5px;color:var(--text-muted)">{{ r.time }}</span></span>
+                  <span style="display:flex;align-items:center;gap:10px;min-width:0"><span data-ui="Avatar" style="flex:none;width:34px;height:34px;border-radius:var(--radius-full);background:var(--brand-100);color:var(--brand-800);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:12px;font-weight:700">{{ r.ini }}</span><span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.cust }}</span><span style="font-size:12.5px;color:var(--text-muted);font-variant-numeric:tabular-nums">{{ r.phone }}</span></span></span>
+                  <span style="font-size:14px;color:var(--text-muted)">{{ r.items }}</span>
+                  <span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span style="font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums">{{ r.total }}</span><span data-ui="Badge" style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:var(--radius-full);background:{{ r.payBg }};color:{{ r.payFg }};font-size:12px;font-weight:600;white-space:nowrap;justify-self:start"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:currentColor"></span>{{ r.pay }}</span></span>
+                  <span data-ui="Badge" style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:var(--radius-full);background:{{ r.statusBg }};color:{{ r.statusFg }};font-size:12px;font-weight:600;white-space:nowrap;justify-self:start"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:currentColor"></span>{{ r.status }}</span>
+                  <div style="display:flex;gap:6px"><a href="Vendor Order Details.dc.html" title="View order" aria-label="View order" style="width:36px;height:36px;border-radius:var(--radius-full);background:var(--info-50);color:var(--info-700);display:flex;align-items:center;justify-content:center;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken);color:var(--info-700)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/eye.svg) center/contain no-repeat"></span></a><button type="button" onClick="{{ r.invoice }}" title="Download invoice" aria-label="Download invoice" style="width:36px;height:36px;border:0;border-radius:var(--radius-full);background:var(--brand-50);color:var(--primary);display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:var(--brand-100)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/download.svg) center/contain no-repeat"></span></button></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ showNarrow }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;box-shadow:inset 0 1px 0 var(--border)">
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:10px;padding:16px {{ cardPadX }};box-shadow:inset 0 -1px 0 var(--border)">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="Vendor Order Details.dc.html" style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--text)">#{{ r.id }}</a><span data-ui="Badge" style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:var(--radius-full);background:{{ r.statusBg }};color:{{ r.statusFg }};font-size:12px;font-weight:600;white-space:nowrap;justify-self:start"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:currentColor"></span>{{ r.status }}</span><span style="flex:1"></span><span style="font-weight:600;font-size:15px">{{ r.total }}</span></div>
+                <div style="display:flex;align-items:center;gap:10px"><span data-ui="Avatar" style="flex:none;width:34px;height:34px;border-radius:var(--radius-full);background:var(--brand-100);color:var(--brand-800);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:12px;font-weight:700">{{ r.ini }}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35"><span style="font-weight:600;font-size:14px">{{ r.cust }}</span><span style="font-size:12.5px;color:var(--text-muted)">{{ r.date }} · {{ r.time }} · {{ r.items }} items</span></span><span data-ui="Badge" style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:var(--radius-full);background:{{ r.payBg }};color:{{ r.payFg }};font-size:12px;font-weight:600;white-space:nowrap;justify-self:start"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:currentColor"></span>{{ r.pay }}</span></div>
+                <div style="display:flex;gap:6px"><a href="Vendor Order Details.dc.html" title="View order" aria-label="View order" style="width:36px;height:36px;border-radius:var(--radius-full);background:var(--info-50);color:var(--info-700);display:flex;align-items:center;justify-content:center;transition:background var(--dur-fast) var(--ease)" style-hover="background:var(--surface-sunken);color:var(--info-700)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/eye.svg) center/contain no-repeat"></span></a><button type="button" onClick="{{ r.invoice }}" title="Download invoice" aria-label="Download invoice" style="width:36px;height:36px;border:0;border-radius:var(--radius-full);background:var(--brand-50);color:var(--primary);display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:var(--brand-100)"><span style="width:16px;height:16px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/download.svg) center/contain no-repeat"></span></button></div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ showPager }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;padding:var(--space-2) {{ cardPadX }}">
+          <span style="font-size:13px;color:var(--text-muted)">{{ rangeText }}</span>
+          <nav data-ui="Pagination" aria-label="Pagination" style="display:flex;align-items:center;gap:4px">
+            <button onClick="{{ prev }}" disabled="{{ prevDis }}" aria-label="Previous page" style="width:36px;height:36px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ prevOp }}" style-hover="background:var(--surface-sunken)"><span style="width:17px;height:17px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-left.svg) center/contain no-repeat;"></span></button>
+            <sc-for list="{{ pageBtns }}" as="pb" hint-placeholder-count="2"><button onClick="{{ pb.onClick }}" aria-current="{{ pb.cur }}" style="min-width:36px;height:36px;padding:0 8px;border:0;border-radius:var(--radius-full);background:{{ pb.bg }};color:{{ pb.fg }};font:inherit;font-size:13.5px;font-weight:600;cursor:pointer">{{ pb.n }}</button></sc-for>
+            <button onClick="{{ next }}" disabled="{{ nextDis }}" aria-label="Next page" style="width:36px;height:36px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ nextOp }}" style-hover="background:var(--surface-sunken)"><span style="width:17px;height:17px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/chevron-right.svg) center/contain no-repeat;"></span></button>
+          </nav>
+        </div>
+        </sc-if>
+      </section>
+      <sc-if value="{{ toastShow }}" hint-placeholder-val="{{ false }}">
+        <div role="status" data-ui="Sonner" style="position:fixed;left:50%;bottom:var(--space-3);transform:translateX(-50%);z-index:95;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;border-radius:var(--radius-full);background:var(--neutral-900);color:var(--neutral-0);box-shadow:var(--shadow-lg);font-size:14px;animation:stoa-rise var(--dur) var(--ease);max-width:calc(100vw - 32px)">
+          <span style="display:flex;color:var(--brand-300)"><span style="width:17px;height:17px;flex:none;background:currentColor;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/circle-check.svg) center/contain no-repeat;"></span></span><span>{{ toastText }}</span>
+          <sc-if value="{{ toastUndo }}" hint-placeholder-val="{{ false }}"><button onClick="{{ undo }}" style="height:32px;padding:0 14px;border:0;border-radius:var(--radius-full);background:var(--on-dark-10);color:var(--neutral-0);font:inherit;font-weight:600;font-size:13px;cursor:pointer">Undo</button></sc-if>
+        </div>
+      </sc-if>
+      <footer style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;padding-top:var(--space-2);margin-top:auto;font-size:var(--fs-small);color:var(--text-subtle)">
+        <span>© 2026 Stoa Marketplace · Seller Hub · Payments by Stripe</span>
+        <span style="display:flex;gap:var(--space-2)"><a href="#" style="color:var(--text-muted)" style-hover="color:var(--primary)">Seller policies</a><a href="#" style="color:var(--text-muted)" style-hover="color:var(--primary)">Fees</a><a href="#" style="color:var(--text-muted)" style-hover="color:var(--primary)">Help center</a></span>
+      </footer>
+    </main>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Default&quot;,&quot;Loading&quot;,&quot;Empty&quot;,&quot;Error&quot;],&quot;default&quot;:&quot;Default&quot;,&quot;tsType&quot;:&quot;'Default'|'Loading'|'Empty'|'Error'&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;frame&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Desktop&quot;,&quot;Mobile&quot;],&quot;default&quot;:&quot;Desktop&quot;,&quot;tsType&quot;:&quot;'Desktop'|'Mobile'&quot;,&quot;section&quot;:&quot;Preview&quot;}}">
+const IC = n => 'url(https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/' + n + '.svg) center/contain no-repeat';
+const RAIL = [
+  ['home', 'house', 'Home', [['Overview', [['Dashboard', 'layout-dashboard', 'Vendor Dashboard.dc.html'], ['POS', 'monitor']]]]],
+  ['products', 'package', 'Catalog', [['Products', [['Product list', 'list', 'Vendor Product List.dc.html'], ['Approved products', 'badge-check'], ['New product requests', 'clock'], ['Denied requests', 'circle-x'], ['Add new product', 'package-plus', 'Vendor Add Product.dc.html'], ['Product gallery', 'images'], ['Limited stock', 'triangle-alert'], ['Bulk import', 'upload'], ['Restock requests', 'refresh-ccw']]], ['Product reviews', [['Product reviews', 'star', 'Vendor Product Reviews.dc.html']]]]],
+  ['orders', 'shopping-bag', 'Orders', [['Sales', [['All orders', 'list', null, 25], ['Pending', 'clock', null, 3], ['Confirmed', 'circle-check', null, 4], ['Packaging', 'package', null, 1], ['Out for delivery', 'truck', null, 2], ['Delivered', 'package-check', null, 11], ['Returned', 'undo-2', null, 1], ['Failed to deliver', 'circle-x', null, 2], ['Canceled', 'ban', null, 1]]], ['Refunds', [['Refund requests', 'receipt']]]]],
+  ['reviews', 'message-square-text', 'Reviews', [['Feedback', [['Product reviews', 'star', 'Vendor Product Reviews.dc.html'], ['Customer questions', 'circle-help']]]]],
+  ['promo', 'megaphone', 'Marketing', [['Promotion management', [['Coupons', 'ticket-percent', 'Vendor Coupon.dc.html'], ['Clearance sale', 'tag']]]]],
+  ['reports', 'chart-column', 'Reports', [['Reports & analytics', [['Transactions report', 'arrow-left-right', 'Vendor Transaction Report.dc.html'], ['Product report', 'package', 'Vendor Product Report.dc.html'], ['Order report', 'shopping-bag', 'Vendor Order Report.dc.html'], ['Tax report', 'landmark']]]]],
+  ['people', 'users', 'Delivery', [['Fulfilment', [['Delivery partners', 'bike'], ['Shipping zones', 'map-pin']]]]],
+  ['settings', 'settings-2', 'Settings', [['Store', [['Store profile', 'store'], ['Payouts · Stripe', 'credit-card'], ['Team members', 'users'], ['Policies', 'file-text']]], ['Account', [['Profile information', 'user-round', 'Vendor Profile.dc.html'], ['Change password', 'key-round', 'Vendor Change Password.dc.html']]]]]
+];
+
+const SC = { 'Pending': ['var(--warning-50)', 'var(--warning-700)', 'clock'], 'Confirmed': ['var(--info-50)', 'var(--info-700)', 'circle-check'], 'Packaging': ['var(--brand-50)', 'var(--brand-800)', 'package'], 'Out for delivery': ['var(--brand-100)', 'var(--brand-900)', 'truck'], 'Delivered': ['var(--success-50)', 'var(--success-700)', 'package-check'], 'Returned': ['var(--surface-sunken)', 'var(--text)', 'undo-2'], 'Failed to deliver': ['var(--error-50)', 'var(--error-700)', 'circle-x'], 'Canceled': ['var(--surface-sunken)', 'var(--text-muted)', 'ban'] };
+const PC = { 'Paid': ['var(--success-50)', 'var(--success-700)'], 'Awaiting payment': ['var(--warning-50)', 'var(--warning-700)'], 'Refunded': ['var(--surface-sunken)', 'var(--text-muted)'] };
+const STATUSES = Object.keys(SC);
+const CUST = [['Priya Nair', '4821'], ['Tomás Rivera', '1173'], ['Hannah Kim', '9020'], ['Marcus Osei', '3388'], ['Aiko Sato', '7714'], ['Daniel Fischer', '2051'], ['Leah Moore', '6402'], ['Sam Patel', '8839'], ['Grace Liu', '5517'], ['Omar Haddad', '0496']];
+const SEQ = ['Pending', 'Delivered', 'Confirmed', 'Delivered', 'Out for delivery', 'Pending', 'Delivered', 'Confirmed', 'Packaging', 'Delivered', 'Failed to deliver', 'Delivered', 'Confirmed', 'Returned', 'Delivered', 'Pending', 'Out for delivery', 'Delivered', 'Canceled', 'Delivered', 'Confirmed', 'Failed to deliver', 'Delivered', 'Delivered', 'Delivered'];
+const MON = ['Dec', 'Nov', 'Oct'];
+const ORDERS = SEQ.map((st, i) => {
+  const c = CUST[(i * 3) % CUST.length], day = 9 - Math.floor(i * 1.6);
+  const d = day > 0 ? day + ' Dec 2026' : (30 + day) + ' Nov 2026';
+  const amt = [165.5, 42, 28, 189, 76.5, 12, 142, 58, 94, 48, 129, 34, 64, 26, 211, 38, 16, 88, 22, 159, 44, 71.5, 29, 118, 52][i];
+  const pay = st === 'Canceled' || st === 'Returned' ? 'Refunded' : st === 'Pending' && i % 2 === 0 ? 'Awaiting payment' : 'Paid';
+  const hh = (7 + i * 5) % 24, mm = (i * 17) % 60;
+  return { id: 100193 - i * 3, status: st, cust: c[0], phone: '+1 •••• ' + c[1], date: d, time: (hh % 12 || 12) + ':' + String(mm).padStart(2, '0') + (hh < 12 ? ' AM' : ' PM'), total: amt, items: 1 + (i % 4), pay, recent: i < 10 };
+});
+const PER = 10;
+const ini = n => n.split(' ').map(x => x[0]).join('').slice(0, 2).toUpperCase();
+class Component extends DCLogic {
+  state = { w: 1440, rail: 'orders', drawer: false, collapsed: false, menu: false, tip: null, nav: 'All orders', q: '', pay: 'All', when: 'All time', page: 1, filters: false, toast: null, ov: null };
+
+  rootRef = { current: null };
+  menuRef = React.createRef();
+  setRoot = el => { this.rootRef.current = el; if (el) { this.observe(); this.measure(); } };
+  measure = () => { const el = this.rootRef.current; if (!el) return; const w = Math.round(el.getBoundingClientRect().width); if (w && Math.abs(w - this.state.w) > 2) this.setState({ w }); };
+  observe() {
+    const el = this.rootRef.current;
+    if (!el || this.observed === el) return;
+    this.observed = el; this.ro && this.ro.disconnect();
+    this.ro = new ResizeObserver(e => { const w = Math.round(e[0].contentRect.width); if (Math.abs(w - this.state.w) > 2) this.setState({ w }); });
+    this.ro.observe(el);
+  }
+  onDocDown = e => { if (this.state.menu && this.menuRef.current && !this.menuRef.current.contains(e.target)) this.setState({ menu: false }); };
+  onKey = e => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: false }); };
+  mountShell() { this.observe(); this.measure(); window.addEventListener('resize', this.measure); document.addEventListener('mousedown', this.onDocDown); document.addEventListener('keydown', this.onKey); }
+  componentWillUnmount() { window.removeEventListener('resize', this.measure); document.removeEventListener('mousedown', this.onDocDown); document.removeEventListener('keydown', this.onKey); this.ro && this.ro.disconnect(); clearTimeout(this.mt); clearTimeout(this.tt); clearTimeout(this.st); }
+  view() { return (this.props.state || 'Default').toLowerCase(); }
+  shellVals() {
+    const { w, rail, nav, drawer, collapsed } = this.state;
+    const mobileFrame = (this.props.frame || 'Desktop') === 'Mobile';
+    const sideOverlay = w < 1024;
+    const mainW = w - (sideOverlay || collapsed ? 0 : 308);
+    const isMobile = mainW < 640, compactHeader = mainW < 1000;
+    const menuOpen = !!this.state.menu;
+    const railItems = RAIL.map(([k, icon, label]) => ({ label, mask: IC(icon), bg: k === rail ? 'var(--brand-700)' : 'transparent', fg: k === rail ? 'var(--neutral-0)' : 'var(--neutral-400)', onClick: () => this.setState({ rail: k }) }));
+    const sec = RAIL.find(r => r[0] === rail);
+    const panelGroups = sec[3].map(([h, items]) => ({ h, items: items.map(([label, icon, href, count]) => {
+      const on = label === nav;
+      return { label, count, hasCount: count != null, cBg: on ? 'var(--primary)' : 'var(--surface-sunken)', cFg: on ? 'var(--primary-fg)' : 'var(--text-muted)', mask: IC(icon), bg: on ? 'var(--primary-subtle)' : 'transparent', fg: on ? 'var(--primary)' : 'var(--text-muted)', weight: on ? 600 : 500, onClick: () => (href && label !== nav) ? (window.location.href = href) : this.setState({ nav: label, drawer: false }) };
+    }) }));
+    const tipOn = {}; ['first', 'email', 'pw'].forEach(k => { tipOn[k] = () => this.setState({ tip: k }); });
+    const tip = { first: this.state.tip === 'first', email: this.state.tip === 'email', pw: this.state.tip === 'pw' };
+    return {
+      mainW, isMobile, rootRef: this.setRoot, showHeaderExtras: !compactHeader,
+      menuRef: this.menuRef, menuOpen, menuRot: menuOpen ? '180deg' : '0deg', menuBtnBg: menuOpen ? 'var(--surface-sunken)' : 'transparent',
+      toggleMenu: () => { clearTimeout(this.mt); this.setState({ menu: true }); }, closeMenu: () => this.setState({ menu: false }),
+      openMenu: () => { clearTimeout(this.mt); this.setState({ menu: true }); },
+      closeMenuSoon: () => { clearTimeout(this.mt); this.mt = setTimeout(() => this.setState({ menu: false }), 180); },
+      sideDisplay: !sideOverlay && collapsed ? 'none' : 'flex',
+      outerBg: mobileFrame ? 'var(--neutral-200)' : 'var(--bg)', outerPad: mobileFrame ? 'var(--space-4) var(--space-2)' : '0',
+      frameW: mobileFrame ? '390px' : 'none', frameMinH: mobileFrame ? '844px' : '100vh',
+      frameRadius: mobileFrame ? 'var(--radius-xl)' : '0', frameShadow: mobileFrame ? 'var(--shadow-xl)' : 'none',
+      sidePos: sideOverlay ? 'absolute' : 'sticky', sideH: sideOverlay ? 'auto' : '100vh',
+      sideTransform: sideOverlay && !drawer ? 'translateX(-105%)' : 'none', sideShadow: sideOverlay && drawer ? 'var(--shadow-xl)' : 'none',
+      showScrim: sideOverlay && drawer, closeDrawer: () => this.setState({ drawer: false }),
+      panelShow: true,
+      sideBtnMask: IC(sideOverlay ? 'menu' : (collapsed ? 'panel-left-open' : 'panel-left-close')),
+      toggleSide: () => sideOverlay ? this.setState({ drawer: !drawer }) : this.setState({ collapsed: !collapsed }),
+      fullscreen: () => { const d = document; d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen && d.documentElement.requestFullscreen().catch(() => {}); },
+      railItems, panelTitle: sec[2], panelGroups,
+      contentPadX: isMobile ? 'var(--space-2)' : 'var(--space-4)', contentPadY: isMobile ? 'var(--space-3)' : 'var(--space-4)',
+      cardPadX: isMobile ? 'var(--space-2)' : 'var(--space-3)',
+      formCols: mainW < 720 ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      tipOn, tip, tipOff: () => this.setState({ tip: null })
+    };
+  }
+
+  view() { return (this.props.state || 'Default').toLowerCase(); }
+  shellVals() {
+    const { w, rail, nav, drawer, collapsed } = this.state;
+    const mobileFrame = (this.props.frame || 'Desktop') === 'Mobile';
+    const sideOverlay = w < 1024;
+    const mainW = w - (sideOverlay || collapsed ? 0 : 308);
+    const isMobile = mainW < 640, compactHeader = mainW < 1000;
+    const menuOpen = !!this.state.menu;
+    const railItems = RAIL.map(([k, icon, label]) => ({ label, mask: IC(icon), bg: k === rail ? 'var(--brand-700)' : 'transparent', fg: k === rail ? 'var(--neutral-0)' : 'var(--neutral-400)', onClick: () => this.setState({ rail: k }) }));
+    const sec = RAIL.find(r => r[0] === rail);
+    const panelGroups = sec[3].map(([h, items]) => ({ h, items: items.map(([label, icon, href]) => {
+      const on = label === nav;
+      return { label, mask: IC(icon), bg: on ? 'var(--primary-subtle)' : 'transparent', fg: on ? 'var(--primary)' : 'var(--text-muted)', weight: on ? 600 : 500, onClick: () => (href && label !== nav) ? (window.location.href = href) : this.setState({ nav: label, drawer: false }) };
+    }) }));
+    const tipOn = {}; ['first', 'email', 'pw'].forEach(k => { tipOn[k] = () => this.setState({ tip: k }); });
+    const tip = { first: this.state.tip === 'first', email: this.state.tip === 'email', pw: this.state.tip === 'pw' };
+    return {
+      mainW, isMobile, rootRef: this.setRoot, showHeaderExtras: !compactHeader,
+      menuRef: this.menuRef, menuOpen, menuRot: menuOpen ? '180deg' : '0deg', menuBtnBg: menuOpen ? 'var(--surface-sunken)' : 'transparent',
+      toggleMenu: () => { clearTimeout(this.mt); this.setState({ menu: true }); }, closeMenu: () => this.setState({ menu: false }),
+      openMenu: () => { clearTimeout(this.mt); this.setState({ menu: true }); },
+      closeMenuSoon: () => { clearTimeout(this.mt); this.mt = setTimeout(() => this.setState({ menu: false }), 180); },
+      sideDisplay: !sideOverlay && collapsed ? 'none' : 'flex',
+      outerBg: mobileFrame ? 'var(--neutral-200)' : 'var(--bg)', outerPad: mobileFrame ? 'var(--space-4) var(--space-2)' : '0',
+      frameW: mobileFrame ? '390px' : 'none', frameMinH: mobileFrame ? '844px' : '100vh',
+      frameRadius: mobileFrame ? 'var(--radius-xl)' : '0', frameShadow: mobileFrame ? 'var(--shadow-xl)' : 'none',
+      sidePos: sideOverlay ? 'absolute' : 'sticky', sideH: sideOverlay ? 'auto' : '100vh',
+      sideTransform: sideOverlay && !drawer ? 'translateX(-105%)' : 'none', sideShadow: sideOverlay && drawer ? 'var(--shadow-xl)' : 'none',
+      showScrim: sideOverlay && drawer, closeDrawer: () => this.setState({ drawer: false }),
+      panelShow: true,
+      sideBtnMask: IC(sideOverlay ? 'menu' : (collapsed ? 'panel-left-open' : 'panel-left-close')),
+      toggleSide: () => sideOverlay ? this.setState({ drawer: !drawer }) : this.setState({ collapsed: !collapsed }),
+      fullscreen: () => { const d = document; d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen && d.documentElement.requestFullscreen().catch(() => {}); },
+      railItems, panelTitle: sec[2], panelGroups,
+      contentPadX: isMobile ? 'var(--space-2)' : 'var(--space-4)', contentPadY: isMobile ? 'var(--space-3)' : 'var(--space-4)',
+      cardPadX: isMobile ? 'var(--space-2)' : 'var(--space-3)',
+      formCols: mainW < 720 ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      tipOn, tip, tipOff: () => this.setState({ tip: null })
+    };
+  }
+
+
+  view() { return (this.state.ov || this.props.state || 'Default').toLowerCase(); }
+  componentDidMount() { this.mountShell(); }
+  componentDidUpdate(pp) { this.observe(); if (pp.state !== this.props.state) this.setState({ ov: null }); }
+  showToast(text, undo) { clearTimeout(this.tt); this.setState({ toast: { text, undo } }); this.tt = setTimeout(() => this.setState({ toast: null }), 4000); }
+  seg(key, opts, labels) { return opts.map((o, i) => { const on = this.state[key] === o; return { l: labels ? labels[i] : o, on, bg: on ? 'var(--surface)' : 'transparent', fg: on ? 'var(--text)' : 'var(--text-muted)', sh: on ? 'var(--shadow-sm)' : 'none', onClick: () => this.setState({ [key]: o, page: 1 }) }; }); }
+  pagerVals(total, page, pages, per, noun) {
+    const from = total ? (page - 1) * per + 1 : 0, to = Math.min(total, page * per);
+    return {
+      rangeText: 'Showing ' + from + '–' + to + ' of ' + total + ' ' + noun,
+      prev: () => this.setState({ page: Math.max(1, page - 1) }), next: () => this.setState({ page: Math.min(pages, page + 1) }),
+      prevDis: page <= 1, nextDis: page >= pages, prevOp: page <= 1 ? 0.4 : 1, nextOp: page >= pages ? 0.4 : 1,
+      pageBtns: Array.from({ length: pages }, (_, i) => ({ n: i + 1, cur: i + 1 === page ? 'page' : 'false', bg: i + 1 === page ? 'var(--primary)' : 'transparent', fg: i + 1 === page ? 'var(--primary-fg)' : 'var(--text)', onClick: () => this.setState({ page: i + 1 }) }))
+    };
+  }
+  baseVals() {
+    const s = this.state;
+    return {
+      q: s.q, hasQ: !!s.q, onQ: e => this.setState({ q: e.target.value, page: 1 }), clearQ: () => this.setState({ q: '', page: 1 }),
+      doSearch: e => { e.preventDefault(); this.setState({ page: 1 }); },
+      toggleFilters: () => this.setState({ filters: !s.filters }), filtersOpen: s.filters,
+      filterBg: s.filters ? 'var(--primary-subtle)' : 'var(--surface)', filterFg: s.filters ? 'var(--primary)' : 'var(--text)',
+      retry: () => { this.setState({ ov: 'Loading' }); clearTimeout(this.rt); this.rt = setTimeout(() => this.setState({ ov: 'Default' }), 900); },
+      toastShow: !!s.toast, toastText: s.toast ? s.toast.text : '', toastUndo: !!(s.toast && s.toast.undo), undo: () => { s.toast && s.toast.undo && s.toast.undo(); this.setState({ toast: null }); },
+      stop: e => e.stopPropagation(), skel: [1, 2, 3, 4, 5, 6]
+    };
+  }
+
+  componentDidMount() { this.mountShell(); const h = decodeURIComponent((window.location.hash || '').slice(1)); if (h && (h === 'All orders' || SC[h])) this.setState({ nav: h }); }
+  renderVals() {
+    const s = this.state, v = this.view(), sv = this.shellVals();
+    const all = v === 'empty' ? [] : ORDERS;
+    const status = s.nav === 'All orders' || !SC[s.nav] ? 'All' : s.nav;
+    const q = s.q.trim().toLowerCase();
+    const list = all.filter(o => (status === 'All' || o.status === status) && (!q || String(o.id).includes(q) || o.cust.toLowerCase().includes(q)) && (s.pay === 'All' || o.pay === s.pay) && (s.when === 'All time' || o.recent));
+    const pages = Math.max(1, Math.ceil(list.length / PER)), page = Math.min(s.page, pages);
+    const rows = list.slice((page - 1) * PER, page * PER).map((o, i) => ({
+      sl: (page - 1) * PER + i + 1, id: o.id, date: o.date, time: o.time, cust: o.cust, ini: ini(o.cust), phone: o.phone, items: o.items,
+      total: '$' + o.total.toFixed(2), pay: o.pay, payBg: PC[o.pay][0], payFg: PC[o.pay][1],
+      status: o.status, statusBg: SC[o.status][0], statusFg: SC[o.status][1],
+      invoice: () => this.showToast('Invoice INV-' + o.id + '.pdf downloaded')
+    }));
+    const busy = v === 'loading', err = v === 'error', empty = !busy && !err && list.length === 0;
+    const filtered = !!q || s.pay !== 'All' || s.when !== 'All time' || status !== 'All';
+    const fc = (s.pay !== 'All') + (s.when !== 'All time');
+    const stats = STATUSES.map(k => { const on = status === k, n = all.filter(o => o.status === k).length; return { label: k, count: n, on, mask: IC(SC[k][2]), iBg: SC[k][0], iFg: SC[k][1], bg: on ? 'var(--primary-subtle)' : 'var(--surface-muted)', sh: on ? 'inset 0 0 0 1.5px var(--primary)' : 'none', onClick: () => this.setState({ nav: on ? 'All orders' : k, page: 1 }) }; });
+    return {
+      ...sv, ...this.baseVals(), ...this.pagerVals(list.length, page, pages, PER, 'orders'), crumb: status === 'All' ? 'All orders' : status,
+      listTitle: status === 'All' ? 'All orders' : status + ' orders', listCount: status === 'All' ? all.length : list.length,
+      stats, statCols: sv.mainW >= 1100 ? 'repeat(4,minmax(0,1fr))' : sv.mainW >= 520 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
+      rows, isLoading: busy, isError: err, isEmpty: empty,
+      showWide: !busy && !err && !empty && sv.mainW >= 900, showNarrow: !busy && !err && !empty && sv.mainW < 900, showPager: !busy && !err && !empty,
+      emptyMask: IC(filtered && all.length ? 'search-x' : 'shopping-bag'),
+      emptyTitle: all.length ? 'No orders match' : 'No orders yet',
+      emptyText: all.length ? 'Nothing matches this status, search or filter. Try widening the date range.' : 'When shoppers buy from Marlow & Finch, their orders land here — split out from any other sellers in the same checkout.',
+      emptyCanClear: all.length > 0, emptyCta: !all.length, emptyHref: 'Vendor Product List.dc.html', emptyCtaLbl: 'Review your products',
+      clearAll: () => this.setState({ q: '', pay: 'All', when: 'All time', nav: 'All orders', page: 1 }),
+      filterCount: fc, filterCountShow: fc > 0,
+      payOpts: this.seg('pay', ['All', 'Paid', 'Awaiting payment', 'Refunded']), dateOpts: this.seg('when', ['Last 14 days', 'All time']),
+      exportCsv: () => this.showToast('Exported ' + list.length + ' orders to CSV')
+    };
+  }
+}
+</script>
+</body>
+</html>
