@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Design references (DC runtime + mockups) are not app code.
+    "src/designs/**",
   ]),
 ]);
 

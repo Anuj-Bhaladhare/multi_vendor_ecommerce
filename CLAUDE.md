@@ -1,6 +1,6 @@
 # CLAUDE.md — Stoa Marketplace
 
-Guidance for Claude when working in this repository. Read this file and `DESIGN_SYSTEM.md` before making changes.
+Guidance for Claude when working in this repository. Read this file and `docs/DESIGN_SYSTEM.md` (visual reference: `src/designs/Design System.dc.html`) before making changes.
 
 ## 1. Project
 
@@ -29,16 +29,15 @@ Non-negotiable product rules:
 
 Confirm each item against `package.json`; items marked *(verify)* were not visible from the design.
 
-- **Next.js** (App Router) + **React** + **TypeScript** (strict) *(verify version)*
-- **Tailwind CSS** themed entirely from CSS variables in `stoa-tokens.css` *(verify v3 or v4)*
-- **shadcn/ui** (Radix) — the design maps every element to a shadcn component (`data-ui="Card"`, `Tabs`, `DropdownMenu`, `Badge`, `AlertDialog`, `Sheet`, `Sonner`, `Pagination`, `Command`, `Progress`, `Skeleton`, …)
-- **lucide-react** icons (the only icon set)
-- **Chart.js** via `react-chartjs-2` for reports (the design uses Chart.js 4.4) *(verify)*
+- **Next.js 16.5** (App Router, `src/app/`, Turbopack, `cacheComponents` + `reactCompiler` on) + **React 19.3** + **TypeScript** (strict)
+- **Tailwind CSS v4** — tokens from `src/designs/stoa-tokens.css` mapped in `src/app/globals.css` (`@theme inline`)
+- No component library is installed: primitives are hand-built in `src/components/ui` (shadcn naming kept in spirit)
+- **lucide-react** icons (the only icon set; the only added dependency)
+- **Charts:** token-styled SVG components in `src/components/charts` (no Chart.js — decided with the owner)
 - **next/font/google**: Bricolage Grotesque, Instrument Sans, JetBrains Mono
-- Forms: `react-hook-form` + `zod` *(verify / ask before adding)*
-- Data tables: `@tanstack/react-table` *(verify / ask before adding)*
-- Toasts: `sonner`
-- Payments: Stripe
+- Forms: native forms + `useActionState` + shared validators (`features/*/…-form.ts`) used on client and server. No zod/react-hook-form.
+- Tables: in-repo `components/data/DataTable` (no tanstack)
+- Payments: Stripe — not installed; `/checkout/payment` refuses to proceed until `STRIPE_SECRET_KEY` is configured
 
 ## 4. Project structure
 
@@ -192,3 +191,15 @@ Design files (`*.dc.html`) are the visual spec; screenshots in `uploads/` are th
 | AdminEarningReports · AdminOrderReport · AdminProductReport · AdminProductStock | `/admin/reports/{earnings,orders,products,stock}` |
 
 Not yet designed (nav items exist, pages don't): POS, refunds, categories/brands/attributes, wallet & loyalty, delivery partners, team & roles, support tickets (admin), banners/coupons/flash deals (admin), tax reports, settings. Follow existing patterns and ask before inventing new layouts.
+
+## 12. Repo specifics (as built)
+
+- **Scripts:** `npm run typecheck` (`next typegen && tsc --noEmit`), `npm run lint`, `npm run build`. `src/designs/` is ignored by ESLint.
+- **Next 16 rules:** request data (`params`, `searchParams`, `usePathname`, `useSearchParams`) must be read inside `<Suspense>`. Pages follow `export default function Page({ searchParams }: PageProps<"/route">) { return <Suspense fallback={…}><Inner searchParams={searchParams} /></Suspense> }`. `error.tsx` receives `{ error, retry }` (not `reset`). `page.tsx` files export only `default` and `metadata`; shared constants live in `features/`.
+- **Route groups:** seller hub pages are in `app/vendor/(hub)/` (login/register sit outside it); admin pages in `app/admin/(console)/`. Each group's layout renders `DashboardShell` with its nav config from `lib/nav.ts`.
+- **Server → client props:** never pass functions or component types (e.g. lucide icons) from a server component to a client component. Pass elements (`icon={<ListFilter />}`), string templates (`productHref="/admin/products/:id"`) or value kinds (`value: "money" | "count"`). `"use server"` files export only async functions (types are fine).
+- **Preview mode (no auth backend yet):** `features/auth/session.ts` returns fixed preview viewers (customer, approved vendor, admin). Guards `requireCustomer` / `requireApprovedVendor` / `requireAdmin` are the single place to swap in real auth. Login/register/add-vendor/change-password validate input and then refuse honestly — they never fake success.
+- **Mock data:** `features/<domain>/mock.ts` behind `api.ts`. Server actions mutate in memory and `revalidatePath`; changes reset on server restart. Reporting "today" is `REPORT_TODAY` (`features/reports/periods.ts`).
+- **Product review:** new vendor products are `Pending` until an admin approves. An edit to a live product is stored as `pendingUpdate` (`requestKind: "update"`) — the live listing is unchanged until approval; denial discards it and records `denyReason`. (PRD Q5 is still open; this is the conservative choice.)
+- **Uploads / email / payouts:** file storage, email and Stripe Connect are not configured; the related controls are disabled with an explanation.
+- **DataTable:** columns config (`csv`, `sortValue`, `mobile`, `srOnlyHeader`), URL-backed `q`/`sort`/`page`, CSV export of the filtered rows, `toolbar` and `header` slots, cards below 640px via `@container/main`.
