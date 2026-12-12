@@ -1,9 +1,15 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { getProduct, isPublic } from "@/features/catalog/api";
+import { runAction, type ActionResult } from "@/lib/action";
+import { getCustomerUserId } from "@/lib/auth/permissions";
 import { validateAddress, type CheckoutAddress } from "./address";
 import { priceCart, type PricedLine, type ShipKey } from "./pricing";
+import { createPaymentIntent } from "./payment-intent";
+import { placeOrderForCustomer, type PlacedOrder } from "./place-order";
+import type { PlaceOrderInput } from "./schema";
 import { isStripeConfigured, StripeError, stripeRequest, type StripeCheckoutSession } from "./stripe";
 
 export interface CheckoutLineInput {
@@ -80,4 +86,30 @@ export async function startCheckout(input: StartCheckoutInput): Promise<StartChe
     const code = e instanceof StripeError ? e.code : "stripe_error";
     return { ok: false, code, title: "Payments are temporarily unavailable", message: "We couldn’t reach our payment provider, Stripe. You haven’t been charged — try again in a moment." };
   }
+}
+
+/**
+ * Place an order from the signed-in customer's cart (database checkout, CLAUDE.md §12.6).
+ * For card payments it then creates the Stripe PaymentIntent; `clientSecret` is null when Stripe
+ * isn't configured or couldn't be reached — the order stays with a pending payment either way.
+ */
+export async function placeOrder(
+  cartId: string,
+  checkoutInput: PlaceOrderInput,
+): Promise<ActionResult<PlacedOrder & { clientSecret: string | null }>> {
+  return runAction(async () => {
+    const customerId = await getCustomerUserId();
+    const placed = await placeOrderForCustomer(customerId, cartId, checkoutInput);
+    let clientSecret: string | null = null;
+    if (placed.paymentMethod === "card" && isStripeConfigured()) {
+      try {
+        clientSecret = await createPaymentIntent(placed.paymentId);
+      } catch (error) {
+        console.error("PaymentIntent creation failed for order", placed.orderId, error);
+      }
+    }
+    revalidatePath("/cart");
+    revalidatePath("/account/orders");
+    return { ...placed, clientSecret };
+  });
 }

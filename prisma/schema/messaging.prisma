@@ -1,0 +1,177 @@
+// M12 Messaging & support + M13 Notifications — docs/DATABASE_ARCHITECTURE.md §8.13, §8.14.
+
+/// std. Raw SQL: CHECK (channel <> 'seller' OR store_id IS NOT NULL); CHECK customer_unread_count >= 0.
+model Conversation {
+  id                  String              @id @default(uuid(7)) @db.Uuid
+  customerId          String              @map("customer_id") @db.Uuid
+  channel             ConversationChannel
+  storeId             String?             @map("store_id") @db.Uuid
+  orderId             String?             @map("order_id") @db.Uuid
+  subOrderId          String?             @map("sub_order_id") @db.Uuid
+  subject             String?             @db.VarChar(160)
+  status              ConversationStatus
+  /// Order updates are read-only.
+  isReadOnly          Boolean             @map("is_read_only")
+  lastMessageAt       DateTime?           @map("last_message_at") @db.Timestamptz(6)
+  customerUnreadCount Int                 @map("customer_unread_count")
+  createdAt           DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime            @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  customer User      @relation("ConversationCustomer", fields: [customerId], references: [id], onDelete: Cascade)
+  store    Store?    @relation(fields: [storeId], references: [id], onDelete: SetNull)
+  order    Order?    @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  subOrder SubOrder? @relation(fields: [subOrderId], references: [id], onDelete: SetNull)
+
+  messages Message[]
+
+  @@index([customerId, lastMessageAt(sort: Desc)])
+  @@index([storeId])
+  @@index([orderId])
+  @@index([subOrderId])
+  @@map("conversations")
+}
+
+model Message {
+  id             String            @id @default(uuid(7)) @db.Uuid
+  conversationId String            @map("conversation_id") @db.Uuid
+  senderType     MessageSenderType @map("sender_type")
+  senderUserId   String?           @map("sender_user_id") @db.Uuid
+  /// Null when attachment-only.
+  body           String?
+  /// AI tool calls / order cards.
+  metadata       Json?             @db.JsonB
+  createdAt      DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  readAt         DateTime?         @map("read_at") @db.Timestamptz(6)
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderUser   User?        @relation("MessageSender", fields: [senderUserId], references: [id], onDelete: SetNull)
+
+  attachments MessageAttachment[]
+
+  @@index([conversationId, createdAt])
+  @@index([senderUserId])
+  @@map("messages")
+}
+
+model MessageAttachment {
+  messageId String @map("message_id") @db.Uuid
+  fileId    String @map("file_id") @db.Uuid
+
+  message Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  file    File    @relation("MessageAttachmentFile", fields: [fileId], references: [id], onDelete: Restrict)
+
+  @@id([messageId, fileId])
+  @@index([fileId])
+  @@map("message_attachments")
+}
+
+/// std. ticket_number has no Prisma default yet: Step 10 creates the sequence and sets the DB
+/// default 'TK-' || nextval(...), and this field switches to @default(dbgenerated(...)) in the same
+/// migration. Raw SQL: CHECKs char_length(subject) >= 4, char_length(description) >= 20.
+model SupportTicket {
+  id                 String         @id @default(uuid(7)) @db.Uuid
+  ticketNumber       String         @unique @default(dbgenerated("('TK-'::text || nextval('support_ticket_number_seq'::regclass))")) @map("ticket_number") @db.VarChar(16)
+  userId             String         @map("user_id") @db.Uuid
+  subject            String         @db.VarChar(160)
+  type               TicketType
+  priority           TicketPriority
+  status             TicketStatus   @default(open)
+  orderId            String?        @map("order_id") @db.Uuid
+  storeId            String?        @map("store_id") @db.Uuid
+  description        String
+  /// Assumption A12.
+  assignedTo         String?        @map("assigned_to") @db.Uuid
+  /// 24 h SLA.
+  firstResponseDueAt DateTime       @map("first_response_due_at") @db.Timestamptz(6)
+  resolvedAt         DateTime?      @map("resolved_at") @db.Timestamptz(6)
+  reopenedAt         DateTime?      @map("reopened_at") @db.Timestamptz(6)
+  createdAt          DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user           User   @relation("TicketUser", fields: [userId], references: [id], onDelete: Cascade)
+  order          Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  store          Store? @relation(fields: [storeId], references: [id], onDelete: SetNull)
+  assignedToUser User?  @relation("TicketAssignee", fields: [assignedTo], references: [id], onDelete: SetNull)
+
+  messages    TicketMessage[]
+  attachments TicketAttachment[]
+
+  @@index([userId, status, updatedAt(sort: Desc)])
+  @@index([status, priority])
+  @@index([orderId])
+  @@index([storeId])
+  @@index([assignedTo])
+  @@map("support_tickets")
+}
+
+model TicketMessage {
+  id           String           @id @default(uuid(7)) @db.Uuid
+  ticketId     String           @map("ticket_id") @db.Uuid
+  authorUserId String?          @map("author_user_id") @db.Uuid
+  authorType   TicketAuthorType @map("author_type")
+  body         String
+  isInternal   Boolean          @default(false) @map("is_internal")
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  ticket     SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorUser User?         @relation("TicketMessageAuthor", fields: [authorUserId], references: [id], onDelete: SetNull)
+
+  attachments TicketAttachment[]
+
+  @@index([ticketId])
+  @@index([authorUserId])
+  @@map("ticket_messages")
+}
+
+/// Raw SQL: trigger — at most 4 attachments per ticket.
+model TicketAttachment {
+  ticketId        String  @map("ticket_id") @db.Uuid
+  fileId          String  @map("file_id") @db.Uuid
+  ticketMessageId String? @map("ticket_message_id") @db.Uuid
+
+  ticket        SupportTicket  @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  file          File           @relation("TicketAttachmentFile", fields: [fileId], references: [id], onDelete: Restrict)
+  ticketMessage TicketMessage? @relation(fields: [ticketMessageId], references: [id], onDelete: SetNull)
+
+  @@id([ticketId, fileId])
+  @@index([fileId])
+  @@index([ticketMessageId])
+  @@map("ticket_attachments")
+}
+
+/// In-app bell. type examples: order.new, ticket.reply, product.approved, product.denied,
+/// payout.paid, price_drop, back_in_stock.
+model Notification {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  /// Seller-scoped notifications.
+  storeId   String?   @map("store_id") @db.Uuid
+  type      String    @db.VarChar(60)
+  title     String    @db.VarChar(160)
+  body      String?
+  data      Json?     @db.JsonB
+  linkUrl   String?   @map("link_url")
+  readAt    DateTime? @map("read_at") @db.Timestamptz(6)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  store Store? @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt(sort: Desc)])
+  @@index([storeId])
+  @@map("notifications")
+}
+
+model NewsletterSubscriber {
+  id             String    @id @default(uuid(7)) @db.Uuid
+  email          String    @unique @db.Citext
+  userId         String?   @map("user_id") @db.Uuid
+  source         String?   @db.VarChar(40)
+  subscribedAt   DateTime  @map("subscribed_at") @db.Timestamptz(6)
+  unsubscribedAt DateTime? @map("unsubscribed_at") @db.Timestamptz(6)
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@map("newsletter_subscribers")
+}

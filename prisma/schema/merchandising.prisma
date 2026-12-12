@@ -1,0 +1,71 @@
+// M5 Merchandising (Home) — docs/DATABASE_ARCHITECTURE.md §8.6.
+
+/// std+actor
+model Banner {
+  id          String          @id @default(uuid(7)) @db.Uuid
+  placement   BannerPlacement
+  title       String          @db.VarChar(120)
+  subtitle    String?         @db.VarChar(200)
+  ctaLabel    String?         @map("cta_label") @db.VarChar(40)
+  ctaUrl      String?         @map("cta_url")
+  imageFileId String          @map("image_file_id") @db.Uuid
+  /// Seller spotlight banners.
+  storeId     String?         @map("store_id") @db.Uuid
+  startsAt    DateTime?       @map("starts_at") @db.Timestamptz(6)
+  endsAt      DateTime?       @map("ends_at") @db.Timestamptz(6)
+  sortOrder   Int             @map("sort_order") @db.SmallInt
+  isActive    Boolean         @map("is_active")
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  createdBy   String?         @map("created_by") @db.Uuid
+  updatedBy   String?         @map("updated_by") @db.Uuid
+
+  imageFile     File   @relation("BannerImage", fields: [imageFileId], references: [id], onDelete: Restrict)
+  store         Store? @relation(fields: [storeId], references: [id], onDelete: SetNull)
+  createdByUser User?  @relation("BannerCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)
+  updatedByUser User?  @relation("BannerUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  @@index([imageFileId])
+  @@index([storeId])
+  @@index([createdBy])
+  @@index([updatedBy])
+  @@map("banners")
+}
+
+/// std+actor. Raw SQL: CHECK ends_at > starts_at.
+model FlashDeal {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  title     String   @db.VarChar(120)
+  startsAt  DateTime @map("starts_at") @db.Timestamptz(6)
+  endsAt    DateTime @map("ends_at") @db.Timestamptz(6)
+  isActive  Boolean  @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  createdBy String?  @map("created_by") @db.Uuid
+  updatedBy String?  @map("updated_by") @db.Uuid
+
+  createdByUser User? @relation("FlashDealCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)
+  updatedByUser User? @relation("FlashDealUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  items FlashDealItem[]
+
+  @@index([createdBy])
+  @@index([updatedBy])
+  @@map("flash_deals")
+}
+
+model FlashDealItem {
+  flashDealId  String  @map("flash_deal_id") @db.Uuid
+  productId    String  @map("product_id") @db.Uuid
+  dealPrice    Decimal @map("deal_price") @db.Decimal(12, 2)
+  qtyAllocated Int     @map("qty_allocated")
+  /// Drives the "x% claimed" bar on ProductCard.
+  qtyClaimed   Int     @map("qty_claimed")
+
+  flashDeal FlashDeal @relation(fields: [flashDealId], references: [id], onDelete: Cascade)
+  product   Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([flashDealId, productId])
+  @@index([productId])
+  @@map("flash_deal_items")
+}

@@ -1,0 +1,45 @@
+// M15 Audit & system — docs/DATABASE_ARCHITECTURE.md §8.15, §17.
+
+/// Append-only. No foreign keys: logs outlive the users/stores/entities they reference.
+/// Partitioned monthly by RANGE (created_at) with a DEFAULT partition; UPDATE/DELETE blocked by
+/// trigger. Partitions: create_next_audit_partition() monthly job (prisma/sql/triggers.sql).
+model AuditLog {
+  id          BigInt   @default(autoincrement())
+  actorUserId String?  @map("actor_user_id") @db.Uuid
+  actorRole   String?  @map("actor_role") @db.VarChar(40)
+  storeId     String?  @map("store_id") @db.Uuid
+  /// e.g. product.approve, customer.block, order.status_change, coupon.delete
+  action      String   @db.VarChar(80)
+  entityType  String   @map("entity_type") @db.VarChar(60)
+  entityId    String   @map("entity_id") @db.Uuid
+  /// Diff with secrets redacted.
+  before      Json?    @db.JsonB
+  after       Json?    @db.JsonB
+  ipAddress   String?  @map("ip_address") @db.Inet
+  userAgent   String?  @map("user_agent")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@id([id, createdAt])
+  @@index([entityType, entityId, createdAt])
+  @@index([createdAt], type: Brin)
+  @@map("audit_logs")
+}
+
+/// "AI generations left" = platform_settings.ai_generations_per_month − count in period_month.
+model AiGenerationUsage {
+  id          BigInt    @id @default(autoincrement())
+  storeId     String    @map("store_id") @db.Uuid
+  userId      String?   @map("user_id") @db.Uuid
+  feature     AiFeature
+  /// First day of the month.
+  periodMonth DateTime  @map("period_month") @db.Date
+  tokensUsed  Int?      @map("tokens_used")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  store Store @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  user  User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([storeId, periodMonth])
+  @@index([userId])
+  @@map("ai_generation_usage")
+}

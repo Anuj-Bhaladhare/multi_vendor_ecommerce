@@ -1,0 +1,133 @@
+// M2 Stores & vendors — docs/DATABASE_ARCHITECTURE.md §8.4, relations §10.
+// Raw SQL (Step 10): stores slug CHECK ^[a-z0-9-]{3,60}$, commission_rate 0–100, rating_avg 0–5,
+// counters >= 0, partial UNIQUE (is_in_house) WHERE is_in_house, trigram GIN on name.
+
+/// std+soft+actor
+model Store {
+  id                String      @id @default(uuid(7)) @db.Uuid
+  ownerUserId       String      @map("owner_user_id") @db.Uuid
+  name              String      @db.VarChar(120)
+  slug              String      @unique @db.Citext
+  tagline           String?     @db.VarChar(160)
+  description       String?
+  primaryCategoryId String?     @map("primary_category_id") @db.Uuid
+  addressLine       String      @map("address_line") @db.VarChar(100)
+  city              String?     @db.VarChar(80)
+  region            String?     @db.VarChar(80)
+  postalCode        String?     @map("postal_code") @db.VarChar(20)
+  countryIso2       String      @map("country_iso2") @db.Char(2)
+  contactEmail      String?     @map("contact_email") @db.Citext
+  contactPhone      String?     @map("contact_phone") @db.VarChar(24)
+  logoFileId        String?     @map("logo_file_id") @db.Uuid
+  coverFileId       String?     @map("cover_file_id") @db.Uuid
+  isInHouse         Boolean     @default(false) @map("is_in_house")
+  status            StoreStatus @default(pending)
+  isOnVacation      Boolean     @default(false) @map("is_on_vacation")
+  handlingDays      Int         @default(1) @map("handling_days") @db.SmallInt
+  /// Null = platform default (platform_settings.commission_rate_default).
+  commissionRate    Decimal?    @map("commission_rate") @db.Decimal(5, 2)
+  isVerified        Boolean     @default(false) @map("is_verified")
+  approvedBy        String?     @map("approved_by") @db.Uuid
+  approvedAt        DateTime?   @map("approved_at") @db.Timestamptz(6)
+  termsAcceptedAt   DateTime?   @map("terms_accepted_at") @db.Timestamptz(6)
+  ratingAvg         Decimal     @default(0) @map("rating_avg") @db.Decimal(3, 2)
+  ratingCount       Int         @default(0) @map("rating_count")
+  productCount      Int         @default(0) @map("product_count")
+  orderCount        Int         @default(0) @map("order_count")
+  followerCount     Int         @default(0) @map("follower_count")
+  createdAt         DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt         DateTime?   @map("deleted_at") @db.Timestamptz(6)
+  createdBy         String?     @map("created_by") @db.Uuid
+  updatedBy         String?     @map("updated_by") @db.Uuid
+
+  owner           User      @relation("StoreOwner", fields: [ownerUserId], references: [id], onDelete: Restrict)
+  approvedByUser  User?     @relation("StoreApprovedBy", fields: [approvedBy], references: [id], onDelete: SetNull)
+  createdByUser   User?     @relation("StoreCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)
+  updatedByUser   User?     @relation("StoreUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+  country         Country   @relation(fields: [countryIso2], references: [iso2], onDelete: Restrict)
+  logoFile        File?     @relation("StoreLogo", fields: [logoFileId], references: [id], onDelete: SetNull)
+  coverFile       File?     @relation("StoreCover", fields: [coverFileId], references: [id], onDelete: SetNull)
+  primaryCategory Category? @relation("StorePrimaryCategory", fields: [primaryCategoryId], references: [id], onDelete: SetNull)
+
+  taxProfile        StoreTaxProfile?
+  payoutAccount     StorePayoutAccount?
+  followers         StoreFollower[]
+  userRoles         UserRole[]
+  files             File[]                   @relation("FileStore")
+  brands            Brand[]
+  products          Product[]
+  approvalRequests  ProductApprovalRequest[]
+  banners           Banner[]
+  cartStoreOptions  CartStoreOption[]
+  subOrders         SubOrder[]
+  ledgerEntries     LedgerEntry[]
+  payouts           Payout[]
+  coupons           Coupon[]
+  productReviews    ProductReview[]
+  conversations     Conversation[]
+  supportTickets    SupportTicket[]
+  notifications     Notification[]
+  aiGenerationUsage AiGenerationUsage[]
+
+  @@index([ownerUserId])
+  @@index([primaryCategoryId])
+  @@index([countryIso2])
+  @@index([logoFileId])
+  @@index([coverFileId])
+  @@index([approvedBy])
+  @@index([createdBy])
+  @@index([updatedBy])
+  @@index([status, createdAt(sort: Desc)])
+  @@index([ratingAvg(sort: Desc)])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "idx_stores__name_trgm")
+  @@map("stores")
+}
+
+/// std (1:1 stores)
+model StoreTaxProfile {
+  storeId           String    @id @map("store_id") @db.Uuid
+  tinEncrypted      Bytes?    @map("tin_encrypted")
+  tinLast4          String?   @map("tin_last4") @db.Char(4)
+  tinExpiryDate     DateTime? @map("tin_expiry_date") @db.Date
+  certificateFileId String?   @map("certificate_file_id") @db.Uuid
+  verifiedAt        DateTime? @map("verified_at") @db.Timestamptz(6)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  store           Store @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  certificateFile File? @relation("StoreTaxCertificate", fields: [certificateFileId], references: [id], onDelete: SetNull)
+
+  @@index([certificateFileId])
+  @@map("store_tax_profiles")
+}
+
+/// std (1:1 stores)
+model StorePayoutAccount {
+  storeId          String         @id @map("store_id") @db.Uuid
+  stripeAccountId  String         @unique @map("stripe_account_id") @db.VarChar(64)
+  chargesEnabled   Boolean        @map("charges_enabled")
+  payoutsEnabled   Boolean        @map("payouts_enabled")
+  detailsSubmitted Boolean        @map("details_submitted")
+  bankLast4        String?        @map("bank_last4") @db.Char(4)
+  payoutSchedule   PayoutSchedule @map("payout_schedule")
+  createdAt        DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  store Store @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  @@map("store_payout_accounts")
+}
+
+model StoreFollower {
+  storeId   String   @map("store_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  store Store @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([storeId, userId])
+  @@index([userId])
+  @@map("store_followers")
+}

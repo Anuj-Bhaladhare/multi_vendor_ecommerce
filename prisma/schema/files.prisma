@@ -1,0 +1,48 @@
+// M14 Files — docs/DATABASE_ARCHITECTURE.md §8.3, §18.
+// MIME allow-list and size/ratio limits per purpose are enforced in the upload API, not the DB.
+
+/// std
+model File {
+  id             String         @id @default(uuid(7)) @db.Uuid
+  uploadedBy     String?        @map("uploaded_by") @db.Uuid
+  storeId        String?        @map("store_id") @db.Uuid
+  purpose        FilePurpose
+  storageKey     String         @unique @map("storage_key")
+  originalName   String         @map("original_name") @db.VarChar(255)
+  mimeType       String         @map("mime_type") @db.VarChar(100)
+  sizeBytes      BigInt         @map("size_bytes")
+  width          Int?
+  height         Int?
+  checksumSha256 String         @map("checksum_sha256") @db.Char(64)
+  visibility     FileVisibility @default(private)
+  scanStatus     FileScanStatus @default(pending) @map("scan_status")
+  createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  uploadedByUser User?  @relation("FileUploadedBy", fields: [uploadedBy], references: [id], onDelete: SetNull)
+  store          Store? @relation("FileStore", fields: [storeId], references: [id], onDelete: SetNull)
+
+  userAvatars         User[]              @relation("UserAvatar")
+  accountRequests     AccountRequest[]
+  storeLogos          Store[]             @relation("StoreLogo")
+  storeCovers         Store[]             @relation("StoreCover")
+  taxCertificates     StoreTaxProfile[]   @relation("StoreTaxCertificate")
+  categoryImages      Category[]          @relation("CategoryImage")
+  brandLogos          Brand[]             @relation("BrandLogo")
+  productThumbnails   Product[]           @relation("ProductThumbnail")
+  productImages       ProductImage[]      @relation("ProductImageFile")
+  variantImages       ProductVariant[]    @relation("VariantImage")
+  productSeoImages    ProductSeo[]        @relation("ProductSeoMetaImage")
+  productFiles        ProductFile[]       @relation("ProductFileFile")
+  bannerImages        Banner[]            @relation("BannerImage")
+  orderItemThumbnails OrderItem[]         @relation("OrderItemThumbnail")
+  shipmentLabels      Shipment[]          @relation("ShipmentLabel")
+  invoices            Invoice[]           @relation("InvoiceFile")
+  reviewAttachments   ReviewAttachment[]  @relation("ReviewAttachmentFile")
+  messageAttachments  MessageAttachment[] @relation("MessageAttachmentFile")
+  ticketAttachments   TicketAttachment[]  @relation("TicketAttachmentFile")
+
+  @@index([uploadedBy])
+  @@index([storeId])
+  @@map("files")
+}

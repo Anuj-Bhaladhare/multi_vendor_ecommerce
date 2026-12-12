@@ -1,0 +1,349 @@
+// M3 Catalog + M4 Approvals & inventory — docs/DATABASE_ARCHITECTURE.md §8.5, relations §10, indexes §15.
+// Raw SQL (Step 10/11) — see each model's header comment for what Prisma can't express here.
+
+/// std+soft. Raw SQL: CHECK level IN (1,2,3); UNIQUE NULLS NOT DISTINCT (parent_id, name).
+model Category {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  parentId    String?   @map("parent_id") @db.Uuid
+  level       Int       @db.SmallInt
+  name        String    @db.VarChar(80)
+  slug        String    @unique @db.Citext
+  icon        String?   @db.VarChar(40)
+  imageFileId String?   @map("image_file_id") @db.Uuid
+  sortOrder   Int       @default(0) @map("sort_order")
+  isActive    Boolean   @default(true) @map("is_active")
+  /// Materialised path, e.g. /men/watches — subtree queries use LIKE '/men/%'.
+  path        String
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  parent    Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children  Category[] @relation("CategoryTree")
+  imageFile File?      @relation("CategoryImage", fields: [imageFileId], references: [id], onDelete: SetNull)
+
+  products      Product[]
+  primaryStores Store[]   @relation("StorePrimaryCategory")
+
+  // NULLS NOT DISTINCT in the DB (prisma/sql/indexes.sql).
+  @@unique([parentId, name], map: "uq_categories__parent_name")
+  @@index([imageFileId])
+  @@map("categories")
+}
+
+/// std+soft
+model Brand {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  name       String    @unique @db.VarChar(80)
+  slug       String    @unique @db.Citext
+  logoFileId String?   @map("logo_file_id") @db.Uuid
+  /// Seller-own brand; null = marketplace brand.
+  storeId    String?   @map("store_id") @db.Uuid
+  isActive   Boolean   @map("is_active")
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt  DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  logoFile File?  @relation("BrandLogo", fields: [logoFileId], references: [id], onDelete: SetNull)
+  store    Store? @relation(fields: [storeId], references: [id], onDelete: SetNull)
+
+  products Product[]
+
+  @@index([logoFileId])
+  @@index([storeId])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "idx_brands__name_trgm")
+  @@map("brands")
+}
+
+/// std+soft+actor.
+/// final_price and search_vector are GENERATED ALWAYS ... STORED (prisma/sql/triggers.sql) — read-only;
+/// GIN(search_vector) is raw SQL.
+/// prisma/sql/integrity.sql: CHECK ck_products__video_url (YouTube links) + digital-deliverable trigger.
+/// prisma/sql/constraints.sql + indexes.sql: CHECKs unit_price > 0, discount_value >= 0 (percent <= 100, flat < unit_price), min_order_qty >= 1,
+/// stock_qty >= 0, shipping_cost >= 0 (required when physical), delivery_type required when digital,
+/// counters >= 0, rating_avg 0–5; partial indexes (category_id, is_active) WHERE approved AND not deleted,
+/// (stock_qty) WHERE deleted_at IS NULL, (is_featured) WHERE is_featured.
+model Product {
+  id                String                   @id @default(uuid(7)) @db.Uuid
+  productNumber     BigInt                   @unique @default(autoincrement()) @map("product_number")
+  storeId           String                   @map("store_id") @db.Uuid
+  productType       ProductType              @map("product_type")
+  name              String                   @db.VarChar(200)
+  slug              String                   @db.Citext
+  /// Sanitized HTML.
+  description       String
+  categoryId        String                   @map("category_id") @db.Uuid
+  brandId           String?                  @map("brand_id") @db.Uuid
+  sku               String                   @db.VarChar(64)
+  unit              ProductUnit              @default(pc)
+  deliveryType      DeliveryType?            @map("delivery_type")
+  unitPrice         Decimal                  @map("unit_price") @db.Decimal(12, 2)
+  discountType      DiscountType?            @map("discount_type")
+  discountValue     Decimal                  @default(0) @map("discount_value") @db.Decimal(12, 2)
+  /// READ-ONLY. GENERATED ALWAYS AS round(unit_price − flat discount | unit_price × (1 − percent/100), 2) STORED.
+  /// Never pass it to create/update: Postgres rejects writes to generated columns. Optional only
+  /// because Prisma can't model generated columns; the DB always fills it.
+  finalPrice        Decimal?                 @default(dbgenerated("round(\nCASE discount_type\n    WHEN 'flat'::discount_type THEN (unit_price - discount_value)\n    WHEN 'percent'::discount_type THEN (unit_price * ((1)::numeric - (discount_value / (100)::numeric)))\n    ELSE unit_price\nEND, 2)")) @map("final_price") @db.Decimal(12, 2)
+  minOrderQty       Int                      @default(1) @map("min_order_qty")
+  stockQty          Int                      @default(0) @map("stock_qty")
+  lowStockThreshold Int                      @default(20) @map("low_stock_threshold")
+  stockUpdatedAt    DateTime?                @map("stock_updated_at") @db.Timestamptz(6)
+  restockExpectedOn DateTime?                @map("restock_expected_on") @db.Date
+  shippingCost      Decimal?                 @map("shipping_cost") @db.Decimal(12, 2)
+  shippingPerItem   Boolean                  @default(false) @map("shipping_per_item")
+  thumbnailFileId   String                   @map("thumbnail_file_id") @db.Uuid
+  videoUrl          String?                  @map("video_url")
+  approvalStatus    ApprovalStatus           @default(draft) @map("approval_status")
+  isActive          Boolean                  @default(true) @map("is_active")
+  isFeatured        Boolean                  @default(false) @map("is_featured")
+  publishedAt       DateTime?                @map("published_at") @db.Timestamptz(6)
+  ratingAvg         Decimal                  @default(0) @map("rating_avg") @db.Decimal(3, 2)
+  reviewCount       Int                      @default(0) @map("review_count")
+  orderCount        Int                      @default(0) @map("order_count")
+  unitsSold         Int                      @default(0) @map("units_sold")
+  wishlistCount     Int                      @default(0) @map("wishlist_count")
+  /// READ-ONLY. GENERATED tsvector: name (A) + sku (B) + description without HTML (C); GIN index
+  /// idx_products__search_vector. Query with $queryRaw / TypedSQL (websearch_to_tsquery).
+  searchVector      Unsupported("tsvector")? @default(dbgenerated("((setweight(to_tsvector('english'::regconfig, (COALESCE(name, ''::character varying))::text), 'A'::\"char\") || setweight(to_tsvector('simple'::regconfig, (COALESCE(sku, ''::character varying))::text), 'B'::\"char\")) || setweight(to_tsvector('english'::regconfig, regexp_replace(COALESCE(description, ''::text), '<[^>]*>'::text, ' '::text, 'g'::text)), 'C'::\"char\"))")) @map("search_vector")
+  createdAt         DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime                 @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt         DateTime?                @map("deleted_at") @db.Timestamptz(6)
+  createdBy         String?                  @map("created_by") @db.Uuid
+  updatedBy         String?                  @map("updated_by") @db.Uuid
+
+  store         Store    @relation(fields: [storeId], references: [id], onDelete: Restrict)
+  category      Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brand         Brand?   @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  thumbnailFile File     @relation("ProductThumbnail", fields: [thumbnailFileId], references: [id], onDelete: Restrict)
+  createdByUser User?    @relation("ProductCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)
+  updatedByUser User?    @relation("ProductUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  translations     ProductTranslation[]
+  images           ProductImage[]
+  variants         ProductVariant[]
+  specifications   ProductSpecification[]
+  tags             ProductTag[]
+  seo              ProductSeo?
+  files            ProductFile[]
+  approvalRequests ProductApprovalRequest[]
+  stockMovements   StockMovement[]
+  flashDealItems   FlashDealItem[]
+  wishlistItems    WishlistItem[]
+  cartItems        CartItem[]
+  orderItems       OrderItem[]
+  reviews          ProductReview[]
+
+  @@unique([storeId, slug])
+  @@unique([storeId, sku])
+  @@index([storeId, approvalStatus, isActive, deletedAt])
+  @@index([categoryId])
+  @@index([brandId])
+  @@index([thumbnailFileId])
+  @@index([createdBy])
+  @@index([updatedBy])
+  @@index([createdAt(sort: Desc)])
+  @@index([ratingAvg(sort: Desc)])
+  @@index([orderCount(sort: Desc)])
+  // Re-created in prisma/sql/triggers.sql after final_price becomes a generated column.
+  @@index([finalPrice], map: "idx_products__final_price")
+  @@index([searchVector], type: Gin, map: "idx_products__search_vector")
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "idx_products__name_trgm")
+  @@map("products")
+}
+
+/// std
+model ProductTranslation {
+  productId   String   @map("product_id") @db.Uuid
+  locale      Locale
+  name        String   @db.VarChar(200)
+  description String
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([productId, locale])
+  @@map("product_translations")
+}
+
+/// Raw SQL: CHECK sort_order BETWEEN 0 AND 7; trigger max 8 images per product.
+model ProductImage {
+  id        String  @id @default(uuid(7)) @db.Uuid
+  productId String  @map("product_id") @db.Uuid
+  fileId    String  @map("file_id") @db.Uuid
+  sortOrder Int     @map("sort_order") @db.SmallInt
+  altText   String? @map("alt_text") @db.VarChar(160)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  file    File    @relation("ProductImageFile", fields: [fileId], references: [id], onDelete: Restrict)
+
+  @@index([productId])
+  @@index([fileId])
+  @@map("product_images")
+}
+
+/// std+soft. Raw SQL: UNIQUE (product_id, options); GIN(options); CHECKs price > 0, stock_qty >= 0.
+model ProductVariant {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  productId   String    @map("product_id") @db.Uuid
+  /// e.g. {"color":"Sage","size":"M"}
+  options     Json      @db.JsonB
+  label       String    @db.VarChar(120)
+  sku         String    @db.VarChar(64)
+  price       Decimal   @db.Decimal(12, 2)
+  stockQty    Int       @default(0) @map("stock_qty")
+  imageFileId String?   @map("image_file_id") @db.Uuid
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  imageFile File?   @relation("VariantImage", fields: [imageFileId], references: [id], onDelete: SetNull)
+
+  stockMovements StockMovement[]
+  wishlistItems  WishlistItem[]
+  cartItems      CartItem[]
+  orderItems     OrderItem[]
+
+  @@unique([productId, sku])
+  @@unique([productId, options], map: "uq_product_variants__product_options")
+  @@index([options(ops: JsonbPathOps)], type: Gin, map: "idx_product_variants__options")
+  @@index([imageFileId])
+  @@map("product_variants")
+}
+
+model ProductSpecification {
+  id        String  @id @default(uuid(7)) @db.Uuid
+  productId String  @map("product_id") @db.Uuid
+  specKey   String  @map("spec_key") @db.VarChar(80)
+  specValue String  @map("spec_value")
+  /// `specification` | `key_feature`
+  groupName String? @map("group_name") @db.VarChar(40)
+  sortOrder Int     @map("sort_order") @db.SmallInt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@map("product_specifications")
+}
+
+model Tag {
+  id   String @id @default(uuid(7)) @db.Uuid
+  name String @unique @db.Citext
+
+  products ProductTag[]
+
+  @@map("tags")
+}
+
+model ProductTag {
+  productId String @map("product_id") @db.Uuid
+  tagId     String @map("tag_id") @db.Uuid
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  tag     Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([productId, tagId])
+  @@index([tagId])
+  @@map("product_tags")
+}
+
+/// std (1:1 products). Raw SQL: CHECKs max_snippet >= -1, max_video_preview >= -1.
+model ProductSeo {
+  productId       String          @id @map("product_id") @db.Uuid
+  metaTitle       String?         @map("meta_title") @db.VarChar(60)
+  metaDescription String?         @map("meta_description") @db.VarChar(160)
+  metaImageFileId String?         @map("meta_image_file_id") @db.Uuid
+  robotsIndex     Boolean         @default(true) @map("robots_index")
+  robotsFollow    Boolean         @default(true) @map("robots_follow")
+  noArchive       Boolean         @default(false) @map("no_archive")
+  noImageIndex    Boolean         @default(false) @map("no_image_index")
+  noSnippet       Boolean         @default(false) @map("no_snippet")
+  maxSnippet      Int?            @map("max_snippet")
+  maxVideoPreview Int?            @map("max_video_preview")
+  maxImagePreview MaxImagePreview @default(large) @map("max_image_preview")
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  product       Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  metaImageFile File?   @relation("ProductSeoMetaImage", fields: [metaImageFileId], references: [id], onDelete: SetNull)
+
+  @@index([metaImageFileId])
+  @@map("product_seo")
+}
+
+/// std. Raw SQL: trigger — digital products need a clean deliverable to be active (§23).
+// prisma/sql/integrity.sql: deferred triggers keep an active digital product backed by a clean deliverable.
+model ProductFile {
+  id        String          @id @default(uuid(7)) @db.Uuid
+  productId String          @map("product_id") @db.Uuid
+  fileId    String          @map("file_id") @db.Uuid
+  kind      ProductFileKind
+  createdAt DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  file    File    @relation("ProductFileFile", fields: [fileId], references: [id], onDelete: Restrict)
+
+  @@unique([productId, kind])
+  @@index([fileId])
+  @@map("product_files")
+}
+
+/// std. Raw SQL: partial UNIQUE (product_id) WHERE status = 'pending'.
+model ProductApprovalRequest {
+  id            String                @id @default(uuid(7)) @db.Uuid
+  requestNumber BigInt                @unique @default(autoincrement()) @map("request_number")
+  productId     String                @map("product_id") @db.Uuid
+  storeId       String                @map("store_id") @db.Uuid
+  requestType   ApprovalRequestType   @map("request_type")
+  status        ApprovalRequestStatus @default(pending)
+  /// Proposed diff for update requests.
+  changes       Json?                 @db.JsonB
+  submittedBy   String?               @map("submitted_by") @db.Uuid
+  submittedAt   DateTime              @default(now()) @map("submitted_at") @db.Timestamptz(6)
+  decidedBy     String?               @map("decided_by") @db.Uuid
+  decidedAt     DateTime?             @map("decided_at") @db.Timestamptz(6)
+  /// Assumption A7 — open decision (CLAUDE.md §12.9).
+  denyReason    DenyReason?           @map("deny_reason")
+  noteToSeller  String?               @map("note_to_seller")
+  createdAt     DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime              @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  product         Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  store           Store   @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  submittedByUser User?   @relation("ApprovalRequestSubmittedBy", fields: [submittedBy], references: [id], onDelete: SetNull)
+  decidedByUser   User?   @relation("ApprovalRequestDecidedBy", fields: [decidedBy], references: [id], onDelete: SetNull)
+
+  @@index([productId])
+  @@index([storeId])
+  @@index([submittedBy])
+  @@index([decidedBy])
+  @@index([status, requestType, submittedAt])
+  @@map("product_approval_requests")
+}
+
+/// Inventory ledger (append-only). Raw SQL: CHECKs delta_qty <> 0, balance_after >= 0.
+model StockMovement {
+  id           BigInt              @id @default(autoincrement())
+  productId    String              @map("product_id") @db.Uuid
+  variantId    String?             @map("variant_id") @db.Uuid
+  deltaQty     Int                 @map("delta_qty")
+  reason       StockMovementReason
+  subOrderId   String?             @map("sub_order_id") @db.Uuid
+  balanceAfter Int                 @map("balance_after")
+  createdBy    String?             @map("created_by") @db.Uuid
+  createdAt    DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  product       Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variant       ProductVariant? @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  subOrder      SubOrder?       @relation(fields: [subOrderId], references: [id], onDelete: SetNull)
+  createdByUser User?           @relation("StockMovementCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)
+
+  @@index([productId])
+  @@index([variantId])
+  @@index([subOrderId])
+  @@index([createdBy])
+  @@map("stock_movements")
+}

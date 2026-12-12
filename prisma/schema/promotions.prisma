@@ -1,0 +1,68 @@
+// M10 Promotions — docs/DATABASE_ARCHITECTURE.md §8.11, relations §10, indexes §15.
+
+/// std+soft+actor. store_id null = platform-wide coupon (assumption A6, open decision §12.9).
+/// Raw SQL: partial UNIQUE (code) WHERE deleted_at IS NULL; CHECKs code ~ '^[A-Z0-9]{4,20}$',
+/// expires_on > starts_on, limit_per_user >= 1, discount_value > 0 (<= 100 when percentage),
+/// discount_type IS NULL iff coupon_type = 'free_delivery', min_purchase/max_discount/usage_count >= 0.
+model Coupon {
+  id             String              @id @default(uuid(7)) @db.Uuid
+  storeId        String?             @map("store_id") @db.Uuid
+  couponType     CouponType          @map("coupon_type")
+  title          String              @db.VarChar(120)
+  code           String              @db.Citext
+  /// Null = all customers.
+  customerId     String?             @map("customer_id") @db.Uuid
+  limitPerUser   Int                 @default(1) @map("limit_per_user")
+  /// Null for free_delivery coupons.
+  discountType   CouponDiscountType? @map("discount_type")
+  discountValue  Decimal?            @map("discount_value") @db.Decimal(12, 2)
+  maxDiscount    Decimal?            @map("max_discount") @db.Decimal(12, 2)
+  /// Applies to this store's items only.
+  minPurchase    Decimal             @default(0) @map("min_purchase") @db.Decimal(12, 2)
+  startsOn       DateTime            @map("starts_on") @db.Date
+  expiresOn      DateTime            @map("expires_on") @db.Date
+  isActive       Boolean             @default(true) @map("is_active")
+  discountBearer CostBearer          @default(seller) @map("discount_bearer")
+  usageCount     Int                 @default(0) @map("usage_count")
+  createdAt      DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime            @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt      DateTime?           @map("deleted_at") @db.Timestamptz(6)
+  createdBy      String?             @map("created_by") @db.Uuid
+  updatedBy      String?             @map("updated_by") @db.Uuid
+
+  store         Store? @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  customer      User?  @relation("CouponCustomer", fields: [customerId], references: [id], onDelete: Cascade)
+  createdByUser User?  @relation("CouponCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)
+  updatedByUser User?  @relation("CouponUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  redemptions   CouponRedemption[]
+  ledgerEntries LedgerEntry[]
+
+  @@index([storeId, isActive, expiresOn])
+  @@index([customerId])
+  @@index([createdBy])
+  @@index([updatedBy])
+  @@map("coupons")
+}
+
+/// Raw SQL: CHECK discount_amount >= 0.
+model CouponRedemption {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  couponId       String   @map("coupon_id") @db.Uuid
+  userId         String?  @map("user_id") @db.Uuid
+  orderId        String   @map("order_id") @db.Uuid
+  subOrderId     String   @map("sub_order_id") @db.Uuid
+  discountAmount Decimal  @map("discount_amount") @db.Decimal(12, 2)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  coupon   Coupon   @relation(fields: [couponId], references: [id], onDelete: Restrict)
+  user     User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  order    Order    @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  subOrder SubOrder @relation(fields: [subOrderId], references: [id], onDelete: Restrict)
+
+  @@unique([couponId, subOrderId])
+  @@index([userId])
+  @@index([orderId])
+  @@index([subOrderId])
+  @@map("coupon_redemptions")
+}

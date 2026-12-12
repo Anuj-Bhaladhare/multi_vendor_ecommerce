@@ -1,0 +1,559 @@
+// All enums from docs/DATABASE_ARCHITECTURE.md §8 (every `IN (...)` list).
+// Values are identical to the doc. Adding a value is a safe migration; renaming/removing needs expand → contract.
+
+// ─── Identity & access (doc §8.1) ──────────────────────────────────────────
+
+enum UserStatus {
+  active
+  blocked
+  pending
+  deactivated
+
+  @@map("user_status")
+}
+
+enum RoleScope {
+  platform
+  store
+
+  @@map("role_scope")
+}
+
+enum OauthProvider {
+  google
+  facebook
+
+  @@map("oauth_provider")
+}
+
+enum SessionSurface {
+  storefront
+  seller_hub
+  admin
+
+  @@map("session_surface")
+}
+
+enum AuthTokenPurpose {
+  password_reset
+  email_verify
+  vendor_invite
+  email_change
+
+  @@map("auth_token_purpose")
+}
+
+enum NotificationChannel {
+  email
+  in_app
+  sms
+  push
+
+  @@map("notification_channel")
+}
+
+enum AccountRequestType {
+  data_export
+  account_deletion
+
+  @@map("account_request_type")
+}
+
+enum AccountRequestStatus {
+  requested
+  processing
+  completed
+  rejected
+
+  @@map("account_request_status")
+}
+
+// ─── Files (doc §8.3) ──────────────────────────────────────────────────────
+
+enum FilePurpose {
+  avatar
+  store_logo
+  store_cover
+  tin_certificate
+  product_thumbnail
+  product_image
+  product_meta_image
+  product_deliverable
+  product_preview
+  variant_image
+  review_attachment
+  message_attachment
+  ticket_attachment
+  invoice
+  export
+  banner
+
+  @@map("file_purpose")
+}
+
+enum FileVisibility {
+  public
+  private
+
+  @@map("file_visibility")
+}
+
+enum FileScanStatus {
+  pending
+  clean
+  infected
+
+  @@map("file_scan_status")
+}
+
+// ─── Stores & vendors (doc §8.4) ───────────────────────────────────────────
+
+enum StoreStatus {
+  pending
+  active
+  suspended
+  rejected
+
+  @@map("store_status")
+}
+
+enum PayoutSchedule {
+  automatic_weekly
+  manual
+
+  @@map("payout_schedule")
+}
+
+// ─── Catalog & approvals (doc §8.5) — categories.level is smallint + CHECK, not an enum ───
+
+enum ProductType {
+  physical
+  digital
+
+  @@map("product_type")
+}
+
+enum ProductUnit {
+  pc
+  set
+  pair
+  kg
+  g
+  m
+
+  @@map("product_unit")
+}
+
+enum DeliveryType {
+  ready
+  after_sale
+
+  @@map("delivery_type")
+}
+
+enum DiscountType {
+  flat
+  percent
+
+  @@map("discount_type")
+}
+
+enum ApprovalStatus {
+  draft
+  pending
+  approved
+  denied
+
+  @@map("approval_status")
+}
+
+enum Locale {
+  en
+  ar
+  bn
+  hi
+
+  @@map("locale")
+}
+
+enum MaxImagePreview {
+  large
+  standard
+  none
+
+  @@map("max_image_preview")
+}
+
+enum ProductFileKind {
+  deliverable
+  preview
+
+  @@map("product_file_kind")
+}
+
+enum ApprovalRequestType {
+  new
+  update
+
+  @@map("approval_request_type")
+}
+
+enum ApprovalRequestStatus {
+  pending
+  approved
+  denied
+  withdrawn
+
+  @@map("approval_request_status")
+}
+
+/// Assumption A7 (doc §27) — open decision, confirm before use.
+enum DenyReason {
+  policy
+  images
+  description
+  pricing
+  category
+  other
+
+  @@map("deny_reason")
+}
+
+enum StockMovementReason {
+  manual_set
+  order_placed
+  order_cancelled
+  return_restock
+  adjustment
+
+  @@map("stock_movement_reason")
+}
+
+// ─── Merchandising (doc §8.6) ──────────────────────────────────────────────
+
+enum BannerPlacement {
+  hero
+  promo_tile
+  seller_spotlight
+
+  @@map("banner_placement")
+}
+
+// ─── Customer account & cart (doc §8.7–8.8) ────────────────────────────────
+
+enum AddressType {
+  home
+  office
+  other
+
+  @@map("address_type")
+}
+
+enum CartStatus {
+  active
+  converted
+  abandoned
+  merged
+
+  @@map("cart_status")
+}
+
+// ─── Orders & fulfilment (doc §8.9) ────────────────────────────────────────
+
+/// orders.payment_method
+enum PaymentMethod {
+  card
+  wallet
+  stripe_link
+  cod
+
+  @@map("payment_method")
+}
+
+/// orders.payment_status
+enum PaymentStatus {
+  pending
+  authorized
+  paid
+  partially_refunded
+  refunded
+  failed
+  cod_pending
+
+  @@map("payment_status")
+}
+
+enum OrderAddressKind {
+  shipping
+  billing
+
+  @@map("order_address_kind")
+}
+
+/// Also used by sub_order_status_history.from_status / to_status.
+enum SubOrderStatus {
+  pending
+  confirmed
+  processing
+  shipped
+  out_for_delivery
+  delivered
+  delivery_failed
+  cancelled
+  returned
+
+  @@map("sub_order_status")
+}
+
+enum SettlementStatus {
+  due
+  in_progress
+  settled
+  on_hold
+
+  @@map("settlement_status")
+}
+
+enum OrderItemStatus {
+  active
+  cancelled
+  returned
+
+  @@map("order_item_status")
+}
+
+enum ShipmentStatus {
+  label_created
+  in_transit
+  out_for_delivery
+  delivered
+  exception
+  returned
+
+  @@map("shipment_status")
+}
+
+enum ShipmentEventSource {
+  carrier_webhook
+  seller
+  system
+
+  @@map("shipment_event_source")
+}
+
+/// delivery_partners.status
+enum PartnerStatus {
+  active
+  inactive
+
+  @@map("partner_status")
+}
+
+enum ReturnStatus {
+  requested
+  approved
+  rejected
+  received
+  refunded
+
+  @@map("return_status")
+}
+
+// ─── Payments & finance (doc §8.10) ────────────────────────────────────────
+
+enum PaymentProvider {
+  stripe
+  cod
+
+  @@map("payment_provider")
+}
+
+/// payments.method
+enum PaymentMethodKind {
+  card
+  apple_pay
+  google_pay
+  stripe_link
+  cod
+
+  @@map("payment_method_kind")
+}
+
+/// payments.status
+enum PaymentIntentStatus {
+  requires_action
+  processing
+  authorized
+  succeeded
+  failed
+  canceled
+
+  @@map("payment_intent_status")
+}
+
+enum RefundStatus {
+  pending
+  succeeded
+  failed
+
+  @@map("refund_status")
+}
+
+/// refunds.borne_by and coupons.discount_bearer.
+enum CostBearer {
+  seller
+  platform
+
+  @@map("cost_bearer")
+}
+
+enum LedgerAccount {
+  store
+  platform
+
+  @@map("ledger_account")
+}
+
+enum LedgerEntryType {
+  sale
+  shipping_income
+  tax_collected
+  commission
+  product_discount
+  coupon_expense
+  refund
+  delivery_incentive
+  payout
+  adjustment
+
+  @@map("ledger_entry_type")
+}
+
+enum LedgerStatus {
+  pending
+  on_hold
+  available
+  paid_out
+  reversed
+
+  @@map("ledger_status")
+}
+
+enum PayoutTrigger {
+  automatic
+  manual_withdraw
+
+  @@map("payout_trigger")
+}
+
+enum PayoutStatus {
+  pending
+  in_transit
+  paid
+  failed
+  canceled
+
+  @@map("payout_status")
+}
+
+// ─── Promotions (doc §8.11) ────────────────────────────────────────────────
+
+enum CouponType {
+  discount_on_purchase
+  free_delivery
+  first_order
+
+  @@map("coupon_type")
+}
+
+enum CouponDiscountType {
+  amount
+  percentage
+
+  @@map("coupon_discount_type")
+}
+
+// ─── Reviews (doc §8.12) ───────────────────────────────────────────────────
+
+enum ReplyAuthorType {
+  seller
+  admin
+
+  @@map("reply_author_type")
+}
+
+// ─── Messaging & support (doc §8.13) ───────────────────────────────────────
+
+enum ConversationChannel {
+  assist
+  seller
+  order_updates
+
+  @@map("conversation_channel")
+}
+
+enum ConversationStatus {
+  open
+  handed_off
+  closed
+
+  @@map("conversation_status")
+}
+
+enum MessageSenderType {
+  customer
+  assistant_ai
+  seller
+  staff
+  system
+
+  @@map("message_sender_type")
+}
+
+enum TicketType {
+  website
+  order_delivery
+  refund_return
+  payment_checkout
+  seller_complaint
+  account_security
+
+  @@map("ticket_type")
+}
+
+enum TicketPriority {
+  low
+  medium
+  high
+  urgent
+
+  @@map("ticket_priority")
+}
+
+enum TicketStatus {
+  open
+  in_progress
+  awaiting_customer
+  resolved
+  closed
+
+  @@map("ticket_status")
+}
+
+enum TicketAuthorType {
+  customer
+  staff
+  system
+
+  @@map("ticket_author_type")
+}
+
+// ─── Audit & system (doc §8.15) ────────────────────────────────────────────
+
+enum AiFeature {
+  product_listing
+  review_reply
+  support_assist
+
+  @@map("ai_feature")
+}

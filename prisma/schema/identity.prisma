@@ -1,0 +1,230 @@
+// M1 Identity & access + M6 account tables — docs/DATABASE_ARCHITECTURE.md §8.1, relations §10.
+// Raw SQL (Step 10): users trigram GIN on name/phone, email + phone_country_code CHECKs;
+// user_roles UNIQUE (user_id, role_id, store_id) NULLS NOT DISTINCT + store-scope trigger.
+
+/// std+soft
+model User {
+  id                String     @id @default(uuid(7)) @db.Uuid
+  email             String     @unique @db.Citext
+  passwordHash      String?    @map("password_hash")
+  firstName         String?    @map("first_name") @db.VarChar(80)
+  lastName          String?    @map("last_name") @db.VarChar(80)
+  displayName       String?    @map("display_name") @db.VarChar(160)
+  phoneCountryCode  String?    @map("phone_country_code") @db.VarChar(5)
+  phone             String?    @db.VarChar(20)
+  avatarFileId      String?    @map("avatar_file_id") @db.Uuid
+  status            UserStatus @default(active)
+  emailVerifiedAt   DateTime?  @map("email_verified_at") @db.Timestamptz(6)
+  passwordChangedAt DateTime?  @map("password_changed_at") @db.Timestamptz(6)
+  lastLoginAt       DateTime?  @map("last_login_at") @db.Timestamptz(6)
+  stripeCustomerId  String?    @unique @map("stripe_customer_id") @db.VarChar(64)
+  locale            String     @default("en") @db.VarChar(8)
+  marketingOptIn    Boolean    @default(false) @map("marketing_opt_in")
+  createdAt         DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt         DateTime?  @map("deleted_at") @db.Timestamptz(6)
+
+  avatarFile File? @relation("UserAvatar", fields: [avatarFileId], references: [id], onDelete: SetNull)
+
+  userRoles                 UserRole[]               @relation("UserRoleUser")
+  grantedUserRoles          UserRole[]               @relation("UserRoleGrantedBy")
+  oauthAccounts             OauthAccount[]
+  sessions                  Session[]
+  authTokens                AuthToken[]
+  notificationPreferences   NotificationPreference[]
+  accountRequests           AccountRequest[]
+  uploadedFiles             File[]                   @relation("FileUploadedBy")
+  createdPlatformSettings   PlatformSetting[]        @relation("PlatformSettingCreatedBy")
+  updatedPlatformSettings   PlatformSetting[]        @relation("PlatformSettingUpdatedBy")
+  ownedStores               Store[]                  @relation("StoreOwner")
+  approvedStores            Store[]                  @relation("StoreApprovedBy")
+  createdStores             Store[]                  @relation("StoreCreatedBy")
+  updatedStores             Store[]                  @relation("StoreUpdatedBy")
+  followedStores            StoreFollower[]
+  createdProducts           Product[]                @relation("ProductCreatedBy")
+  updatedProducts           Product[]                @relation("ProductUpdatedBy")
+  submittedApprovalRequests ProductApprovalRequest[] @relation("ApprovalRequestSubmittedBy")
+  decidedApprovalRequests   ProductApprovalRequest[] @relation("ApprovalRequestDecidedBy")
+  stockMovements            StockMovement[]          @relation("StockMovementCreatedBy")
+  addresses                 Address[]
+  wishlistItems             WishlistItem[]
+  carts                     Cart[]
+  createdBanners            Banner[]                 @relation("BannerCreatedBy")
+  updatedBanners            Banner[]                 @relation("BannerUpdatedBy")
+  createdFlashDeals         FlashDeal[]              @relation("FlashDealCreatedBy")
+  updatedFlashDeals         FlashDeal[]              @relation("FlashDealUpdatedBy")
+  orders                    Order[]                  @relation("OrderCustomer")
+  cancelledSubOrders        SubOrder[]               @relation("SubOrderCancelledBy")
+  subOrderStatusChanges     SubOrderStatusHistory[]  @relation("SubOrderStatusChangedBy")
+  deliveryPartners          DeliveryPartner[]        @relation("DeliveryPartnerUser")
+  returnRequests            ReturnRequest[]          @relation("ReturnRequestCustomer")
+  savedPaymentMethods       SavedPaymentMethod[]
+  requestedPayouts          Payout[]                 @relation("PayoutRequestedBy")
+  customerCoupons           Coupon[]                 @relation("CouponCustomer")
+  createdCoupons            Coupon[]                 @relation("CouponCreatedBy")
+  updatedCoupons            Coupon[]                 @relation("CouponUpdatedBy")
+  couponRedemptions         CouponRedemption[]
+  productReviews            ProductReview[]          @relation("ReviewCustomer")
+  hiddenReviews             ProductReview[]          @relation("ReviewHiddenBy")
+  reviewReplies             ReviewReply[]            @relation("ReviewReplyAuthor")
+  conversations             Conversation[]           @relation("ConversationCustomer")
+  sentMessages              Message[]                @relation("MessageSender")
+  supportTickets            SupportTicket[]          @relation("TicketUser")
+  assignedTickets           SupportTicket[]          @relation("TicketAssignee")
+  ticketMessages            TicketMessage[]          @relation("TicketMessageAuthor")
+  notifications             Notification[]
+  newsletterSubscriptions   NewsletterSubscriber[]
+  aiGenerationUsage         AiGenerationUsage[]
+
+  @@index([avatarFileId])
+  @@index([status, createdAt])
+  @@index([phone(ops: raw("gin_trgm_ops"))], type: Gin, map: "idx_users__phone_trgm")
+  @@map("users")
+}
+
+/// std
+model Role {
+  id        Int       @id @default(autoincrement()) @db.SmallInt
+  key       String    @unique @db.VarChar(40)
+  name      String    @db.VarChar(80)
+  scope     RoleScope
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  permissions RolePermission[]
+  userRoles   UserRole[]
+
+  @@map("roles")
+}
+
+/// std
+model Permission {
+  id          Int      @id @default(autoincrement()) @db.SmallInt
+  key         String   @unique @db.VarChar(80)
+  module      String   @db.VarChar(40)
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  roles RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       Int @map("role_id") @db.SmallInt
+  permissionId Int @map("permission_id") @db.SmallInt
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+// prisma/sql/integrity.sql: trigger user_roles_store_scope requires store_id for store-scoped roles.
+model UserRole {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  roleId    Int      @map("role_id") @db.SmallInt
+  storeId   String?  @map("store_id") @db.Uuid
+  grantedBy String?  @map("granted_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user          User   @relation("UserRoleUser", fields: [userId], references: [id], onDelete: Cascade)
+  role          Role   @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  store         Store? @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  grantedByUser User?  @relation("UserRoleGrantedBy", fields: [grantedBy], references: [id], onDelete: SetNull)
+
+  // NULLS NOT DISTINCT in the DB (prisma/sql/indexes.sql).
+  @@unique([userId, roleId, storeId], map: "uq_user_roles__user_role_store")
+  @@index([roleId])
+  @@index([storeId])
+  @@index([grantedBy])
+  @@map("user_roles")
+}
+
+/// std
+model OauthAccount {
+  id             String        @id @default(uuid(7)) @db.Uuid
+  userId         String        @map("user_id") @db.Uuid
+  provider       OauthProvider
+  providerUserId String        @map("provider_user_id") @db.VarChar(191)
+  email          String?       @db.Citext
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@index([userId])
+  @@map("oauth_accounts")
+}
+
+model Session {
+  id               String         @id @default(uuid(7)) @db.Uuid
+  userId           String         @map("user_id") @db.Uuid
+  refreshTokenHash String         @unique @map("refresh_token_hash") @db.Char(64)
+  surface          SessionSurface
+  rememberMe       Boolean        @default(false) @map("remember_me")
+  ipAddress        String?        @map("ip_address") @db.Inet
+  userAgent        String?        @map("user_agent")
+  expiresAt        DateTime       @map("expires_at") @db.Timestamptz(6)
+  revokedAt        DateTime?      @map("revoked_at") @db.Timestamptz(6)
+  createdAt        DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model AuthToken {
+  id        String           @id @default(uuid(7)) @db.Uuid
+  userId    String           @map("user_id") @db.Uuid
+  purpose   AuthTokenPurpose
+  tokenHash String           @unique @map("token_hash") @db.Char(64)
+  expiresAt DateTime         @map("expires_at") @db.Timestamptz(6)
+  usedAt    DateTime?        @map("used_at") @db.Timestamptz(6)
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("auth_tokens")
+}
+
+/// std
+model NotificationPreference {
+  userId    String              @map("user_id") @db.Uuid
+  eventType String              @map("event_type") @db.VarChar(60)
+  channel   NotificationChannel
+  isEnabled Boolean             @default(true) @map("is_enabled")
+  createdAt DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime            @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, eventType, channel])
+  @@map("notification_preferences")
+}
+
+/// std
+model AccountRequest {
+  id           String               @id @default(uuid(7)) @db.Uuid
+  userId       String?              @map("user_id") @db.Uuid
+  type         AccountRequestType
+  status       AccountRequestStatus
+  exportFileId String?              @map("export_file_id") @db.Uuid
+  completedAt  DateTime?            @map("completed_at") @db.Timestamptz(6)
+  createdAt    DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime             @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user       User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  exportFile File? @relation(fields: [exportFileId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([exportFileId])
+  @@map("account_requests")
+}

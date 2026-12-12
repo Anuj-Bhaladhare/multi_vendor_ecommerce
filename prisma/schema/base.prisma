@@ -1,0 +1,14 @@
+// Stoa Marketplace — Prisma schema (multi-file). Source of truth: docs/DATABASE_ARCHITECTURE.md.
+// Connection URLs live in prisma.config.ts (Prisma 7): DIRECT_URL for migrations,
+// DATABASE_URL for the app via the PrismaPg adapter in src/lib/db.ts.
+
+generator client {
+  provider        = "prisma-client"
+  output          = "../../src/generated/prisma"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [pgcrypto, citext, pg_trgm]
+}

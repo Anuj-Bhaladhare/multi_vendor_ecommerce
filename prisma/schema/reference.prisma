@@ -1,0 +1,81 @@
+// M15 Reference & configuration — docs/DATABASE_ARCHITECTURE.md §8.2 (carriers listed under M8 in the doc).
+// Raw SQL (Step 10): tax_rates CHECK rate_percent 0–100 and partial
+// UNIQUE (country_iso2, region_code) NULLS NOT DISTINCT WHERE is_active.
+
+model Country {
+  iso2              String  @id @db.Char(2)
+  name              String  @db.VarChar(80)
+  dialCode          String  @map("dial_code") @db.VarChar(5)
+  isShippingEnabled Boolean @map("is_shipping_enabled")
+
+  taxRates  TaxRate[]
+  stores    Store[]
+  addresses Address[]
+
+  @@map("countries")
+}
+
+/// std+actor
+model PlatformSetting {
+  key         String   @id @db.VarChar(80)
+  value       Json     @db.JsonB
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  createdBy   String?  @map("created_by") @db.Uuid
+  updatedBy   String?  @map("updated_by") @db.Uuid
+
+  createdByUser User? @relation("PlatformSettingCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)
+  updatedByUser User? @relation("PlatformSettingUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  @@index([createdBy])
+  @@index([updatedBy])
+  @@map("platform_settings")
+}
+
+/// std
+model TaxRate {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  countryIso2 String   @map("country_iso2") @db.Char(2)
+  regionCode  String?  @map("region_code") @db.VarChar(10)
+  ratePercent Decimal  @map("rate_percent") @db.Decimal(5, 3)
+  isActive    Boolean  @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  country Country @relation(fields: [countryIso2], references: [iso2], onDelete: Restrict)
+
+  @@index([countryIso2])
+  @@map("tax_rates")
+}
+
+/// std
+model ShippingMethod {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  code      String   @unique @db.VarChar(40)
+  name      String   @db.VarChar(80)
+  minDays   Int      @map("min_days") @db.SmallInt
+  maxDays   Int      @map("max_days") @db.SmallInt
+  baseFee   Decimal  @map("base_fee") @db.Decimal(12, 2)
+  isActive  Boolean  @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  cartStoreOptions CartStoreOption[]
+  subOrders        SubOrder[]
+
+  @@map("shipping_methods")
+}
+
+/// std
+model Carrier {
+  id                  String   @id @default(uuid(7)) @db.Uuid
+  name                String   @unique @db.VarChar(80)
+  trackingUrlTemplate String?  @map("tracking_url_template")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  shipments Shipment[]
+
+  @@map("carriers")
+}

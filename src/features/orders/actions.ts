@@ -3,7 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { requireCustomer } from "@/features/auth/session";
 import { addReview, listCustomerReviewKeys } from "@/features/reviews/api";
+import { runAction, type ActionResult } from "@/lib/action";
+import { requirePermission } from "@/lib/auth/permissions";
+import { getStoreScope } from "@/lib/auth/scope";
 import { cancelCustomerSubOrders, getCustomerOrder } from "./api";
+import { changeSubOrderStatusForStore, type ChangeStatusInput, type StatusChangeResult } from "./status";
 
 export async function cancelPackagesAction(orderNumber: number, subIds: string[]): Promise<{ ok: boolean; message: string }> {
   const viewer = await requireCustomer();
@@ -30,4 +34,16 @@ export async function submitReviewAction(orderNumber: number, productId: string,
   revalidatePath(`/account/orders/${orderNumber}`);
   revalidatePath(`/product/${productId}`);
   return { ok: true, message: `Thanks — your ${r}★ review is live.` };
+}
+
+/** Seller Hub: move one of the store's sub-orders to its next status (doc §23 transitions). */
+export async function changeSubOrderStatus(subOrderId: string, input: ChangeStatusInput): Promise<ActionResult<StatusChangeResult>> {
+  return runAction(async () => {
+    const scope = await getStoreScope();
+    await requirePermission(scope, "orders.update_status");
+    const result = await changeSubOrderStatusForStore({ userId: scope.userId, storeId: scope.storeId }, subOrderId, input);
+    revalidatePath("/vendor/orders");
+    revalidatePath(`/vendor/orders/${result.subOrderId}`);
+    return result;
+  });
 }
