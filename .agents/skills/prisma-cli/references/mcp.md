@@ -35,5 +35,9 @@ prisma mcp
 
 ## References
 
+<<<<<<< HEAD
 - [Prisma CLI `mcp` command](https://www.prisma.io/docs/ai/tools/mcp-server)
+=======
+- [Prisma CLI `mcp` command](https://docs.prisma.io/docs/cli/mcp)
+>>>>>>> 1d4957cf61a01f4369d45e63c5ce2ce606b5516f
 - [Prisma MCP Server](https://www.prisma.io/docs/ai/tools/chatgpt)

@@ -33,9 +33,15 @@ Prisma v6 side:
 
 - v6 fully supports MongoDB, including transactions on replica sets — "MongoDB only allows
   you to start a transaction on a replica set. Prisma ORM uses transactions internally"
+<<<<<<< HEAD
   ([replica set configuration](https://www.prisma.io/docs/orm/v6/overview/databases/mongodb#replica-set-configuration)).
 - v6 MongoDB has no Prisma Migrate; the workflow is `db push`
   ([no support for Prisma Migrate](https://www.prisma.io/docs/orm/v6/overview/databases/mongodb#no-support-for-prisma-migrate)).
+=======
+  ([replica set configuration](https://www.prisma.io/docs/orm/overview/databases/mongodb#replica-set-configuration)).
+- v6 MongoDB has no Prisma Migrate; the workflow is `db push`
+  ([no support for Prisma Migrate](https://www.prisma.io/docs/orm/overview/databases/mongodb#no-support-for-prisma-migrate)).
+>>>>>>> 1d4957cf61a01f4369d45e63c5ce2ce606b5516f
 
 ## Blocker checks before migrating
 
@@ -83,4 +89,8 @@ Staying is a decision, not a default-by-neglect:
 
 - [Prisma ORM 6 to 8 (MongoDB) guide](https://www.prisma.io/docs/guides/upgrade-prisma-orm/mongodb)
 - [Prisma 8 supported databases](https://www.prisma.io/docs/orm/supported-databases)
+<<<<<<< HEAD
 - [Prisma v6 MongoDB documentation](https://www.prisma.io/docs/orm/v6/overview/databases/mongodb)
+=======
+- [Prisma v6 MongoDB documentation](https://www.prisma.io/docs/orm/overview/databases/mongodb)
+>>>>>>> 1d4957cf61a01f4369d45e63c5ce2ce606b5516f

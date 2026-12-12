@@ -17,4 +17,8 @@ Use `@prisma/management-api-sdk` for a typed API integration. Its installed type
 - In the OAuth flow, persist and validate state and the verifier, handle the callback, and store refreshed tokens securely.
 - Service-token and connection creation can return credentials once. Save them to the intended secret store without logging the response. Listing token metadata does not recover the original value.
 
+<<<<<<< HEAD
 For exact interfaces and a complete integration, use the [SDK documentation](https://www.prisma.io/docs/rest-api/sdk) and installed package types. Keep ORM schema and migration work in the version-matched ORM skill.
+=======
+For exact interfaces and a complete integration, use the [SDK documentation](https://www.prisma.io/docs/postgres/introduction/management-api-sdk) and installed package types. Keep ORM schema and migration work in the version-matched ORM skill.
+>>>>>>> 1d4957cf61a01f4369d45e63c5ce2ce606b5516f

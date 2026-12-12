@@ -207,9 +207,15 @@ references/client-methods.md     - $connect, $disconnect, $on, $extends
 
 ## Resources
 
+<<<<<<< HEAD
 - [Prisma Client API Reference](https://www.prisma.io/docs/orm/v7/reference/prisma-client-reference)
 - [CRUD Operations](https://www.prisma.io/docs/orm/v7/prisma-client/queries/crud)
 - [Filtering and Sorting](https://www.prisma.io/docs/orm/v7/prisma-client/queries/filtering-and-sorting)
+=======
+- [Prisma Client API Reference](https://www.prisma.io/docs/orm/reference/prisma-client-reference)
+- [CRUD Operations](https://www.prisma.io/docs/orm/prisma-client/queries/crud)
+- [Filtering and Sorting](https://www.prisma.io/docs/orm/prisma-client/queries/filtering-and-sorting)
+>>>>>>> 1d4957cf61a01f4369d45e63c5ce2ce606b5516f
 
 ## How to Use
 

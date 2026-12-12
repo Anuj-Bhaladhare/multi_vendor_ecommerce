@@ -56,5 +56,9 @@ in `SKILL.md`).
 
 ## References
 
+<<<<<<< HEAD
 - [v6 MongoDB documentation](https://www.prisma.io/docs/orm/v6/overview/databases/mongodb)
+=======
+- [v6 MongoDB documentation](https://www.prisma.io/docs/orm/overview/databases/mongodb)
+>>>>>>> 1d4957cf61a01f4369d45e63c5ce2ce606b5516f
 - [Prisma ORM 6 to 8 (MongoDB) guide, step 5](https://www.prisma.io/docs/guides/upgrade-prisma-orm/mongodb#5-pre-flight-checklist-before-production-cutover)

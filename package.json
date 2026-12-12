@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "db:generate": "prisma generate",
+<<<<<<< HEAD
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
@@ -24,6 +25,19 @@
     "lucide-react": "^1.89.0",
     "next": "16.5.1",
     "pg": "^8.23.1",
+=======
+    "db:validate": "prisma validate",
+    "db:pull": "prisma db pull",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "lucide-react": "^1.89.0",
+    "next": "16.5.1",
+    "pg": "^8.23.1",
+    "prisma": "^7.10.1",
+>>>>>>> 1d4957cf61a01f4369d45e63c5ce2ce606b5516f
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",

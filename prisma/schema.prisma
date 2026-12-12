@@ -1,0 +1,514 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  CUSTOMER
+  VENDOR
+  ADMIN
+}
+
+enum ProductStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  ARCHIVED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  RETURNED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+// Users table
+model User {
+  id                String    @id @default(cuid())
+  email             String    @unique
+  password          String?
+  firstName         String?
+  lastName          String?
+  phone             String?
+  avatar            String?
+  role              UserRole  @default(CUSTOMER)
+  isActive          Boolean   @default(true)
+  emailVerified     DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  vendor            Vendor?
+  admin             Admin?
+  orders            Order[]
+  reviews           Review[]
+  addresses         Address[]
+  wishlist          WishlistItem[]
+  cart              CartItem[]
+  supportTickets    SupportTicket[]
+  messages          Message[]
+
+  @@index([email])
+  @@index([role])
+  @@map("users")
+}
+
+// Vendor/Store Information
+model Vendor {
+  id                String    @id @default(cuid())
+  userId            String    @unique
+  storeName         String
+  storeSlug         String    @unique
+  description       String?
+  logo              String?
+  banner            String?
+  isApproved        Boolean   @default(false)
+  rating            Float     @default(0)
+  totalReviews      Int       @default(0)
+  phone             String?
+  email             String?
+  address           String?
+  city              String?
+  state             String?
+  country           String?
+  zipCode           String?
+  taxId             String?
+  bankAccountNumber String?
+  bankName          String?
+  verified          Boolean   @default(false)
+  verifiedAt        DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  products          Product[]
+  orders            Order[]
+  coupons           Coupon[]
+  vendorReviews     VendorReview[]
+  reports           VendorReport[]
+
+  @@index([userId])
+  @@index([storeSlug])
+  @@index([isApproved])
+  @@map("vendors")
+}
+
+// Admin Users
+model Admin {
+  id                String    @id @default(cuid())
+  userId            String    @unique
+  permissionLevel   Int       @default(1)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("admins")
+}
+
+// Categories
+model Category {
+  id                String    @id @default(cuid())
+  name              String    @unique
+  slug              String    @unique
+  description       String?
+  image             String?
+  parentId          String?
+  isActive          Boolean   @default(true)
+  displayOrder      Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  parent            Category? @relation("ParentCategory", fields: [parentId], references: [id])
+  children          Category[] @relation("ParentCategory")
+  products          Product[]
+
+  @@index([slug])
+  @@index([parentId])
+  @@map("categories")
+}
+
+// Products
+model Product {
+  id                String    @id @default(cuid())
+  vendorId          String
+  categoryId        String
+  name              String
+  slug              String
+  description       String?
+  price             Int       // Stored in cents
+  compareAtPrice    Int?      // Original price in cents
+  sku               String?
+  quantity          Int       @default(0)
+  status            ProductStatus @default(PENDING)
+  images            String[]  // JSON array of image URLs
+  rating            Float     @default(0)
+  totalReviews      Int       @default(0)
+  denyReason        String?
+  pendingUpdate     ProductUpdate?
+  requestKind       String?   // "update" for pending updates
+  isActive          Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  vendor            Vendor    @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  category          Category  @relation(fields: [categoryId], references: [id])
+  cartItems         CartItem[]
+  orderItems        OrderItem[]
+  reviews           Review[]
+  wishlistItems     WishlistItem[]
+
+  @@unique([vendorId, slug])
+  @@index([vendorId])
+  @@index([categoryId])
+  @@index([slug])
+  @@index([status])
+  @@map("products")
+}
+
+// Product Updates (pending approval for vendor edits)
+model ProductUpdate {
+  id                String    @id @default(cuid())
+  productId         String    @unique
+  name              String?
+  description       String?
+  price             Int?
+  compareAtPrice    Int?
+  sku               String?
+  images            String[]
+  requestedAt       DateTime  @default(now())
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  product           Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("product_updates")
+}
+
+// Cart
+model CartItem {
+  id                String    @id @default(cuid())
+  userId            String
+  productId         String
+  quantity          Int       @default(1)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product           Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId])
+  @@index([productId])
+  @@map("cart_items")
+}
+
+// Orders
+model Order {
+  id                String    @id @default(cuid())
+  userId            String
+  vendorId          String
+  orderNumber       String    @unique
+  status            OrderStatus @default(PENDING)
+  subtotal          Int       // In cents
+  tax               Int       @default(0)
+  shippingCost      Int       @default(0)
+  total             Int
+  shippingAddress   String    // JSON formatted address
+  notes             String?
+  trackingNumber    String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  user              User      @relation(fields: [userId], references: [id])
+  vendor            Vendor    @relation(fields: [vendorId], references: [id])
+  items             OrderItem[]
+  payment           Payment?
+  shipment          Shipment?
+
+  @@index([userId])
+  @@index([vendorId])
+  @@index([status])
+  @@index([orderNumber])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+// Order Items
+model OrderItem {
+  id                String    @id @default(cuid())
+  orderId           String
+  productId         String
+  quantity          Int
+  price             Int       // Price at time of order (in cents)
+  total             Int       // quantity * price
+  createdAt         DateTime  @default(now())
+
+  // Relations
+  order             Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product           Product   @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+// Payments
+model Payment {
+  id                String    @id @default(cuid())
+  orderId           String    @unique
+  amount            Int       // In cents
+  currency          String    @default("USD")
+  status            PaymentStatus @default(PENDING)
+  stripePaymentId   String?
+  stripeSessionId   String?
+  method            String?   // "stripe", "card", etc
+  failureReason     String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  order             Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([stripePaymentId])
+  @@index([status])
+  @@map("payments")
+}
+
+// Shipments
+model Shipment {
+  id                String    @id @default(cuid())
+  orderId           String    @unique
+  trackingNumber    String?
+  carrier           String?
+  estimatedDelivery DateTime?
+  actualDelivery    DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  order             Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([trackingNumber])
+  @@map("shipments")
+}
+
+// Addresses
+model Address {
+  id                String    @id @default(cuid())
+  userId            String
+  label             String?   // "Home", "Work", etc
+  firstName         String
+  lastName          String
+  phone             String
+  addressLine1      String
+  addressLine2      String?
+  city              String
+  state             String
+  country           String
+  zipCode           String
+  isDefault         Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("addresses")
+}
+
+// Reviews & Ratings
+model Review {
+  id                String    @id @default(cuid())
+  productId         String
+  userId            String
+  orderId           String
+  rating            Int       // 1-5
+  title             String?
+  comment           String?
+  status            ReviewStatus @default(PENDING)
+  images            String[]  // JSON array
+  helpful           Int       @default(0)
+  unhelpful         Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  product           Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user              User      @relation(fields: [userId], references: [id])
+
+  @@unique([productId, userId, orderId])
+  @@index([productId])
+  @@index([userId])
+  @@index([status])
+  @@map("reviews")
+}
+
+// Vendor Reviews
+model VendorReview {
+  id                String    @id @default(cuid())
+  vendorId          String
+  userId            String
+  orderId           String
+  rating            Int       // 1-5
+  comment           String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  vendor            Vendor    @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@unique([vendorId, userId, orderId])
+  @@index([vendorId])
+  @@map("vendor_reviews")
+}
+
+// Wishlist
+model WishlistItem {
+  id                String    @id @default(cuid())
+  userId            String
+  productId         String
+  createdAt         DateTime  @default(now())
+
+  // Relations
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product           Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId])
+  @@map("wishlist_items")
+}
+
+// Coupons & Discounts
+model Coupon {
+  id                String    @id @default(cuid())
+  vendorId          String?   // null = global coupon
+  code              String    @unique
+  description       String?
+  discountType      String    // "percentage" or "fixed"
+  discountValue     Int       // Value in cents or percentage
+  minOrderAmount    Int?      // Minimum order amount in cents
+  maxUses           Int?      // null = unlimited
+  currentUses       Int       @default(0)
+  validFrom         DateTime
+  validUntil        DateTime
+  isActive          Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  vendor            Vendor?   @relation(fields: [vendorId], references: [id], onDelete: SetNull)
+
+  @@index([code])
+  @@index([vendorId])
+  @@index([isActive])
+  @@map("coupons")
+}
+
+// Messages/Chat
+model Message {
+  id                String    @id @default(cuid())
+  senderId          String
+  receiverId        String?
+  conversationId    String?
+  content           String
+  attachments       String[]  // JSON array of file URLs
+  isRead            Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  sender            User      @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([senderId])
+  @@index([receiverId])
+  @@index([conversationId])
+  @@index([isRead])
+  @@map("messages")
+}
+
+// Support Tickets
+model SupportTicket {
+  id                String    @id @default(cuid())
+  userId            String
+  orderId           String?
+  subject           String
+  description       String
+  attachments       String[]  // JSON array
+  status            TicketStatus @default(OPEN)
+  priority          TicketPriority @default(MEDIUM)
+  resolution        String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+  @@index([priority])
+  @@map("support_tickets")
+}
+
+// Vendor Reports (for analytics)
+model VendorReport {
+  id                String    @id @default(cuid())
+  vendorId          String
+  reportType        String    // "sales", "orders", "products", "stock"
+  dateRange         String    // JSON: { from, to }
+  data              String    // JSON: report data
+  createdAt         DateTime  @default(now())
+
+  // Relations
+  vendor            Vendor    @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@index([vendorId])
+  @@index([reportType])
+  @@map("vendor_reports")
+}
